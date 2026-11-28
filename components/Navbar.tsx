@@ -50,7 +50,7 @@ export default function Navbar() {
           >
             <span
               className={[
-                "font-[family-name:var(--font-primary)] text-[1.15rem] font-medium",
+                "font-[family-name:var(--font-primary)] text-[1rem] font-[900] tracking-[0.14em] uppercase",
                 "transition-[color,text-shadow] duration-[400ms]",
                 isScrolled
                   ? "text-black [text-shadow:none]"

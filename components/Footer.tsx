@@ -94,12 +94,13 @@ export default function Footer() {
         }
 
         .footer__logo-text {
-          font-family: var(--font-primary), 'Georgia', serif;
-          font-size: 1.2rem;
-          font-weight: 600;
-          font-style: italic;
+          font-family: var(--font-primary), 'Trajan Pro', serif;
+          font-size: 1.05rem;
+          font-weight: 900;
+          font-style: normal;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
           color: #ffffff;
-          letter-spacing: 0.04em;
         }
 
         .footer__nav {

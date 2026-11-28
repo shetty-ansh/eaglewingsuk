@@ -92,22 +92,23 @@ export default function About() {
 
         /* ── One Big Bold Title ────────────────────────────────────── */
         .about__title {
-          font-family: var(--font-manrope), -apple-system, sans-serif;
-          font-size: clamp(1.85rem, 2.7vw, 2.85rem);
-          font-weight: 800;
-          line-height: 1.18;
-          letter-spacing: -0.025em;
+          font-family: var(--font-primary), 'Trajan Pro', serif;
+          font-size: clamp(1.6rem, 2.4vw, 2.6rem);
+          font-weight: 900;
+          line-height: 1.22;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
           color: #17120b;
           margin: 0 0 1rem;
         }
 
         /* ── 2 Small Lines ─────────────────────────────────────────── */
         .about__lines {
-          font-family: var(--font-manrope), -apple-system, sans-serif;
+          font-family: var(--font-manrope), sans-serif;
           font-size: clamp(0.88rem, 1.1vw, 1.05rem);
           line-height: 1.6;
           color: #6b5845;
-          font-weight: 400;
+          font-weight: 300;
           margin: 0 0 1.5rem;
           max-width: 500px;
           display: flex;

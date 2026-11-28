@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { Manrope, Cinzel } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
@@ -8,11 +8,12 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
-const newsreader = Newsreader({
+// Cinzel is the definitive web equivalent of Trajan Pro —
+// both are drawn from the same Roman inscriptional letterforms.
+const cinzel = Cinzel({
   variable: "--font-primary",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal"],
+  weight: ["400", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${manrope.variable} ${cinzel.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Navbar />

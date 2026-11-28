@@ -139,7 +139,7 @@ function HeroSection() {
         {/* ── Tagline — fades out as scroll begins ──────── */}
         <div className="hero__tagline" aria-label="Tagline">
           <p className="hero__tagline-l1">Encounter the God of the Bible.</p>
-          <p className="hero__tagline-l2">Meet the people of the Bible.</p>
+          <p className="hero__tagline-l2">Meet the people of the land.</p>
         </div>
 
       </div>
@@ -304,24 +304,26 @@ function HeroSection() {
           to   { opacity: 1; transform: translateY(0); }
         }
         .hero__tagline-l1 {
-          font-family: var(--font-primary), 'Georgia', serif;
-          font-size: clamp(2.1rem, 6.5vw, 4.2rem);
-          font-weight: 700;
-          line-height: 1.15;
-          letter-spacing: 0.01em;
+          font-family: var(--font-primary), 'Trajan Pro', 'Times New Roman', serif;
+          font-size: clamp(1.9rem, 5.8vw, 3.9rem);
+          font-weight: 900;
+          line-height: 1.2;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
           color: rgba(255, 255, 255, 0.96);
           text-shadow:
             0 2px 24px rgba(60, 35, 5, 0.55),
             0 0  60px rgba(243, 207, 114, 0.25);
-          margin: 0 0 0.35em;
+          margin: 0 0 0.45em;
         }
         .hero__tagline-l2 {
-          font-family: var(--font-primary), 'Georgia', serif;
-          font-size: clamp(1.6rem, 5vw, 3.2rem);
-          font-weight: 500;
-          line-height: 1.15;
-          letter-spacing: 0.01em;
-          color: rgba(255, 255, 255, 0.60);
+          font-family: var(--font-manrope), sans-serif;
+          font-size: clamp(1rem, 2.4vw, 1.5rem);
+          font-weight: 300;
+          line-height: 1.6;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.58);
           text-shadow: 0 2px 18px rgba(60, 35, 5, 0.45);
           margin: 0;
         }
