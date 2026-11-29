@@ -9,14 +9,14 @@ import { cn } from "@/lib/utils";
 // ─────────────────────────────────────────────────────────────────────────────
 // DATA — replace with spreadsheet / API fetch later
 // ─────────────────────────────────────────────────────────────────────────────
-interface Testimonial {
+export interface Testimonial {
   name: string;
   title: string;
   description: string;
   imageUrl: string;
 }
 
-const testimonials: Testimonial[] = [
+const defaultTestimonials: Testimonial[] = [
   {
     name: "Rev. Jonathan Ashworth",
     title: "Senior Pastor, Grace Community Church — Manchester",
@@ -50,9 +50,13 @@ const SWIPE_VELOCITY_THRESHOLD = 300;
 
 export interface TestimonialCarouselProps {
   className?: string;
+  testimonials?: Testimonial[];
 }
 
-export function TestimonialCarousel({ className }: TestimonialCarouselProps) {
+export function TestimonialCarousel({
+  className,
+  testimonials = defaultTestimonials,
+}: TestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handleNext = () =>
