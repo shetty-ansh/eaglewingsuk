@@ -186,7 +186,6 @@ export default function WhatWeDoPage() {
         .wwd-hero {
           display: grid;
           grid-template-columns: 320px 1fr;
-          min-height: calc(100vh - 72px - 56px); /* full minus navbar + topbar */
           border-bottom: 1px solid rgba(0, 56, 168, 0.12);
         }
 
@@ -194,12 +193,11 @@ export default function WhatWeDoPage() {
         .wwd-hero__left {
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          padding: 3rem 2rem 2rem;
+          justify-content: flex-start;
+          padding: 2.5rem 2rem 3rem;
           border-right: 1px solid rgba(0, 56, 168, 0.12);
           position: sticky;
           top: 72px;
-          height: calc(100vh - 72px);
           align-self: start;
         }
 
@@ -272,8 +270,8 @@ export default function WhatWeDoPage() {
         .wwd-hero__right {
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          padding: 2rem 0 2rem 0;
+          justify-content: flex-start;
+          padding: 2.5rem 0 3rem;
           overflow: hidden;
         }
 
