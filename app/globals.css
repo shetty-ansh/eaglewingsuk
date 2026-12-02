@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Body font alias: pages use --font-manrope, which now resolves to Inter */
+  --font-manrope: var(--font-primary);
 }
 
 @theme inline {

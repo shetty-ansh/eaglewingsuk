@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import { loadSheetKeyValues, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "About | Eagle's Wings Ministries UK",
@@ -9,143 +10,110 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — replace these with spreadsheet fetch later
+// CONTENT — loaded from the "about" tab of the Google Sheet (key | value).
+// These defaults are used if the sheet can't be read or a cell is left blank.
+// Note: a value already in the sheet overrides these defaults, so update the
+// sheet's header_subtitle cell to "… Est. 2024" as well.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const BLOCK1 = {
-  number: "01",
-  heading: "Our Foundation",
-  body: "Eagle's Wings Ministries UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
-};
-
-const BLOCK2 = {
-  number: "02",
-  heading: "Our Story",
-  body: "Founded by Mike and Angie following Mike's miraculous healing from chronic pain in 2003, Eagle's Wings grew from a personal encounter with God's restoring power. That sovereign touch ignited a calling to care for the servants of God who carry unseen, heavy weights in private.",
-};
-
-const BLOCK3 = {
-  number: "03",
-  heading: "Our Calling",
-  body: "Through personal consultations and leadership team support, we offer encouragement, guidance, and spiritual renewal — helping leaders rediscover God's vision, grow in their walk with the Lord, and lead with renewed confidence in the power of the Gospel and the Holy Spirit.",
-};
-
-const BLOCK4 = {
-  scripture: "\u201cThose who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.\u201d",
-  reference: "Isaiah 40:31",
-  body: "Every faithful leader who has carried the congregation, prayed through the night, wrestled with doubt, and kept going deserves someone standing in their corner. Eagle\u2019s Wings Ministries UK is that place of safety, prayer, and renewed vision. We are not a programme or a platform. We are a ministry of presence \u2014 walking beside you in confidence, without agenda, grounded entirely in the love and authority of Jesus Christ. Whether you need a listening ear, prayerful wisdom for your leadership council, or simply someone to believe in you when belief is hard \u2014 our door is open.",
+const DEFAULTS = {
+  hero_image_url: "/images/about-hero-web.jpg",
+  hero_image_alt: "A man in a Eagles' Wings cap places his hand on the Western Wall in Jerusalem",
+  header_title: "About",
+  header_accent: "Us",
+  intro_text: "Encouraging and equipping church leaders across the nation.",
+  header_subtitle: "Eagle's Wings Ministries UK  ·  Est. 2024",
+  block1_heading: "Our Foundation",
+  block1_body: "Eagle's Wings Ministries UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
+  block1_image_url: "/images/bishop-hero.jpg",
+  block1_image_alt: "A speaker in a blue shirt raises one hand while addressing an outdoor gathering",
+  block2_heading: "Our Story",
+  block2_body: "Founded by Mike and Angie following Mike's miraculous healing from chronic pain in 2003, Eagle's Wings grew from a personal encounter with God's restoring power. That sovereign touch ignited a calling to care for the servants of God who carry unseen, heavy weights in private.",
+  block2_image_url: "images/our-story.jpg",
+  block2_image_alt: "Christ standing in golden light overlooking the Sea of Galilee",
+  block3_heading: "Our Calling",
+  block3_body: "Through personal consultations and leadership team support, we offer encouragement, guidance, and spiritual renewal — helping leaders rediscover God's vision, grow in their walk with the Lord, and lead with renewed confidence in the power of the Gospel and the Holy Spirit.",
+  block3_image_url: "/images/visit-israel3-web.jpg",
+  block3_image_alt: "A baptism in the Jordan River",
+  scripture: "“Those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.”",
+  scripture_reference: "Isaiah 40:31",
+  block4_body: "Every faithful leader who has carried the congregation, prayed through the night, wrestled with doubt, and kept going deserves someone standing in their corner. Eagle’s Wings Ministries UK is that place of safety, prayer, and renewed vision. We are not a programme or a platform. We are a ministry of presence — walking beside you in confidence, without agenda, grounded entirely in the love and authority of Jesus Christ. Whether you need a listening ear, prayerful wisdom for your leadership council, or simply someone to believe in you when belief is hard — our door is open.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function AboutPage() {
+// Each story block alternates image and text sides. Labels are fixed layout text.
+const STORY = [
+  { key: "1", label: "Foundation" },
+  { key: "2", label: "Story" },
+  { key: "3", label: "Calling" },
+] as const;
+
+export default async function AboutPage() {
+  const content = withDefaults(DEFAULTS, await loadSheetKeyValues("about"));
+
   return (
     <>
-      <main className="about-page">
+      <main className="ab-page">
 
-        {/* ── Page Title ───────────────────────────────────────────── */}
-        <div className="about-page__header">
-          {/* <Link href="/" className="about-page__back">
-            <span aria-hidden="true">←</span> Home
-          </Link> */}
-          <h1 className="about-page__title">
-            About <span className="about-page__title-em">Us</span>
-          </h1>
-          <p className="about-page__subtitle">
-            Eagle&apos;s Wings Ministries UK &nbsp;·&nbsp; Est. 2003
-          </p>
-        </div>
-
-        {/* ── Editorial Grid ───────────────────────────────────────── */}
-        {/*
-          Desktop layout (3 columns × 2 rows):
-            Row 1: [Photo A] [Block 1] [Photo B]
-            Row 2: [Block 2] [Photo C] [Block 3]
-
-          Mobile: single column, blocks and photos stack naturally.
-        */}
-        <div className="about-grid">
-
-          {/* ── ROW 1 ──────────────────────────────────────────────── */}
-
-          {/* Photo A — top-left */}
-          <div className="about-grid__photo about-grid__photo--a">
-            <img
-              src="/images/jesus-landscape.png"
-              alt="Christ standing in golden light overlooking the Sea of Galilee"
-              className="about-grid__img"
-            />
+        {/* ── Hero ───────────────────────────────────────────────── */}
+        <section className="ab-hero">
+          <img
+            src={content.hero_image_url}
+            alt={content.hero_image_alt}
+            className="ab-hero__img"
+          />
+          <div className="ab-hero__shade" aria-hidden="true" />
+          <div className="ab-hero__text">
+            <p className="ab-hero__eyebrow">{content.header_subtitle}</p>
+            <h1 className="ab-hero__title">
+              {content.header_title}{" "}
+              <span className="ab-hero__title-em">{content.header_accent}</span>
+            </h1>
           </div>
+        </section>
 
-          {/* Block 1 — top-centre */}
-          <div className="about-grid__block about-grid__block--1">
-            <span className="about-grid__num">{BLOCK1.number}</span>
-            <h2 className="about-grid__heading">{BLOCK1.heading}</h2>
-            <p className="about-grid__body">{BLOCK1.body}</p>
-          </div>
+        {/* ── Intro line ─────────────────────────────────────────── */}
+        <p className="ab-intro">{content.intro_text}</p>
 
-          {/* Photo B — top-right */}
-          <div className="about-grid__photo about-grid__photo--b">
-            <img
-              src="/images/jesus-potrait.png"
-              alt="Christ with open arms, welcoming"
-              className="about-grid__img about-grid__img--portrait"
-            />
-          </div>
-
-          {/* ── ROW 2 ──────────────────────────────────────────────── */}
-
-          {/* Block 2 — bottom-left */}
-          <div className="about-grid__block about-grid__block--2">
-            <span className="about-grid__num">{BLOCK2.number}</span>
-            <h2 className="about-grid__heading">{BLOCK2.heading}</h2>
-            <p className="about-grid__body">{BLOCK2.body}</p>
-          </div>
-
-          {/* Photo C — bottom-centre */}
-          <div className="about-grid__photo about-grid__photo--c">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tabernacle_of_OP_Edit_1.jpg/500px-Tabernacle_of_OP_Edit_1.jpg"
-              alt="Ancient Tabernacle — the sacred dwelling of God"
-              className="about-grid__img"
-            />
-          </div>
-
-          {/* Block 3 — bottom-right */}
-          <div className="about-grid__block about-grid__block--3">
-            <span className="about-grid__num">{BLOCK3.number}</span>
-            <h2 className="about-grid__heading">{BLOCK3.heading}</h2>
-            <p className="about-grid__body">{BLOCK3.body}</p>
-          </div>
-
-        </div>{/* /about-grid */}
-
-        {/* ── Block 4 — Large scripture + prose ───────────────────── */}
-        <div className="about-block4">
-          <div className="about-block4__inner">
-
-            <div className="about-block4__scripture-wrap">
-              <span className="about-block4__rule" aria-hidden="true" />
-              <blockquote className="about-block4__scripture">
-                {BLOCK4.scripture}
-              </blockquote>
-              <cite className="about-block4__ref">{BLOCK4.reference}</cite>
-              <span className="about-block4__rule" aria-hidden="true" />
+        {/* ── Story: image and text panels ───────────────────────── */}
+        {STORY.map((s, i) => (
+          <section
+            key={s.key}
+            className={`ab-split ${i % 2 === 1 ? "ab-split--reverse" : ""} ${i === 1 ? "ab-split--tint" : ""}`}
+          >
+            <div className="ab-split__media">
+              <img
+                src={content[`block${s.key}_image_url` as const]}
+                alt={content[`block${s.key}_image_alt` as const]}
+                className="ab-split__img"
+                loading="lazy"
+              />
             </div>
+            <div className="ab-split__text">
+              <p className="ab-split__label">{s.label}</p>
+              <h2 className="ab-split__heading">{content[`block${s.key}_heading` as const]}</h2>
+              <p className="ab-split__body">{content[`block${s.key}_body` as const]}</p>
+            </div>
+          </section>
+        ))}
 
-            <p className="about-block4__body">{BLOCK4.body}</p>
-
-            <div className="about-block4__cta">
-              <Link href="/#reach-out" className="about-block4__btn about-block4__btn--primary">
+        {/* ── Scripture band ─────────────────────────────────────── */}
+        <section className="ab-band">
+          <div className="ab-band__inner">
+            <p className="ab-band__scripture">{content.scripture}</p>
+            <p className="ab-band__ref">{content.scripture_reference}</p>
+            <p className="ab-band__body">{content.block4_body}</p>
+            <div className="ab-band__cta">
+              <Link href="/#reach-out" className="ab-btn ab-btn--light">
                 Reach Out
               </Link>
-              <Link href="/what-we-do" className="about-block4__btn about-block4__btn--ghost">
+              <Link href="/what-we-do" className="ab-btn ab-btn--outline">
                 What We Do
               </Link>
             </div>
-
           </div>
-        </div>
+        </section>
 
       </main>
 
@@ -153,314 +121,258 @@ export default function AboutPage() {
 
       <style>{`
         /* ═══════════════════════════════════════════════════════════
-           ISRAEL FLAG PALETTE
-           White: #FFFFFF  |  Blue: #0038A8  (used sparingly)
+           PALETTE — white, Israel blue #0038A8 (used for emphasis)
         ═══════════════════════════════════════════════════════════ */
 
-        /* ═══════════════════════════════════════════════════════════
-           PAGE SHELL
-        ═══════════════════════════════════════════════════════════ */
-        .about-page {
+        .ab-page {
           background: #ffffff;
           min-height: 100vh;
-          padding-top: 72px;
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           HEADER
-        ═══════════════════════════════════════════════════════════ */
-        .about-page__header {
-          max-width: 1280px;
-          margin: 0 auto;
-          padding: 3.5rem 2rem 2.5rem;
-          text-align: center;
-        }
-
-        .about-page__back {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.75rem;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #888888;
-          text-decoration: none;
-          margin-bottom: 2rem;
-          transition: color 0.2s;
-        }
-        .about-page__back:hover { color: #0038A8; }
-
-        .about-page__title {
-          font-family: var(--font-primary), serif;
-          font-size: clamp(2.8rem, 7vw, 5.5rem);
-          font-weight: 900;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #0a0a0a;
-          line-height: 1.1;
-          margin: 0 0 0.  5rem;
         }
 
-        /* "Us" — the one blue touch in the title */
-        .about-page__title-em {
-          color: #0038A8;
-          font-weight: 900;
-          font-style: normal;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          font-family: var(--font-primary), serif;
-        }
-
-        .about-page__subtitle {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.78rem;
-          font-weight: 400;
-          letter-spacing: 0.26em;
-          text-transform: uppercase;
-          color: #999999;
-          margin: 0;
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           EDITORIAL GRID
-           Thin blue cage borders — the only blue structural element
-        ═══════════════════════════════════════════════════════════ */
-        .about-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr 1fr;
-          grid-template-rows: auto auto;
-          border-top: 1px solid rgba(0, 56, 168, 0.18);
-          border-left: 1px solid rgba(0, 56, 168, 0.18);
-        }
-
-        .about-grid__photo,
-        .about-grid__block {
-          border-right: 1px solid rgba(0, 56, 168, 0.18);
-          border-bottom: 1px solid rgba(0, 56, 168, 0.18);
+        /* ── Hero ────────────────────────────────────────────────── */
+        .ab-hero {
           position: relative;
+          height: 66vh;
+          min-height: 420px;
+          max-height: 720px;
           overflow: hidden;
+          background: #d9d2c3;
         }
-
-        /* ── Photos ── */
-        .about-grid__photo {
-          aspect-ratio: 1 / 1.1;
-          background: #e8ecf5;
-        }
-        .about-grid__img {
+        .ab-hero__img {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center;
+          object-position: 50% 40%;
           display: block;
-          transition: transform 0.6s ease;
         }
-        .about-grid__img--portrait {
-          object-position: center 15%;
+        .ab-hero__shade {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(8, 14, 30, 0.78) 0%,
+            rgba(8, 14, 30, 0.35) 38%,
+            rgba(8, 14, 30, 0) 62%
+          );
         }
-        .about-grid__photo:hover .about-grid__img {
-          transform: scale(1.04);
+        .ab-hero__text {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem clamp(2.5rem, 6vh, 4.5rem);
         }
-
-        /* ── Text blocks ── */
-        .about-grid__block {
-          padding: 2.5rem 2rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-start;
-          background: #ffffff;
-        }
-
-        /* Number — blue accent, used sparingly */
-        .about-grid__num {
-          font-family: var(--font-primary), serif;
-          font-size: 1rem;
-          font-weight: 700;
-          letter-spacing: 0.18em;
-          color: #0038A8;
-          display: block;
-          margin-bottom: 1rem;
-        }
-
-        .about-grid__heading {
-          font-family: var(--font-primary), serif;
-          font-size: clamp(1rem, 1.5vw, 1.4rem);
-          font-weight: 900;
-          letter-spacing: 0.1em;
+        .ab-hero__eyebrow {
+          font-size: 0.78rem;
+          font-weight: 600;
+          letter-spacing: 0.24em;
           text-transform: uppercase;
-          color: #0a0a0a;
-          line-height: 1.25;
-          margin: 0 0 1.25rem;
+          color: rgba(255, 255, 255, 0.85);
+          margin: 0 0 0.9rem;
         }
-
-        .about-grid__body {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: clamp(0.82rem, 1vw, 0.95rem);
-          font-weight: 300;
-          line-height: 1.9;
-          letter-spacing: 0.03em;
-          color: #444444;
+        .ab-hero__title {
+          font-family: var(--font-primary), sans-serif;
+          font-size: clamp(3.2rem, 9vw, 7.5rem);
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          line-height: 0.95;
+          color: #ffffff;
           margin: 0;
         }
-
-        /* ═══════════════════════════════════════════════════════════
-           BLOCK 4 — BLUE BAND (the flag's blue stripe)
-           This is where blue earns its full presence.
-        ═══════════════════════════════════════════════════════════ */
-        .about-block4 {
-          border-top: 1px solid rgba(0, 56, 168, 0.18);
-          background: #0038A8;
-          padding: 5rem 2rem 6rem;
+        .ab-hero__title-em {
+          color: #7fa6ff;
         }
 
-        .about-block4__inner {
+        /* ── Intro line between hero and story ──────────────────── */
+        .ab-intro {
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 2.5rem 2rem 2rem;
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #0038A8;
+          text-align: center;
+        }
+
+        /* ── Story panels: image and text side by side ──────────── */
+        .ab-split {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          min-height: 420px;
+        }
+        .ab-split--reverse .ab-split__media { order: 2; }
+        .ab-split--tint .ab-split__text { background: #f3f6fc; }
+
+        .ab-split__media {
+          position: relative;
+          overflow: hidden;
+          background: #dfe6f3;
+        }
+        .ab-split__img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 70% 30%;
+          display: block;
+        }
+
+        .ab-split__text {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 3.25rem clamp(1.75rem, 4.5vw, 4.5rem);
+          background: #ffffff;
+        }
+        .ab-split__label {
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.26em;
+          text-transform: uppercase;
+          color: #0038A8;
+          margin: 0 0 1.1rem;
+        }
+        .ab-split__label::before {
+          content: "";
+          width: 2.5rem;
+          height: 2px;
+          background: #0038A8;
+        }
+        .ab-split__heading {
+          font-family: var(--font-primary), sans-serif;
+          font-size: clamp(1.6rem, 2.8vw, 2.45rem);
+          font-weight: 900;
+          letter-spacing: 0.02em;
+          text-transform: uppercase;
+          line-height: 1.02;
+          color: #0a0a0a;
+          margin: 0 0 1.1rem;
+          text-wrap: balance;
+        }
+        .ab-split__body {
+          font-size: clamp(0.92rem, 1.1vw, 1rem);
+          font-weight: 400;
+          line-height: 1.7;
+          color: #3a3a3a;
+          margin: 0;
+          max-width: 48ch;
+        }
+        .ab-split__body::first-letter {
+          float: left;
+          font-family: var(--font-primary), sans-serif;
+          font-size: 3.6em;
+          font-weight: 900;
+          line-height: 0.85;
+          color: #0038A8;
+          padding: 0.08em 0.12em 0 0;
+        }
+
+        /* ── Scripture band ──────────────────────────────────────── */
+        .ab-band {
+          background: #0038A8;
+          padding: 6rem 2rem 6.5rem;
+        }
+        .ab-band__inner {
           max-width: 860px;
           margin: 0 auto;
           text-align: center;
         }
-
-        .about-block4__scripture-wrap {
-          display: flex;
-          align-items: center;
-          gap: 1.5rem;
-          margin-bottom: 3rem;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-
-        .about-block4__rule {
-          flex: 1;
-          min-width: 2.5rem;
-          height: 1px;
-          background: rgba(255, 255, 255, 0.3);
-          display: block;
-        }
-
-        .about-block4__scripture {
-          font-family: var(--font-primary), serif;
-          font-size: clamp(1.3rem, 2.8vw, 2.1rem);
-          font-weight: 400;
-          letter-spacing: 0.05em;
+        .ab-band__scripture {
+          font-family: var(--font-primary), sans-serif;
+          font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+          font-weight: 700;
+          line-height: 1.4;
           color: #ffffff;
-          line-height: 1.6;
-          margin: 0;
-          flex: 0 1 100%;
-          padding: 1.5rem 0 0.75rem;
+          margin: 0 0 1.25rem;
         }
-
-        .about-block4__ref {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
+        .ab-band__ref {
+          font-size: 0.78rem;
           font-weight: 600;
-          letter-spacing: 0.32em;
+          letter-spacing: 0.24em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.6);
-          display: block;
-          text-align: center;
-          width: 100%;
-          font-style: normal;
-          margin-top: 0.25rem;
+          color: rgba(255, 255, 255, 0.7);
+          margin: 0 0 3.5rem;
         }
-
-        .about-block4__body {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+        .ab-band__body {
+          font-size: clamp(0.98rem, 1.3vw, 1.08rem);
           font-weight: 300;
-          line-height: 2;
-          letter-spacing: 0.03em;
-          color: rgba(255, 255, 255, 0.78);
-          text-align: center;
-          max-width: 740px;
-          margin: 0 auto 3rem;
+          line-height: 1.95;
+          color: rgba(255, 255, 255, 0.85);
+          margin: 0 0 3rem;
         }
-
-        .about-block4__cta {
+        .ab-band__cta {
           display: flex;
-          align-items: center;
-          justify-content: center;
           gap: 1rem;
+          justify-content: center;
           flex-wrap: wrap;
         }
-
-        .about-block4__btn {
-          font-family: var(--font-manrope), sans-serif;
+        .ab-btn {
           font-size: 0.78rem;
           font-weight: 700;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.2em;
           text-transform: uppercase;
           text-decoration: none;
-          padding: 0.9rem 2.25rem;
+          padding: 0.95rem 2.3rem;
           border-radius: 2px;
-          transition: all 0.25s;
+          border: 1.5px solid #ffffff;
+          transition: background 0.25s, color 0.25s;
         }
-        /* Primary: white button on blue */
-        .about-block4__btn--primary {
+        .ab-btn--light {
           background: #ffffff;
           color: #0038A8;
-          border: 1.5px solid #ffffff;
         }
-        .about-block4__btn--primary:hover {
-          background: rgba(255,255,255,0.88);
+        .ab-btn--light:hover {
+          background: rgba(255, 255, 255, 0.88);
         }
-        /* Ghost: outlined white */
-        .about-block4__btn--ghost {
+        .ab-btn--outline {
           background: transparent;
           color: #ffffff;
-          border: 1.5px solid rgba(255, 255, 255, 0.45);
+          border-color: rgba(255, 255, 255, 0.5);
         }
-        .about-block4__btn--ghost:hover {
+        .ab-btn--outline:hover {
           border-color: #ffffff;
-          background: rgba(255,255,255,0.1);
+          background: rgba(255, 255, 255, 0.1);
         }
 
-        /* ═══════════════════════════════════════════════════════════
-           TABLET — 2 columns
-        ═══════════════════════════════════════════════════════════ */
-        @media (max-width: 900px) {
-          .about-grid {
-            grid-template-columns: 1fr 1fr;
+        /* ── Mobile: stack image above text ──────────────────────── */
+        @media (max-width: 860px) {
+          .ab-hero {
+            height: 70vh;
+            min-height: 440px;
           }
-          .about-grid__photo--a { order: 1; }
-          .about-grid__block--1 { order: 2; }
-          .about-grid__photo--b { order: 3; }
-          .about-grid__block--2 { order: 4; }
-          .about-grid__photo--c { order: 5; }
-          .about-grid__block--3 { order: 6; }
-
-          .about-grid__photo {
-            aspect-ratio: 1 / 1;
+          .ab-hero__text {
+            padding: 0 1.25rem 2.25rem;
           }
-          .about-grid__block {
-            padding: 2rem 1.5rem;
+          .ab-intro {
+            padding: 1.75rem 1.25rem 1.5rem;
           }
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           MOBILE — single column
-        ═══════════════════════════════════════════════════════════ */
-        @media (max-width: 580px) {
-          .about-grid {
+          .ab-split,
+          .ab-split--reverse {
             grid-template-columns: 1fr;
+            min-height: unset;
           }
-          .about-grid__photo--a { order: 1; }
-          .about-grid__block--1 { order: 2; }
-          .about-grid__photo--b { order: 3; }
-          .about-grid__block--2 { order: 4; }
-          .about-grid__photo--c { order: 5; }
-          .about-grid__block--3 { order: 6; }
-
-          .about-grid__photo {
-            aspect-ratio: 4 / 3;
+          .ab-split--reverse .ab-split__media { order: 0; }
+          .ab-split__media {
+            height: 40vh;
+            min-height: 240px;
           }
-          .about-grid__block {
-            padding: 1.75rem 1.25rem;
+          .ab-split__text {
+            padding: 3rem 1.5rem 3.5rem;
           }
-          .about-page__header {
-            padding: 2.5rem 1.25rem 2rem;
-          }
-          .about-block4 {
-            padding: 3.5rem 1.25rem 4rem;
+          .ab-band {
+            padding: 4.5rem 1.25rem 5rem;
           }
         }
       `}</style>

@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Manrope, Cinzel } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-// Cinzel is the definitive web equivalent of Trajan Pro —
-// both are drawn from the same Roman inscriptional letterforms.
-const cinzel = Cinzel({
+// Inter is the single typeface across the site (variable font, so every weight is available).
+// Pages still reference --font-primary (headings) and --font-manrope (body); globals.css points
+// both at Inter, so changing the typeface later only needs this file.
+const inter = Inter({
   variable: "--font-primary",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -23,10 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${cinzel.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}

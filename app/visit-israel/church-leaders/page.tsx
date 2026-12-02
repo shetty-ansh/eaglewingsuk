@@ -142,6 +142,9 @@ export default function ChurchLeadersPage() {
             <a href="#enquire" className="cl-hero__btn">
               Register interest &darr;
             </a>
+            <Link href="/events" className="cl-hero__events">
+              See upcoming events &rarr;
+            </Link>
           </div>
           <div className="cl-hero__photo-stack">
             {PHOTOS.map((p, i) => (
@@ -578,6 +581,21 @@ export default function ChurchLeadersPage() {
           .cl-testimonies { padding: 3rem 1.25rem; }
           .cl-enquiry { padding: 3rem 1.25rem 4rem; }
         }
+        .cl-hero__events {
+          display: block;
+          width: fit-content;
+          margin-top: 1.1rem;
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: #0038A8;
+          border-bottom: 1.5px solid rgba(0, 56, 168, 0.35);
+          padding-bottom: 2px;
+          transition: border-color 0.2s;
+        }
+        .cl-hero__events:hover { border-color: #0038A8; }
       `}</style>
     </>
   );

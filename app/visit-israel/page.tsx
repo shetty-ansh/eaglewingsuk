@@ -114,6 +114,9 @@ export default function VisitIsraelPage() {
                 Young Adults
               </Link>
             </div>
+            <Link href="/events" className="vi-hero__events">
+              See upcoming events &rarr;
+            </Link>
           </div>
           {/* Hero image — full bleed right panel */}
           <div className="vi-hero__img-panel">
@@ -625,6 +628,21 @@ export default function VisitIsraelPage() {
             padding: 2rem 1.25rem 0;
           }
         }
+        .vi-hero__events {
+          display: block;
+          width: fit-content;
+          margin-top: 1.1rem;
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: #0038A8;
+          border-bottom: 1.5px solid rgba(0, 56, 168, 0.35);
+          padding-bottom: 2px;
+          transition: border-color 0.2s;
+        }
+        .vi-hero__events:hover { border-color: #0038A8; }
       `}</style>
     </>
   );

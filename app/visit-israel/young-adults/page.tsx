@@ -147,6 +147,9 @@ export default function YoungAdultsPage() {
             <a href="#enquire" className="ya-hero__btn">
               Register interest &darr;
             </a>
+            <Link href="/events" className="ya-hero__events">
+              See upcoming events &rarr;
+            </Link>
           </div>
         </section>
 
@@ -554,6 +557,21 @@ export default function YoungAdultsPage() {
           .ya-practical__inner { grid-template-columns: 1fr; gap: 1.5rem; }
           .ya-enquiry { padding: 3rem 1.25rem 4rem; }
         }
+        .ya-hero__events {
+          display: block;
+          width: fit-content;
+          margin-top: 1.1rem;
+          font-size: 0.75rem;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: #0038A8;
+          border-bottom: 1.5px solid rgba(0, 56, 168, 0.35);
+          padding-bottom: 2px;
+          transition: border-color 0.2s;
+        }
+        .ya-hero__events:hover { border-color: #0038A8; }
       `}</style>
     </>
   );

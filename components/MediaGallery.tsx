@@ -136,7 +136,7 @@ export default function MediaGallery({ videos, images }: MediaGalleryProps) {
         .mg__tile:focus-visible {
           transform: scale(1.1);
           z-index: 5;
-          box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+          box-shadow: 0 4px 10px rgba(10, 14, 28, 0.12), 0 16px 36px rgba(10, 14, 28, 0.18);
         }
         .mg__tile--video { aspect-ratio: 16 / 9; }
         .mg__tile--image { margin-bottom: 6px; break-inside: avoid; min-height: 120px; }
