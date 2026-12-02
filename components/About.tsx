@@ -37,8 +37,8 @@ export default function About() {
       {/* ── Right Half (Laptop) / Bottom Half (Mobile): Frameless Image ── */}
       <div className="about__image-wrap">
         <img
-          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tabernacle_of_OP_Edit_1.jpg/500px-Tabernacle_of_OP_Edit_1.jpg"
-          alt="Eagles Wings UK ministry journey"
+          src="/images/bishop-hero.jpg"
+          alt="A speaker in a blue shirt raises one hand while addressing an outdoor gathering under a fig tree"
           className="about__image"
           loading="lazy"
         />
@@ -161,7 +161,7 @@ export default function About() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center;
+          object-position: 70% 30%;
           display: block;
           border-radius: 0;
           border: none;

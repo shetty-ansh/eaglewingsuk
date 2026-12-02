@@ -40,7 +40,7 @@ export default function Navbar() {
         role="banner"
         className="fixed inset-x-0 top-0 z-[100] h-[72px] bg-transparent border-b border-transparent"
       >
-        <div className="max-w-[1280px] mx-auto h-full px-8 flex items-center gap-8">
+        <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 min-[901px]:px-8 flex items-center gap-3 min-[901px]:gap-8">
 
           {/* Logo */}
           <Link
@@ -50,7 +50,7 @@ export default function Navbar() {
           >
             <span
               className={[
-                "font-[family-name:var(--font-primary)] text-[1rem] font-[900] tracking-[0.14em] uppercase",
+                "font-[family-name:var(--font-primary)] text-[0.88rem] sm:text-[1.15rem] min-[901px]:text-[1.7rem] font-[900] tracking-[0.08em] sm:tracking-[0.12em] uppercase leading-none whitespace-nowrap",
                 "transition-[color,text-shadow] duration-[400ms]",
                 isScrolled
                   ? "text-black [text-shadow:none]"
@@ -92,14 +92,14 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
 
             {/* Donate button */}
             <Link
               href="/donate"
               className={[
-                "no-underline font-[family-name:var(--font-manrope)] text-[0.72rem] font-semibold tracking-[0.16em] uppercase",
-                "px-5 py-[0.45rem] rounded-sm border-[1.5px]",
+                "no-underline font-[family-name:var(--font-manrope)] text-[0.65rem] sm:text-[0.72rem] font-semibold tracking-[0.12em] sm:tracking-[0.16em] uppercase",
+                "px-3 py-[0.38rem] sm:px-5 sm:py-[0.45rem] rounded-sm border-[1.5px]",
                 "transition-[background,border-color,color,box-shadow] duration-300",
                 isScrolled
                   ? "text-black border-black bg-transparent hover:bg-black hover:text-white"
@@ -115,16 +115,17 @@ export default function Navbar() {
 
             {/* Hamburger – visible below 900 px */}
             <button
+              type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="min-[901px]:hidden flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer"
+              className="min-[901px]:hidden shrink-0 flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer"
             >
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
                   className={[
-                    "block h-[1.5px] rounded-sm transition-colors duration-300",
+                    "block w-full h-[1.5px] rounded-sm transition-colors duration-300",
                     isScrolled ? "bg-black" : "bg-white/85",
                   ].join(" ")}
                 />
