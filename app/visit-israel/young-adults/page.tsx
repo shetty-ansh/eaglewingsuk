@@ -1,3 +1,4 @@
+import ScrollGallery from "@/components/ScrollGallery";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -23,7 +24,7 @@ const HERO = {
   title: "Encounter",
   titleAccent: "The Real",
   subtitle:
-    "A generation is searching for something that holds. Israel is not just history — it is the ground of an unbroken claim: that Jesus of Nazareth rose from the dead, and that changes everything. Come and see for yourself.",
+    "Israel is the ground of an unbroken claim: that Jesus rose from the dead. Come and see for yourself.",
 };
 
 const HIGHLIGHTS = [
@@ -31,56 +32,53 @@ const HIGHLIGHTS = [
     id: "01",
     icon: "\u2693",
     title: "The Empty Tomb",
-    desc: "Stand in the place of the resurrection. Not an idea — a site. The stone was rolled away here.",
+    desc: "Stand in the place of the resurrection.",
   },
   {
     id: "02",
     icon: "\u{1F30A}",
     title: "Galilee & the Sea",
-    desc: "Worship on the water. Walk the hillside of the Beatitudes. The Sermon on the Mount is not an abstract ethic — it was preached on grass.",
+    desc: "Worship on the water and walk the hillside of the Beatitudes.",
   },
   {
     id: "03",
     icon: "\u{1F334}",
     title: "Gethsemane",
-    desc: "Among two-thousand-year-old olive trees, process your own wrestlings in the garden where He prayed His.",
+    desc: "Among ancient olive trees, in the garden where He prayed.",
   },
   {
     id: "04",
     icon: "\ud83c\udfbc",
     title: "Worship & Community",
-    desc: "Evening worship, shared meals, and conversations that go deep — built into every leg of the journey.",
+    desc: "Evening worship, shared meals and deep conversation.",
   },
   {
     id: "05",
     icon: "\u{1F4D6}",
     title: "Scripture Come Alive",
-    desc: "Every site unlocks a passage you thought you knew. Guides who live the land open the Word in situ.",
+    desc: "Every site unlocks a passage you thought you knew.",
   },
   {
     id: "06",
     icon: "\u2764\ufe0f",
     title: "Safe & Well-Supported",
-    desc: "Eagle\u2019s Wings leaders accompany every trip. You are known, cared for, and not just a seat on a coach.",
+    desc: "Eagle's Wings leaders accompany every trip. You are known and cared for.",
   },
 ];
 
-const PHOTOS = [
-  {
-    id: "p1",
-    src: "https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=900&h=700&fit=crop&crop=center",
-    alt: "The Jordan River at the baptism site",
-  },
-  {
-    id: "p2",
-    src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&h=700&fit=crop&crop=center",
-    alt: "Golden hour over the Sea of Galilee",
-  },
-  {
-    id: "p3",
-    src: "https://images.unsplash.com/photo-1562408590-e32931084e23?w=900&h=700&fit=crop&crop=center",
-    alt: "Jerusalem walls at dusk",
-  },
+const HERO_PHOTO = {
+  src: "/images/visit-youth-1-web.jpg",
+  alt: "A young traveller in an Eagle's Wings shirt, eyes closed in prayer",
+};
+
+// Scrollable gallery — swipe or scroll sideways
+const GALLERY = [
+  { src: "/images/visit-youth2-web.jpg", alt: "A speaker addresses young travellers in a Jerusalem room" },
+  { src: "/images/visit-youth4-web.jpg", alt: "Two men embrace in the Jordan River after their baptism" },
+  { src: "/images/israel2-web.jpg", alt: "The Church of All Nations in the Garden of Gethsemane" },
+  { src: "/images/israel3-web.jpg", alt: "Olive terraces and the old city wall beneath Jerusalem" },
+  { src: "/images/israel5-web.jpg", alt: "The synagogue ruins at Capernaum on the shore of Galilee" },
+  { src: "/images/visit-israel3-web.jpg", alt: "A baptism in the Jordan River" },
 ];
 
 const TESTIMONIES: Testimonial[] = [
@@ -129,8 +127,8 @@ export default function YoungAdultsPage() {
         <section className="ya-hero">
           <div className="ya-hero__img-panel">
             <Image
-              src={PHOTOS[0].src}
-              alt={PHOTOS[0].alt}
+              src={HERO_PHOTO.src}
+              alt={HERO_PHOTO.alt}
               fill
               className="ya-hero__img"
               priority
@@ -170,19 +168,9 @@ export default function YoungAdultsPage() {
           </div>
         </section>
 
-        {/* ── Photography strip ────────────────────────────────── */}
-        <div className="ya-photo-strip">
-          {PHOTOS.map((p) => (
-            <div key={p.id} className="ya-photo-strip__cell">
-              <Image
-                src={p.src}
-                alt={p.alt}
-                fill
-                className="ya-photo-strip__img"
-                sizes="(max-width: 580px) 100vw, 33vw"
-              />
-            </div>
-          ))}
+        {/* ── Image gallery ────────────────────────────────── */}
+        <div className="ya-gallery-wrap">
+          <ScrollGallery items={GALLERY} />
         </div>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
@@ -433,26 +421,6 @@ export default function YoungAdultsPage() {
         }
 
         /* ── Photo strip ── */
-        .ya-photo-strip {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          border-top: 1px solid rgba(0,56,168,0.1);
-          border-left: 1px solid rgba(0,56,168,0.1);
-        }
-        .ya-photo-strip__cell {
-          position: relative;
-          aspect-ratio: 3 / 2;
-          overflow: hidden;
-          border-right: 1px solid rgba(0,56,168,0.1);
-          border-bottom: 1px solid rgba(0,56,168,0.1);
-          background: #e8ecf5;
-        }
-        .ya-photo-strip__img {
-          object-fit: cover;
-          object-position: center;
-          transition: transform 0.6s ease;
-        }
-        .ya-photo-strip__cell:hover .ya-photo-strip__img { transform: scale(1.04); }
 
         /* ── Testimonies ── */
         .ya-testimonies {
@@ -573,16 +541,14 @@ export default function YoungAdultsPage() {
           .ya-hero__img-panel { height: 55vw; min-height: 300px; border-right: none; border-bottom: 1px solid rgba(0,56,168,0.12); }
           .ya-hero__inner { padding: 3rem 1.5rem 2.5rem; }
           .ya-highlights__grid { grid-template-columns: repeat(2, 1fr); }
-          .ya-photo-strip { grid-template-columns: 1fr 1fr; }
           .ya-practical__inner { grid-template-columns: 1fr 1fr; }
         }
+        /* ── Scrollable gallery ─ */
         @media (max-width: 580px) {
           .ya-topbar { padding: 1rem 1.25rem; }
           .ya-hero__inner { padding: 2.5rem 1.25rem 2rem; }
           .ya-highlights { padding: 3rem 1.25rem; }
           .ya-highlights__grid { grid-template-columns: 1fr; }
-          .ya-photo-strip { grid-template-columns: 1fr; }
-          .ya-photo-strip__cell { aspect-ratio: 4/3; }
           .ya-testimonies { padding: 3rem 1.25rem; }
           .ya-practical { padding: 2.5rem 1.25rem; }
           .ya-practical__inner { grid-template-columns: 1fr; gap: 1.5rem; }

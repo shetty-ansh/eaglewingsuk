@@ -23,36 +23,8 @@ const HERO = {
   title: "Walk Where",
   titleAccent: "Jesus Walked",
   subtitle:
-    "Some encounters with God cannot be explained — they must be experienced. Israel is not a holiday. It is a reckoning. A place where the ancient and the living collide, and the Scriptures breathe.",
+    "Some encounters with God cannot be explained — they must be experienced.",
 };
-
-// Trip photography — Unsplash (already whitelisted in next.config.ts)
-const PHOTOS = [
-  {
-    id: "p1",
-    src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&h=600&fit=crop&crop=center",
-    alt: "The Sea of Galilee at golden hour",
-    caption: "Sea of Galilee",
-  },
-  {
-    id: "p2",
-    src: "https://images.unsplash.com/photo-1562408590-e32931084e23?w=900&h=600&fit=crop&crop=center",
-    alt: "Jerusalem Old City walls at sunrise",
-    caption: "Jerusalem",
-  },
-  {
-    id: "p3",
-    src: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=900&h=600&fit=crop&crop=center",
-    alt: "Olive trees in the Garden of Gethsemane",
-    caption: "Gethsemane",
-  },
-  {
-    id: "p4",
-    src: "https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=900&h=600&fit=crop&crop=center",
-    alt: "The Jordan River at baptism site",
-    caption: "Jordan River",
-  },
-];
 
 const PULL_QUOTE = {
   text: "\u201cStanding at the Sea of Galilee, knowing He stood there too, changed everything. I returned a different pastor.\u201d",
@@ -93,7 +65,7 @@ const ROUTES = [
     eyebrow: "For Pastors & Elders",
     title: "Church Leaders",
     body:
-      "A curated pilgrimage for those who carry the congregation — itineraries shaped around leadership renewal, prophetic sites, and unhurried time in the Word on the very ground it was written.",
+      "A pilgrimage for those who carry the congregation.",
     cta: "Explore this trip",
   },
   {
@@ -102,7 +74,7 @@ const ROUTES = [
     eyebrow: "Ages 18\u201335",
     title: "Young Adults",
     body:
-      "A journey designed to anchor the next generation in the unchanging story of Jesus — combining immersive historical sites with worship, fellowship, and space to encounter God deeply.",
+      "A journey to anchor the next generation in the story of Jesus.",
     cta: "Explore this trip",
   },
 ];
@@ -146,8 +118,8 @@ export default function VisitIsraelPage() {
           {/* Hero image — full bleed right panel */}
           <div className="vi-hero__img-panel">
             <Image
-              src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&h=900&fit=crop&crop=center"
-              alt="The Sea of Galilee at golden hour"
+              src="/images/visit-israel2-web.jpg"
+              alt="Eagle's Wings group in front of the Dome of the Rock in Jerusalem"
               fill
               className="vi-hero__img"
               priority
@@ -164,22 +136,6 @@ export default function VisitIsraelPage() {
           <cite className="vi-pull-quote__attr">{PULL_QUOTE.attribution}</cite>
           <span className="vi-pull-quote__rule" aria-hidden="true" />
         </div>
-
-        {/* ── Photography grid ─────────────────────────────────── */}
-        <section className="vi-photos" aria-label="Trip photography">
-          {PHOTOS.map((p) => (
-            <div key={p.id} className="vi-photos__cell">
-              <Image
-                src={p.src}
-                alt={p.alt}
-                fill
-                className="vi-photos__img"
-                sizes="(max-width: 580px) 100vw, (max-width: 900px) 50vw, 25vw"
-              />
-              <span className="vi-photos__caption">{p.caption}</span>
-            </div>
-          ))}
-        </section>
 
         {/* ── Route cards ──────────────────────────────────────── */}
         <section className="vi-routes">
@@ -221,8 +177,7 @@ export default function VisitIsraelPage() {
                 Take the first <span className="vi-enquiry__title-em">step</span>
               </h2>
               <p className="vi-enquiry__subtitle">
-                Fill in this short form and we&apos;ll send you full details of the trip that fits
-                your season. No commitment — just a conversation.
+                Fill in the short form and we&apos;ll send you the details. No commitment.
               </p>
             </div>
             <VisitIsraelForm audience="general" />
@@ -436,48 +391,6 @@ export default function VisitIsraelPage() {
         }
 
         /* ═══════════════════════════════════════════════════════════
-           PHOTOGRAPHY GRID — 4 equal cells
-        ═══════════════════════════════════════════════════════════ */
-        .vi-photos {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          border-top: 1px solid rgba(0, 56, 168, 0.1);
-          border-left: 1px solid rgba(0, 56, 168, 0.1);
-        }
-        .vi-photos__cell {
-          position: relative;
-          aspect-ratio: 3 / 4;
-          overflow: hidden;
-          border-right: 1px solid rgba(0, 56, 168, 0.1);
-          border-bottom: 1px solid rgba(0, 56, 168, 0.1);
-          background: #e8ecf5;
-        }
-        .vi-photos__img {
-          object-fit: cover;
-          object-position: center;
-          transition: transform 0.6s ease;
-        }
-        .vi-photos__cell:hover .vi-photos__img {
-          transform: scale(1.05);
-        }
-        .vi-photos__caption {
-          position: absolute;
-          bottom: 0.75rem;
-          left: 0.9rem;
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.65rem;
-          font-weight: 600;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.85);
-          background: rgba(0,0,0,0.3);
-          backdrop-filter: blur(4px);
-          -webkit-backdrop-filter: blur(4px);
-          padding: 0.2rem 0.5rem;
-          border-radius: 1px;
-        }
-
-        /* ═══════════════════════════════════════════════════════════
            ROUTE CARDS
         ═══════════════════════════════════════════════════════════ */
         .vi-routes {
@@ -674,12 +587,6 @@ export default function VisitIsraelPage() {
             padding: 3rem 1.5rem 2.5rem;
             max-width: 100%;
           }
-          .vi-photos {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .vi-photos__cell {
-            aspect-ratio: 4 / 3;
-          }
           .vi-routes__grid {
             grid-template-columns: 1fr;
           }
@@ -704,12 +611,6 @@ export default function VisitIsraelPage() {
           }
           .vi-hero__inner {
             padding: 2.5rem 1.25rem 2rem;
-          }
-          .vi-photos {
-            grid-template-columns: 1fr 1fr;
-          }
-          .vi-photos__cell {
-            aspect-ratio: 1 / 1;
           }
           .vi-route-card {
             padding: 2rem 1.25rem;

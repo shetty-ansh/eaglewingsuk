@@ -23,7 +23,7 @@ const HERO = {
   title: "Lead From",
   titleAccent: "The Source",
   subtitle:
-    "Every faithful leader needs to return to the ground where the Story began. This pilgrimage is not a retreat from ministry — it is a descent into its very roots, so you lead with roots and not just words.",
+    "Return to the ground where the Story began, and lead from its roots.",
 };
 
 const ITINERARY = [
@@ -31,49 +31,49 @@ const ITINERARY = [
     id: "01",
     day: "Day 1\u20132",
     place: "Jerusalem",
-    desc: "Arrive, rest, and orientate. Evening walk on the Old City walls at dusk — the city laid out before you as it was before Jesus.",
+    desc: "Arrive, rest, and walk the Old City walls at dusk.",
   },
   {
     id: "02",
     day: "Day 3\u20134",
     place: "The Mount of Olives & Gethsemane",
-    desc: "Unhurried hours in the garden. Time for personal prayer, journalling, and a guided reflection on servant leadership from Mark 10.",
+    desc: "Unhurried prayer in the garden, with a reflection on servant leadership.",
   },
   {
     id: "03",
     day: "Day 5",
     place: "The Via Dolorosa",
-    desc: "Walk the route of the cross as a leadership team. Afternoon debrief and worship in a private upper room.",
+    desc: "Walk the route of the cross together, then worship.",
   },
   {
     id: "04",
     day: "Day 6\u20137",
     place: "Galilee",
-    desc: "The Sermon on the Mount hillside, the synagogue at Capernaum, and a boat crossing on the Sea — concluding with an open time for vision and prayer.",
+    desc: "The Sermon on the Mount hillside, Capernaum, and a crossing of the Sea.",
   },
   {
     id: "05",
     day: "Day 8",
     place: "The Jordan River",
-    desc: "Renewal and recommissioning prayers at the baptism site. Depart renewed.",
+    desc: "Renewal and recommissioning prayers at the baptism site.",
   },
 ];
 
 const PHOTOS = [
   {
     id: "p1",
-    src: "https://images.unsplash.com/photo-1562408590-e32931084e23?w=900&h=700&fit=crop&crop=center",
-    alt: "Jerusalem Old City at sunrise",
+    src: "/images/visit-leaders2-web.jpg",
+    alt: "Three men rejoice in the Jordan River after their baptism",
   },
   {
     id: "p2",
-    src: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=900&h=700&fit=crop&crop=center",
-    alt: "Ancient olive trees in Gethsemane",
+    src: "/images/visit-leaders-web.jpg",
+    alt: "Pastors and leaders praying at the Western Wall in Jerusalem",
   },
   {
     id: "p3",
-    src: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&h=700&fit=crop&crop=center",
-    alt: "The Sea of Galilee at golden hour",
+    src: "/images/our-story-web.jpg",
+    alt: "A teacher speaks to the group on the Mount of Olives overlooking Jerusalem",
   },
 ];
 
