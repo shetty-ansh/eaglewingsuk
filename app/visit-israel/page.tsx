@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import {
   TestimonialCarousel,
   type Testimonial,
@@ -14,73 +15,92 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — replace with spreadsheet fetch later
+// CONTENT — loaded from "visit_israel" tab of the Google Sheet (key | value)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const HERO = {
-  eyebrow: "Holy Land Pilgrimage",
-  title: "Walk Where",
-  titleAccent: "Jesus Walked",
-  subtitle:
-    "Some encounters with God cannot be explained — they must be experienced.",
+const DEFAULTS = {
+  hero_eyebrow: "Holy Land Pilgrimage",
+  hero_title: "Walk Where",
+  hero_title_accent: "Jesus Walked",
+  hero_subtitle: "Some encounters with God cannot be explained — they must be experienced.",
+  hero_primary_cta: "Church Leaders",
+  hero_secondary_cta: "Young Adults",
+  hero_events_cta: "See upcoming events",
+  hero_image: "/images/visit-israel2-web.jpg",
+  hero_image_alt: "Eagle's Wings group in front of the Dome of the Rock in Jerusalem",
+  pull_quote:
+    "\u201cStanding at the Sea of Galilee, knowing He stood there too, changed everything. I returned a different pastor.\u201d",
+  pull_quote_attribution: "Rev. Jonathan H., Bristol",
+  routes_label: "Choose your journey",
+  route1_eyebrow: "For Pastors & Elders",
+  route1_title: "Church Leaders",
+  route1_body: "A pilgrimage for those who carry the congregation.",
+  route1_cta: "Explore this trip",
+  route2_eyebrow: "Ages 18\u201335",
+  route2_title: "Young Adults",
+  route2_body: "A journey to anchor the next generation in the story of Jesus.",
+  route2_cta: "Explore this trip",
+  testimonies_eyebrow: "Voices from the journey",
+  testimonies_title: "What travellers",
+  testimonies_title_accent: "say",
+  testimony1_name: "Pastor Sarah L.",
+  testimony1_title: "Church Leader, Manchester",
+  testimony1_text:
+    "I had read Luke 24 a hundred times. Walking the Emmaus road changed what I saw in every single verse. I wept for an hour and have never preached the same since.",
+  testimony1_image:
+    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
+  testimony2_name: "Daniel K.",
+  testimony2_title: "Young Adult, Birmingham",
+  testimony2_text:
+    "As a young adult who had wrestled with faith, standing in the empty tomb left me with nothing to argue about. It was simply and utterly real.",
+  testimony2_image:
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
+  testimony3_name: "Elder Ruth & Team",
+  testimony3_title: "Church Leadership Team, London",
+  testimony3_text:
+    "Our elders\u2019 team went together. We came home unified in a way years of meetings hadn\u2019t achieved. God did it on the mount of Beatitudes.",
+  testimony3_image:
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
+  cta_eyebrow: "Register your interest",
+  cta_title: "Take the first",
+  cta_title_accent: "step",
+  cta_subtitle: "Get in touch through our enquiry form and we\u2019ll send you the details. No commitment.",
+  cta_button: "Register interest",
 };
 
-const PULL_QUOTE = {
-  text: "\u201cStanding at the Sea of Galilee, knowing He stood there too, changed everything. I returned a different pastor.\u201d",
-  attribution: "Rev. Jonathan H., Bristol",
-};
-
-const TESTIMONIES: Testimonial[] = [
-  {
-    name: "Pastor Sarah L.",
-    title: "Church Leader, Manchester",
-    description:
-      "I had read Luke 24 a hundred times. Walking the Emmaus road changed what I saw in every single verse. I wept for an hour and have never preached the same since.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Daniel K.",
-    title: "Young Adult, Birmingham",
-    description:
-      "As a young adult who had wrestled with faith, standing in the empty tomb left me with nothing to argue about. It was simply and utterly real.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Elder Ruth & Team",
-    title: "Church Leadership Team, London",
-    description:
-      "Our elders\u2019 team went together. We came home unified in a way years of meetings hadn\u2019t achieved. God did it on the mount of Beatitudes.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
-  },
-];
-
-const ROUTES = [
-  {
-    id: "church-leaders",
-    href: "/visit-israel/church-leaders",
-    eyebrow: "For Pastors & Elders",
-    title: "Church Leaders",
-    body:
-      "A pilgrimage for those who carry the congregation.",
-    cta: "Explore this trip",
-  },
-  {
-    id: "young-adults",
-    href: "/visit-israel/young-adults",
-    eyebrow: "Ages 18\u201335",
-    title: "Young Adults",
-    body:
-      "A journey to anchor the next generation in the story of Jesus.",
-    cta: "Explore this trip",
-  },
-];
+type Content = typeof DEFAULTS;
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function VisitIsraelPage() {
+export default async function VisitIsraelPage() {
+  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel"));
+
+  const routes = [
+    {
+      id: "church-leaders",
+      href: "/visit-israel/church-leaders",
+      eyebrow: c.route1_eyebrow,
+      title: c.route1_title,
+      body: c.route1_body,
+      cta: c.route1_cta,
+    },
+    {
+      id: "young-adults",
+      href: "/visit-israel/young-adults",
+      eyebrow: c.route2_eyebrow,
+      title: c.route2_title,
+      body: c.route2_body,
+      cta: c.route2_cta,
+    },
+  ];
+
+  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
+    name: c[`testimony${n}_name` as keyof Content],
+    title: c[`testimony${n}_title` as keyof Content],
+    description: c[`testimony${n}_text` as keyof Content],
+    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
+  }));
+
   return (
     <>
       <main className="vi-page">
@@ -98,30 +118,30 @@ export default function VisitIsraelPage() {
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="vi-hero">
           <div className="vi-hero__inner">
-            <span className="vi-hero__eyebrow">{HERO.eyebrow}</span>
+            <span className="vi-hero__eyebrow">{c.hero_eyebrow}</span>
             <h1 className="vi-hero__title">
-              {HERO.title}
+              {c.hero_title}
               <br />
-              <span className="vi-hero__title-em">{HERO.titleAccent}</span>
+              <span className="vi-hero__title-em">{c.hero_title_accent}</span>
             </h1>
-            <p className="vi-hero__subtitle">{HERO.subtitle}</p>
+            <p className="vi-hero__subtitle">{c.hero_subtitle}</p>
             <div className="vi-hero__ctas">
               <Link href="/visit-israel/church-leaders" className="vi-hero__btn vi-hero__btn--primary">
-                Church Leaders
+                {c.hero_primary_cta}
               </Link>
               <Link href="/visit-israel/young-adults" className="vi-hero__btn vi-hero__btn--ghost">
-                Young Adults
+                {c.hero_secondary_cta}
               </Link>
             </div>
             <Link href="/events" className="vi-hero__events">
-              See upcoming events &rarr;
+              {c.hero_events_cta} &rarr;
             </Link>
           </div>
           {/* Hero image — full bleed right panel */}
           <div className="vi-hero__img-panel">
             <Image
-              src="/images/visit-israel2-web.jpg"
-              alt="Eagle's Wings group in front of the Dome of the Rock in Jerusalem"
+              src={normaliseImageUrl(c.hero_image)}
+              alt={c.hero_image_alt}
               fill
               className="vi-hero__img"
               priority
@@ -134,18 +154,18 @@ export default function VisitIsraelPage() {
         {/* ── Pull quote ───────────────────────────────────────── */}
         <div className="vi-pull-quote">
           <span className="vi-pull-quote__rule" aria-hidden="true" />
-          <blockquote className="vi-pull-quote__text">{PULL_QUOTE.text}</blockquote>
-          <cite className="vi-pull-quote__attr">{PULL_QUOTE.attribution}</cite>
+          <blockquote className="vi-pull-quote__text">{c.pull_quote}</blockquote>
+          <cite className="vi-pull-quote__attr">{c.pull_quote_attribution}</cite>
           <span className="vi-pull-quote__rule" aria-hidden="true" />
         </div>
 
         {/* ── Route cards ──────────────────────────────────────── */}
         <section className="vi-routes">
           <div className="vi-routes__label">
-            <span className="vi-routes__label-text">Choose your journey</span>
+            <span className="vi-routes__label-text">{c.routes_label}</span>
           </div>
           <div className="vi-routes__grid">
-            {ROUTES.map((r) => (
+            {routes.map((r) => (
               <Link key={r.id} href={r.href} className="vi-route-card">
                 <span className="vi-route-card__eyebrow">{r.eyebrow}</span>
                 <h2 className="vi-route-card__title">{r.title}</h2>
@@ -162,26 +182,25 @@ export default function VisitIsraelPage() {
         {/* ── Testimonies ──────────────────────────────────────── */}
         <section className="vi-testimonies">
           <div className="vi-testimonies__header">
-            <span className="vi-testimonies__eyebrow">Voices from the journey</span>
+            <span className="vi-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
             <h2 className="vi-testimonies__title">
-              What travellers <span className="vi-testimonies__title-em">say</span>
+              {c.testimonies_title}{" "}
+              <span className="vi-testimonies__title-em">{c.testimonies_title_accent}</span>
             </h2>
           </div>
-          <TestimonialCarousel testimonials={TESTIMONIES} />
+          <TestimonialCarousel testimonials={testimonies} />
         </section>
 
         {/* ── CTA Band ─────────────────────────────────────────── */}
         <section className="vi-cta">
           <div className="vi-cta__inner">
-            <span className="vi-cta__eyebrow">Register your interest</span>
+            <span className="vi-cta__eyebrow">{c.cta_eyebrow}</span>
             <h2 className="vi-cta__title">
-              Take the first <span className="vi-cta__title-em">step</span>
+              {c.cta_title} <span className="vi-cta__title-em">{c.cta_title_accent}</span>
             </h2>
-            <p className="vi-cta__subtitle">
-              Get in touch through our enquiry form and we&apos;ll send you the details. No commitment.
-            </p>
+            <p className="vi-cta__subtitle">{c.cta_subtitle}</p>
             <Link href="/#reach-out" className="vi-cta__btn">
-              Register interest <span aria-hidden="true">&rarr;</span>
+              {c.cta_button} <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </section>

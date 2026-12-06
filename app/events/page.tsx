@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { loadSheetKeyValues, loadSheetRows, withDefaults } from "@/lib/sheets";
+import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
+import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import { DUMMY_EVENTS, DUMMY_EVENT_GALLERY, showDummy } from "@/lib/dummy";
 
 export const metadata: Metadata = {
@@ -12,8 +13,7 @@ export const metadata: Metadata = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENT — loaded from the Google Sheet:
-//   "events_page"   key | value   page header, empty-state and CTA text
-//   "events"        list          one row per upcoming event (shown top to bottom)
+//   "events"        key | value   page text + numbered events (event1_title, event1_date, …)
 //   "event_gallery" list          photos of previous events (image_url, caption)
 // The defaults below are used if a tab can't be read or a cell is left blank.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -23,13 +23,17 @@ const DEFAULTS = {
   title_accent: "& Gatherings",
   subtitle:
     "Retreats, conferences, and moments of renewal for the leaders who carry the church.",
-  upcoming_heading: "Upcoming",
+  upcoming_heading: "Coming Up",
   empty_message: "No upcoming events have been announced yet. Please check back soon.",
   gallery_heading: "Previous Gatherings",
   gallery_subtitle: "A glimpse of the people and places we have gathered.",
   cta_heading: "Can’t find what you’re looking for?",
   cta_body:
     "Reach out to us directly — we’d love to hear from you and help you find the right gathering, retreat, or connection.",
+  cta_primary_label: "Reach Out",
+  cta_primary_href: "/#reach-out",
+  cta_ghost_label: "What We Do",
+  cta_ghost_href: "/what-we-do",
 };
 
 // Only http(s) links are rendered as buttons, so a mistyped sheet cell can't create an unsafe link.
@@ -39,15 +43,35 @@ function safeUrl(url: string | undefined): string | null {
 }
 
 export default async function EventsPage() {
-  const [pageText, eventRows, galleryRows] = await Promise.all([
-    loadSheetKeyValues("events_page"),
-    loadSheetRows("events"),
+  const [pageText, galleryRows] = await Promise.all([
+    loadSheetKeyValues("events"),
     loadSheetRows("event_gallery"),
   ]);
 
   const content = withDefaults(DEFAULTS, pageText);
 
-  const realEvents = (eventRows ?? []).filter((e) => e.title);
+  // Extract numbered events (event1_*, event2_*, ...) in numerical order
+  const eventNums = Array.from(
+    new Set(
+      Object.keys(pageText)
+        .map((k) => k.match(/^event(\d+)_title$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const realEvents = eventNums
+    .map((n) => ({
+      title: (pageText[`event${n}_title`] ?? "").trim(),
+      date: (pageText[`event${n}_date`] ?? "").trim(),
+      time: (pageText[`event${n}_time`] ?? "").trim(),
+      location: (pageText[`event${n}_location`] ?? "").trim(),
+      description: (pageText[`event${n}_description`] ?? "").trim(),
+      image_url: (pageText[`event${n}_image_url`] ?? "").trim(),
+      button_label: (pageText[`event${n}_button_label`] ?? "").trim(),
+      button_url: (pageText[`event${n}_button_url`] ?? "").trim(),
+    }))
+    .filter((e) => e.title !== "");
+
   const realGallery = (galleryRows ?? []).filter((g) => g.image_url);
   // Sample content for previewing the design (development only; see lib/dummy.ts)
   const events = realEvents.length > 0 || !showDummy() ? realEvents : DUMMY_EVENTS;
@@ -55,17 +79,8 @@ export default async function EventsPage() {
 
   return (
     <>
+      <SubtleDitherBg />
       <main className="ev-page">
-
-        {/* ── Topbar ────────────────────────────────────────────── */}
-        <div className="ev-topbar">
-          <Link href="/" className="ev-topbar__back">
-            <span aria-hidden="true">&larr;</span> Home
-          </Link>
-          <span className="ev-topbar__breadcrumb">
-            Eagle&apos;s Wings Ministries UK
-          </span>
-        </div>
 
         {/* ── Page Header ───────────────────────────────────────── */}
         <div className="ev-header">
@@ -98,7 +113,13 @@ export default async function EventsPage() {
                     <article className="ev-tl__card">
                       {e.image_url && (
                         <div className="ev-tl__media">
-                          <img src={e.image_url} alt={e.title} className="ev-tl__img" loading="lazy" />
+                          <img
+                            src={normaliseImageUrl(e.image_url)}
+                            alt={e.title}
+                            className="ev-tl__img"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
                         </div>
                       )}
                       <div className="ev-tl__body">
@@ -130,10 +151,11 @@ export default async function EventsPage() {
               {gallery.map((g, i) => (
                 <figure key={`${g.image_url}-${i}`} className="ev-gallery__item">
                   <img
-                    src={g.image_url}
+                    src={normaliseImageUrl(g.image_url)}
                     alt={g.caption || "Photo from a previous Eagle’s Wings gathering"}
                     className="ev-gallery__img"
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                   />
                   {g.caption && <figcaption className="ev-gallery__caption">{g.caption}</figcaption>}
                 </figure>
@@ -148,11 +170,11 @@ export default async function EventsPage() {
             <h2 className="ev-cta__heading">{content.cta_heading}</h2>
             <p className="ev-cta__body">{content.cta_body}</p>
             <div className="ev-cta__actions">
-              <Link href="/#reach-out" className="ev-cta__btn ev-cta__btn--primary">
-                Reach Out
+              <Link href={content.cta_primary_href} className="ev-cta__btn ev-cta__btn--primary">
+                {content.cta_primary_label}
               </Link>
-              <Link href="/what-we-do" className="ev-cta__btn ev-cta__btn--ghost">
-                What We Do
+              <Link href={content.cta_ghost_href} className="ev-cta__btn ev-cta__btn--ghost">
+                {content.cta_ghost_label}
               </Link>
             </div>
           </div>
@@ -172,47 +194,11 @@ export default async function EventsPage() {
            PAGE SHELL
         ═══════════════════════════════════════════════════════════ */
         .ev-page {
-          background: #ffffff;
+          position: relative;
+          z-index: 1;
+          background: transparent;
           min-height: 100vh;
           padding-top: 72px;
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           TOPBAR — matches /what-we-do topbar
-        ═══════════════════════════════════════════════════════════ */
-        .ev-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.75rem;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
-        }
-        .ev-topbar__back {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.75rem;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #888888;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          transition: color 0.2s;
-        }
-        .ev-topbar__back:hover { color: #0038A8; }
-
-        .ev-topbar__breadcrumb {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
-          font-weight: 400;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #bbbbbb;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -221,18 +207,19 @@ export default async function EventsPage() {
         .ev-header {
           max-width: 1280px;
           margin: 0 auto;
-          padding: 4rem 2rem 3rem;
+          padding: 3rem 2rem 1.5rem;
           text-align: center;
         }
 
         .ev-header__title {
           font-family: var(--font-primary), serif;
-          font-size: clamp(2.8rem, 7vw, 5.5rem);
+          font-size: clamp(1.35rem, 6vw, 4.1rem);
           font-weight: 900;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.05em;
           text-transform: uppercase;
           color: #0a0a0a;
           line-height: 1.1;
+          white-space: nowrap;
           margin: 0 0 1rem;
         }
 
@@ -240,7 +227,7 @@ export default async function EventsPage() {
           color: #0038A8;
           font-weight: 900;
           font-style: normal;
-          letter-spacing: 0.1em;
+          letter-spacing: 0.05em;
           text-transform: uppercase;
           font-family: var(--font-primary), serif;
         }
@@ -282,9 +269,9 @@ export default async function EventsPage() {
            UPCOMING — vertical stack of rectangular cards
         ═══════════════════════════════════════════════════════════ */
         .ev-upcoming {
-          max-width: 960px;
+          max-width: 1060px;
           margin: 0 auto;
-          padding: 1rem 2rem 4rem;
+          padding: 0.5rem 2rem 3.5rem;
         }
         .ev-empty {
           font-family: var(--font-manrope), sans-serif;
@@ -302,7 +289,7 @@ export default async function EventsPage() {
         .ev-tl {
           position: relative;
           list-style: none;
-          margin: 2.5rem 0 0;
+          margin: 1.5rem 0 0;
           padding: 0;
         }
         .ev-tl::before {
@@ -318,7 +305,7 @@ export default async function EventsPage() {
           display: grid;
           grid-template-columns: 120px 28px 1fr;
           align-items: start;
-          margin-bottom: 1.25rem;
+          margin-bottom: 1.5rem;
         }
         .ev-tl__date {
           padding-top: 0.85rem;
@@ -360,28 +347,28 @@ export default async function EventsPage() {
           overflow: hidden;
         }
         .ev-tl__media {
-          flex: 0 0 150px;
+          flex: 0 0 230px;
           background: #e8ecf5;
         }
         .ev-tl__img {
           display: block;
           width: 100%;
           height: 100%;
-          min-height: 120px;
+          min-height: 200px;
           object-fit: cover;
         }
         .ev-tl__body {
           flex: 1;
           min-width: 0;
-          padding: 0.9rem 1.15rem 1rem;
+          padding: 1.5rem 1.75rem 1.6rem;
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 0.3rem;
+          gap: 0.45rem;
         }
         .ev-tl__title {
           font-family: var(--font-primary), sans-serif;
-          font-size: 1rem;
+          font-size: 1.15rem;
           font-weight: 900;
           letter-spacing: 0.04em;
           text-transform: uppercase;
@@ -390,12 +377,12 @@ export default async function EventsPage() {
           margin: 0;
         }
         .ev-tl__loc {
-          font-size: 0.75rem;
+          font-size: 0.78rem;
           color: #888888;
           margin: 0;
         }
         .ev-tl__desc {
-          font-size: 0.85rem;
+          font-size: 0.9rem;
           font-weight: 300;
           line-height: 1.6;
           color: #555555;
@@ -425,15 +412,27 @@ export default async function EventsPage() {
           .ev-tl::before { left: 6px; }
           .ev-tl__item {
             grid-template-columns: 1fr;
-            padding-left: 28px;
+            padding-left: 22px;
             position: relative;
           }
-          .ev-tl__date { text-align: left; padding: 0 0 0.35rem; }
+          .ev-tl__date { text-align: left; padding: 0 0 0.45rem; }
           .ev-tl__time { display: inline; margin-left: 0.6rem; }
           .ev-tl__dot { position: absolute; left: 0; top: 0; width: 14px; }
           .ev-tl__dot::after { top: 0.15rem; }
-          .ev-tl__media { flex-basis: 96px; }
-          .ev-tl__body { padding: 0.75rem 0.9rem 0.85rem; }
+          .ev-tl__card {
+            flex-direction: column;
+          }
+          .ev-tl__media {
+            flex: none;
+            width: 100%;
+            height: 185px;
+          }
+          .ev-tl__img {
+            min-height: 0;
+            height: 100%;
+          }
+          .ev-tl__body { padding: 1.15rem 1.2rem 1.25rem; }
+          .ev-tl__title { font-size: 1.05rem; }
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -555,11 +554,12 @@ export default async function EventsPage() {
            MOBILE — cards stack image above text
         ═══════════════════════════════════════════════════════════ */
         @media (max-width: 580px) {
-          .ev-topbar {
-            padding: 1rem 1.25rem;
-          }
           .ev-header {
-            padding: 2.5rem 1.25rem 2rem;
+            padding: 2rem 1rem 1.25rem;
+          }
+          .ev-header__title,
+          .ev-header__title-em {
+            letter-spacing: 0.02em;
           }
           .ev-upcoming,
           .ev-gallery {

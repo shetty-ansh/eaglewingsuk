@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { TestimonialCarousel } from "@/components/ui/profile-card-testimonial-carousel";
+import { TestimonialCarousel, type Testimonial } from "@/components/ui/profile-card-testimonial-carousel";
 import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
-import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
+import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "What We Do | Eagle's Wings Ministries UK",
@@ -39,12 +39,27 @@ const DEFAULTS = {
 type Content = typeof DEFAULTS;
 
 export default async function WhatWeDoPage() {
-  const content = withDefaults(DEFAULTS, await loadSheetKeyValues("what_we_do"));
+  const [sheetValues, testimonialRows] = await Promise.all([
+    loadSheetKeyValues("what_we_do"),
+    loadSheetRows("testimonials"),
+  ]);
+  const content = withDefaults(DEFAULTS, sheetValues);
   const services = [1, 2, 3, 4].map((n) => ({
     title: content[`service${n}_title` as keyof Content],
     text: content[`service${n}_text` as keyof Content],
     image: normaliseImageUrl(content[`service${n}_image` as keyof Content]),
   }));
+  const testimonials: Testimonial[] = (testimonialRows ?? [])
+    .filter((r) => r.name && r.description)
+    .map((r) => ({
+      name: r.name,
+      title: r.title || "",
+      description: r.description,
+      imageUrl: normaliseImageUrl(
+        r.image_url ||
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
+      ),
+    }));
 
   return (
     <>
@@ -97,7 +112,7 @@ export default async function WhatWeDoPage() {
             <span className="wwd-testimonials__eyebrow">{content.testimonials_eyebrow}</span>
             <h2 className="wwd-testimonials__title">{content.testimonials_title}</h2>
           </div>
-          <TestimonialCarousel />
+          <TestimonialCarousel testimonials={testimonials.length > 0 ? testimonials : undefined} />
         </section>
 
       </main>
