@@ -8,12 +8,13 @@ const Dithering = lazy(() =>
   })),
 );
 
-export function SubtleDitherBg() {
+export function SubtleDitherBg({
+  className = "fixed inset-0 z-0 pointer-events-none bg-white",
+}: {
+  className?: string;
+}) {
   return (
-    <div
-      className="fixed inset-0 z-0 pointer-events-none bg-white"
-      aria-hidden="true"
-    >
+    <div className={className} aria-hidden="true">
       <Suspense fallback={null}>
         <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply">
           <Dithering
