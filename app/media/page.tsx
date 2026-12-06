@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import MediaGallery from "@/components/MediaGallery";
-import { loadSheetKeyValues, loadSheetRows, withDefaults } from "@/lib/sheets";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import { toMediaItems } from "@/lib/media";
 import { DUMMY_MEDIA, showDummy } from "@/lib/dummy";
 
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT
-//   "media_page" tab (key | value)  page intro and the three kinds of media
-//   "media" tab (list)              the videos and photos themselves
-//                                   (columns: type | title | url | thumbnail_url; see lib/media.ts)
+// CONTENT — loaded from the "media" tab of the Google Sheet (key | value).
+//   Page intro & types: hero_image, title, subtitle, type1_*, type2_*, type3_*
+//   Gallery items:      media1_type (video|image), media1_title, media1_url,
+//                       media1_thumbnail_url, media2_..., ...
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -46,11 +46,31 @@ type Content = typeof DEFAULTS;
 const safeLink = (url: string) => (/^https?:[/][/]/i.test(url) || url === "#gallery" ? url : "");
 
 export default async function MediaPage() {
-  const [pageText, mediaRows] = await Promise.all([
-    loadSheetKeyValues("media_page"),
-    loadSheetRows("media"),
-  ]);
+  const pageText = await loadSheetKeyValues("media");
   const content = withDefaults(DEFAULTS, pageText);
+
+  // Extract numbered media items (media1_*, media2_*, ...) in numerical order
+  const mediaNums = Array.from(
+    new Set(
+      Object.keys(pageText)
+        .map((k) => k.match(/^media(\d+)_url$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const mediaRows = mediaNums
+    .map((n) => {
+      const type = (pageText[`media${n}_type`] ?? "image").trim();
+      const rawUrl = (pageText[`media${n}_url`] ?? "").trim();
+      const rawThumb = (pageText[`media${n}_thumbnail_url`] ?? "").trim();
+      return {
+        type,
+        title: (pageText[`media${n}_title`] ?? "").trim(),
+        url: type.toLowerCase() === "image" ? normaliseImageUrl(rawUrl) : rawUrl,
+        thumbnail_url: rawThumb ? normaliseImageUrl(rawThumb) : "",
+      };
+    })
+    .filter((m) => m.url !== "");
 
   let { videos, images } = toMediaItems(mediaRows);
   // Sample content for previewing the design (development only; see lib/dummy.ts)
@@ -63,7 +83,7 @@ export default async function MediaPage() {
     title: content[`type${n}_title` as keyof Content],
     text: content[`type${n}_text` as keyof Content],
     tag: content[`type${n}_tag` as keyof Content],
-    image: content[`type${n}_image` as keyof Content],
+    image: normaliseImageUrl(content[`type${n}_image` as keyof Content]),
     link: safeLink(content[`type${n}_link` as keyof Content]),
   }));
 
@@ -71,16 +91,14 @@ export default async function MediaPage() {
     <>
       <main className="md-page">
 
-        <div className="md-topbar">
-          <Link href="/" className="md-topbar__back">
-            <span aria-hidden="true">&larr;</span> Home
-          </Link>
-          <span className="md-topbar__breadcrumb">Eagle&apos;s Wings Ministries UK</span>
-        </div>
-
         {/* ── Hero with an organisation photo ────────────────── */}
         <section className="md-hero">
-          <img src={content.hero_image} alt="" className="md-hero__img" />
+          <img
+            src={normaliseImageUrl(content.hero_image)}
+            alt=""
+            className="md-hero__img"
+            referrerPolicy="no-referrer"
+          />
           <div className="md-hero__shade" aria-hidden="true" />
           <div className="md-hero__text">
             <h1 className="md-hero__title">{content.title}</h1>
@@ -93,7 +111,7 @@ export default async function MediaPage() {
           {types.map((t) => {
             const inner = (
               <>
-                <img src={t.image} alt="" className="md-type__img" loading="lazy" />
+                <img src={t.image} alt="" className="md-type__img" loading="lazy" referrerPolicy="no-referrer" />
                 <span className="md-type__shade" aria-hidden="true" />
                 {t.tag && <span className="md-type__tag">{t.tag}</span>}
                 <span className="md-type__text">
@@ -130,29 +148,6 @@ export default async function MediaPage() {
           min-height: 100vh;
           padding-top: 72px;
           font-family: var(--font-manrope), sans-serif;
-        }
-        .md-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-        }
-        .md-topbar__back {
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #666666;
-          text-decoration: none;
-        }
-        .md-topbar__back:hover { color: #0038A8; }
-        .md-topbar__breadcrumb {
-          font-size: 0.72rem;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #aaaaaa;
         }
 
         /* ── Hero ─ */
@@ -282,7 +277,6 @@ export default async function MediaPage() {
         }
 
         @media (max-width: 860px) {
-          .md-topbar { padding: 1rem 1.25rem; }
           .md-hero__text { padding: 0 1.25rem 2rem; }
           .md-types { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; gap: 8px; }
           .md-type { aspect-ratio: 16 / 10; }

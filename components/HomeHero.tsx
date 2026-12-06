@@ -12,8 +12,8 @@ const ACCENT = "#f7f1e6";
 
 // ── Timing & Focus Controls (0.0 = top of hero, 1.0 = scroll complete) ───
 // Adjust these values to control when the About section appears:
-const ABOUT_FADE_START = 0.50; // Scroll point where About starts fading in
-const ABOUT_FADE_END = 0.80;   // Scroll point where About reaches full opacity
+const ABOUT_FADE_START = 0.68; // Scroll point where About starts fading in
+const ABOUT_FADE_END = 0.94;   // Scroll point where About reaches full opacity
 
 const ORBS = [
   { x: 50, size: 90, travel: 95, grow: 1.6, blur: 8, alpha: 0.45, float: 8 },
@@ -148,7 +148,7 @@ export default function HomeHero() {
           --about-start: ${ABOUT_FADE_START};
           --about-end: ${ABOUT_FADE_END};
           position: relative;
-          height: 125vh;
+          height: 175vh;
           background: var(--accent);
         }
         .hero__stage {
@@ -171,7 +171,7 @@ export default function HomeHero() {
           object-position: center;
           transform: scale(calc(1 + var(--p) * 0.1));
           transform-origin: center center;
-          filter: brightness(calc(1 + var(--p) * 0.15)) saturate(calc(1 - var(--p) * 0.3));
+          filter: brightness(calc(1 + var(--p) * 0.22)) saturate(calc(1 - var(--p) * 0.3));
           will-change: filter, transform;
         }
 
@@ -180,8 +180,8 @@ export default function HomeHero() {
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            ellipse 52% 34% at 100% -4%,
-            rgba(255, 252, 230, 0.85) 0%,
+            ellipse 64% 44% at 100% -4%,
+            rgba(255, 252, 230, 0.95) 0%,
             transparent 100%
           );
           mix-blend-mode: screen;
@@ -196,15 +196,15 @@ export default function HomeHero() {
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            ellipse calc(22% + var(--p) * 100%) 135% at 100% -5%,
-            rgba(255, 252, 215, 0.78)  0%,
-            rgba(251, 231, 166, 0.38) 28%,
-            rgba(247, 241, 230, 0.18) 58%,
-            transparent 80%
+            ellipse calc(30% + var(--p) * 130%) 155% at 100% -5%,
+            rgba(255, 252, 215, 0.88)  0%,
+            rgba(251, 231, 166, 0.48) 32%,
+            rgba(247, 241, 230, 0.24) 62%,
+            transparent 84%
           );
           mix-blend-mode: screen;
           filter: blur(28px);
-          opacity: calc(0.6 + var(--p) * 0.4);
+          opacity: calc(0.7 + var(--p) * 0.3);
           will-change: opacity;
         }
 
@@ -212,16 +212,16 @@ export default function HomeHero() {
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            ellipse calc(14% + var(--p) * 100%) 125% at 100% -5%,
-            rgba(255, 255, 255, 0.96)  0%,
-            rgba(255, 252, 230, 0.80) 14%,
-            rgba(252, 237, 180, 0.52) 34%,
-            rgba(248, 230, 158, 0.22) 54%,
-            transparent 72%
+            ellipse calc(20% + var(--p) * 125%) 145% at 100% -5%,
+            rgba(255, 255, 255, 1)     0%,
+            rgba(255, 252, 230, 0.88) 16%,
+            rgba(252, 237, 180, 0.62) 38%,
+            rgba(248, 230, 158, 0.30) 58%,
+            transparent 78%
           );
           mix-blend-mode: screen;
           filter: blur(10px);
-          opacity: calc(0.7 + var(--p) * 0.3);
+          opacity: calc(0.78 + var(--p) * 0.22);
           will-change: opacity;
         }
 
@@ -231,7 +231,7 @@ export default function HomeHero() {
           inset: 0;
           pointer-events: none;
           mix-blend-mode: screen;
-          opacity: clamp(0, calc(0.25 + var(--p) * 1.4), 0.8);
+          opacity: clamp(0, calc(0.32 + var(--p) * 1.5), 0.95);
         }
         .hero__orb {
           position: absolute;
@@ -267,7 +267,7 @@ export default function HomeHero() {
           position: absolute;
           inset: 0;
           background: var(--accent);
-          opacity: clamp(0, calc((var(--p) - 0.45) * 1.82), 1);
+          opacity: clamp(0, calc((var(--p) - 0.60) * 2.5), 1);
           will-change: opacity;
         }
 
@@ -302,11 +302,12 @@ export default function HomeHero() {
         }
         .hero__tagline-l1 {
           font-family: var(--font-primary), 'Trajan Pro', 'Times New Roman', serif;
-          font-size: clamp(1.9rem, 5.8vw, 3.9rem);
+          font-size: clamp(1.35rem, 3.4vw, 2.95rem);
           font-weight: 900;
           line-height: 1.2;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.05em;
           text-transform: uppercase;
+          white-space: nowrap;
           color: rgba(255, 255, 255, 0.96);
           text-shadow:
             0 2px 24px rgba(60, 35, 5, 0.55),
@@ -316,12 +317,14 @@ export default function HomeHero() {
         .hero__tagline-l2 {
           font-family: var(--font-manrope), sans-serif;
           font-size: clamp(1rem, 2.4vw, 1.5rem);
-          font-weight: 300;
+          font-weight: 500;
           line-height: 1.6;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.58);
-          text-shadow: 0 2px 18px rgba(60, 35, 5, 0.45);
+          color: rgba(255, 255, 255, 0.9);
+          text-shadow:
+            0 2px 20px rgba(45, 25, 5, 0.65),
+            0 0 36px rgba(243, 207, 114, 0.25);
           margin: 0;
         }
 
@@ -345,6 +348,9 @@ export default function HomeHero() {
         }
         @media (max-width: 767px) {
           .hero__orb { scale: 0.7; }
+          .hero__tagline-l1 {
+            font-size: clamp(1.5rem, 6.5vw, 2.3rem);
+          }
         }
       `}</style>
     </section>

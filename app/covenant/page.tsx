@@ -36,13 +36,6 @@ export default async function CovenantPage() {
     <>
       <main className="cv-page">
 
-        <div className="cv-topbar">
-          <Link href="/" className="cv-topbar__back">
-            <span aria-hidden="true">&larr;</span> Home
-          </Link>
-          <span className="cv-topbar__breadcrumb">Eagle&apos;s Wings Ministries UK</span>
-        </div>
-
         {/* ── Hero ───────────────────────────────────────────── */}
         <section className="cv-hero">
           <img src={HERO_IMG} alt="Jerusalem and the surrounding hills under a wide sky" className="cv-hero__img" />
@@ -85,29 +78,6 @@ export default async function CovenantPage() {
           padding-top: 72px;
           font-family: var(--font-manrope), sans-serif;
           color: #0a0a0a;
-        }
-        .cv-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-        }
-        .cv-topbar__back {
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #666666;
-          text-decoration: none;
-        }
-        .cv-topbar__back:hover { color: #0038A8; }
-        .cv-topbar__breadcrumb {
-          font-size: 0.72rem;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #aaaaaa;
         }
 
         /* ── Hero ─ */
@@ -214,7 +184,6 @@ export default async function CovenantPage() {
         .cv-cta__btn--ghost:hover { background: rgba(0,56,168,0.08); color: #0038A8; }
 
         @media (max-width: 760px) {
-          .cv-topbar { padding: 1rem 1.25rem; }
           .cv-hero__title { padding: 0 1.25rem 2rem; }
           .cv-body { padding: 3rem 1.25rem 0.5rem; }
           .cv-band { margin: 2.5rem 0; height: 34vh; }
