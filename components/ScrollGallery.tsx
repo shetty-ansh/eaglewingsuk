@@ -22,7 +22,7 @@ export default function ScrollGallery({ items }: { items: GalleryItem[] }) {
       <div className="sg__track" ref={trackRef}>
         {items.map((item) => (
           <div key={item.src} className="sg__item">
-            <img src={item.src} alt={item.alt} loading="lazy" />
+            <img src={item.src} alt={item.alt} loading="lazy" referrerPolicy="no-referrer" />
           </div>
         ))}
       </div>

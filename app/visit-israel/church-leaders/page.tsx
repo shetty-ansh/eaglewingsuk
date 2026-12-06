@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import VisitIsraelForm from "@/components/VisitIsraelForm";
+import ScrollGallery from "@/components/ScrollGallery";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import {
   TestimonialCarousel,
   type Testimonial,
@@ -15,161 +16,161 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — replace with spreadsheet fetch later
+// CONTENT — loaded from "visit_israel_church_leaders" tab of the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 
-const HERO = {
-  eyebrow: "Pilgrimage for Pastors & Elders",
-  title: "Lead From",
-  titleAccent: "The Source",
-  subtitle:
-    "Return to the ground where the Story began, and lead from its roots.",
+const DEFAULTS = {
+  hero_eyebrow: "Pilgrimage for Pastors & Elders",
+  hero_title: "Lead From",
+  hero_title_accent: "The Source",
+  hero_subtitle: "Return to the ground where the Story began, and lead from its roots.",
+  hero_cta: "Register interest",
+  hero_events_cta: "See upcoming events",
+  hero_image: "/images/visit-leaders2-web.jpg",
+  hero_image_alt: "Three men rejoice in the Jordan River after their baptism",
+  itinerary_eyebrow: "Sample itinerary",
+  itinerary_title: "Eight days in the Land",
+  itinerary1_day: "Day 1\u20132",
+  itinerary1_place: "Jerusalem",
+  itinerary1_desc: "Arrive, rest, and walk the Old City walls at dusk.",
+  itinerary2_day: "Day 3\u20134",
+  itinerary2_place: "The Mount of Olives & Gethsemane",
+  itinerary2_desc: "Unhurried prayer in the garden, with a reflection on servant leadership.",
+  itinerary3_day: "Day 5",
+  itinerary3_place: "The Via Dolorosa",
+  itinerary3_desc: "Walk the route of the cross together, then worship.",
+  itinerary4_day: "Day 6\u20137",
+  itinerary4_place: "Galilee",
+  itinerary4_desc: "The Sermon on the Mount hillside, Capernaum, and a crossing of the Sea.",
+  itinerary5_day: "Day 8",
+  itinerary5_place: "The Jordan River",
+  itinerary5_desc: "Renewal and recommissioning prayers at the baptism site.",
+  gallery1_image: "/images/visit-leaders2-web.jpg",
+  gallery1_alt: "Three men rejoice in the Jordan River after their baptism",
+  gallery2_image: "/images/visit-leaders-web.jpg",
+  gallery2_alt: "Pastors and leaders praying at the Western Wall in Jerusalem",
+  gallery3_image: "/images/our-story-web.jpg",
+  gallery3_alt: "A teacher speaks to the group on the Mount of Olives overlooking Jerusalem",
+  gallery4_image: "/images/israel2-web.jpg",
+  gallery4_alt: "The Church of All Nations in the Garden of Gethsemane",
+  gallery5_image: "/images/israel3-web.jpg",
+  gallery5_alt: "Olive terraces and the old city wall beneath Jerusalem",
+  gallery6_image: "/images/israel5-web.jpg",
+  gallery6_alt: "The synagogue ruins at Capernaum on the shore of Galilee",
+  gallery7_image: "/images/visit-israel3-web.jpg",
+  gallery7_alt: "A baptism in the Jordan River",
+  includes_eyebrow: "What's included",
+  includes_1: "Return flights from UK",
+  includes_2: "Full board accommodation",
+  includes_3: "Expert local guide (Christian)",
+  includes_4: "All entrance fees and transport",
+  includes_5: "Daily devotional guide",
+  includes_6: "Pre-trip preparation pack",
+  includes_7: "Post-trip integration call with Mike",
+  includes_note:
+    "Exact dates, group sizes, and pricing are shared upon enquiry. Bursary places are available for leaders in financial hardship.",
+  testimonies_eyebrow: "From those who went",
+  testimonies_title: "Pastors who returned",
+  testimonies_title_accent: "changed",
+  testimony1_name: "Rev. Andrew M.",
+  testimony1_title: "Senior Pastor, Edinburgh",
+  testimony1_text:
+    "I had been in ministry for eighteen years. I was competent, faithful — and quietly hollow. The week in Israel filled something that no conference ever had. I returned to my church not with new ideas but with new fire.",
+  testimony1_image:
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
+  testimony2_name: "Elder Team, Cornerstone Church",
+  testimony2_title: "Bristol",
+  testimony2_text:
+    "Our elders\u2019 team went fractured and came back unified. What God did on that trip in five days — the conversations, the repentance, the laughter — took years off the relational deficit we\u2019d accumulated.",
+  testimony2_image:
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
+  testimony3_name: "Dr. Patricia W.",
+  testimony3_title: "Theologian & Church Leader, Cardiff",
+  testimony3_text:
+    "Standing in the synagogue at Capernaum, knowing Jesus taught in that very place — my ecclesiology became embodied. The Church is not an idea. It was born in stone and flesh.",
+  testimony3_image:
+    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
+  practical_when_label: "When",
+  practical_when_value: "Annual trip — dates shared upon enquiry",
+  practical_group_label: "Group size",
+  practical_group_value: "Small groups (max 20) for a personal experience",
+  practical_cost_label: "Cost",
+  practical_cost_value: "Full details on enquiry. Bursary places available",
+  practical_duration_label: "Duration",
+  practical_duration_value: "8 days including flights & full board",
 };
 
-const ITINERARY = [
-  {
-    id: "01",
-    day: "Day 1\u20132",
-    place: "Jerusalem",
-    desc: "Arrive, rest, and walk the Old City walls at dusk.",
-  },
-  {
-    id: "02",
-    day: "Day 3\u20134",
-    place: "The Mount of Olives & Gethsemane",
-    desc: "Unhurried prayer in the garden, with a reflection on servant leadership.",
-  },
-  {
-    id: "03",
-    day: "Day 5",
-    place: "The Via Dolorosa",
-    desc: "Walk the route of the cross together, then worship.",
-  },
-  {
-    id: "04",
-    day: "Day 6\u20137",
-    place: "Galilee",
-    desc: "The Sermon on the Mount hillside, Capernaum, and a crossing of the Sea.",
-  },
-  {
-    id: "05",
-    day: "Day 8",
-    place: "The Jordan River",
-    desc: "Renewal and recommissioning prayers at the baptism site.",
-  },
-];
-
-const PHOTOS = [
-  {
-    id: "p1",
-    src: "/images/visit-leaders2-web.jpg",
-    alt: "Three men rejoice in the Jordan River after their baptism",
-  },
-  {
-    id: "p2",
-    src: "/images/visit-leaders-web.jpg",
-    alt: "Pastors and leaders praying at the Western Wall in Jerusalem",
-  },
-  {
-    id: "p3",
-    src: "/images/our-story-web.jpg",
-    alt: "A teacher speaks to the group on the Mount of Olives overlooking Jerusalem",
-  },
-];
-
-const TESTIMONIES: Testimonial[] = [
-  {
-    name: "Rev. Andrew M.",
-    title: "Senior Pastor, Edinburgh",
-    description:
-      "I had been in ministry for eighteen years. I was competent, faithful — and quietly hollow. The week in Israel filled something that no conference ever had. I returned to my church not with new ideas but with new fire.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Elder Team, Cornerstone Church",
-    title: "Bristol",
-    description:
-      "Our elders\u2019 team went fractured and came back unified. What God did on that trip in five days — the conversations, the repentance, the laughter — took years off the relational deficit we\u2019d accumulated.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Dr. Patricia W.",
-    title: "Theologian & Church Leader, Cardiff",
-    description:
-      "Standing in the synagogue at Capernaum, knowing Jesus taught in that very place — my ecclesiology became embodied. The Church is not an idea. It was born in stone and flesh.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  },
-];
-
-const INCLUDES = [
-  "Return flights from UK",
-  "Full board accommodation",
-  "Expert local guide (Christian)",
-  "All entrance fees and transport",
-  "Daily devotional guide",
-  "Pre-trip preparation pack",
-  "Post-trip integration call with Mike",
-];
+type Content = typeof DEFAULTS;
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function ChurchLeadersPage() {
+export default async function ChurchLeadersPage() {
+  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel_church_leaders"));
+
+  const itinerary = [1, 2, 3, 4, 5].map((n) => ({
+    id: `0${n}`,
+    day: c[`itinerary${n}_day` as keyof Content],
+    place: c[`itinerary${n}_place` as keyof Content],
+    desc: c[`itinerary${n}_desc` as keyof Content],
+  }));
+
+  const gallery = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
+    src: normaliseImageUrl(c[`gallery${n}_image` as keyof Content]),
+    alt: c[`gallery${n}_alt` as keyof Content],
+  }));
+
+  const includes = [1, 2, 3, 4, 5, 6, 7].map((n) => c[`includes_${n}` as keyof Content]);
+
+  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
+    name: c[`testimony${n}_name` as keyof Content],
+    title: c[`testimony${n}_title` as keyof Content],
+    description: c[`testimony${n}_text` as keyof Content],
+    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
+  }));
+
   return (
     <>
       <main className="cl-page">
 
-        {/* ── Topbar ───────────────────────────────────────────── */}
-        <div className="cl-topbar">
-          <Link href="/visit-israel" className="cl-topbar__back">
-            <span aria-hidden="true">&larr;</span> Visit Israel
-          </Link>
-          <span className="cl-topbar__breadcrumb">Church Leaders</span>
-        </div>
-
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="cl-hero">
           <div className="cl-hero__inner">
-            <span className="cl-hero__eyebrow">{HERO.eyebrow}</span>
+            <span className="cl-hero__eyebrow">{c.hero_eyebrow}</span>
             <h1 className="cl-hero__title">
-              {HERO.title}
+              {c.hero_title}
               <br />
-              <span className="cl-hero__title-em">{HERO.titleAccent}</span>
+              <span className="cl-hero__title-em">{c.hero_title_accent}</span>
             </h1>
-            <p className="cl-hero__subtitle">{HERO.subtitle}</p>
-            <a href="#enquire" className="cl-hero__btn">
-              Register interest &darr;
-            </a>
+            <p className="cl-hero__subtitle">{c.hero_subtitle}</p>
+            <Link href="/#reach-out" className="cl-hero__btn">
+              {c.hero_cta} &rarr;
+            </Link>
             <Link href="/events" className="cl-hero__events">
-              See upcoming events &rarr;
+              {c.hero_events_cta} &rarr;
             </Link>
           </div>
           <div className="cl-hero__photo-stack">
-            {PHOTOS.map((p, i) => (
-              <div key={p.id} className={`cl-hero__photo cl-hero__photo--${i + 1}`}>
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  className="cl-hero__photo-img"
-                  sizes="(max-width: 900px) 100vw, 40vw"
-                  priority={i === 0}
-                />
-              </div>
-            ))}
+            <div className="cl-hero__photo cl-hero__photo--1">
+              <Image
+                src={normaliseImageUrl(c.hero_image)}
+                alt={c.hero_image_alt}
+                fill
+                className="cl-hero__photo-img"
+                sizes="(max-width: 900px) 100vw, 40vw"
+                priority
+              />
+            </div>
           </div>
         </section>
 
         {/* ── Itinerary ────────────────────────────────────────── */}
         <section className="cl-itinerary">
           <div className="cl-itinerary__header">
-            <span className="cl-itinerary__eyebrow">Sample itinerary</span>
-            <h2 className="cl-itinerary__title">Eight days in the Land</h2>
+            <span className="cl-itinerary__eyebrow">{c.itinerary_eyebrow}</span>
+            <h2 className="cl-itinerary__title">{c.itinerary_title}</h2>
           </div>
           <div className="cl-itinerary__grid">
-            {ITINERARY.map((item) => (
+            {itinerary.map((item) => (
               <div key={item.id} className="cl-itinerary__item">
                 <span className="cl-itinerary__num">{item.id}</span>
                 <span className="cl-itinerary__day">{item.day}</span>
@@ -180,52 +181,63 @@ export default function ChurchLeadersPage() {
           </div>
         </section>
 
+        {/* ── Image gallery ────────────────────────────────────── */}
+        <div className="cl-gallery-wrap">
+          <ScrollGallery items={gallery} />
+        </div>
+
         {/* ── Includes ─────────────────────────────────────────── */}
         <div className="cl-includes">
           <div className="cl-includes__inner">
-            <span className="cl-includes__eyebrow">What&apos;s included</span>
+            <span className="cl-includes__eyebrow">{c.includes_eyebrow}</span>
             <ul className="cl-includes__list">
-              {INCLUDES.map((item) => (
+              {includes.map((item) => (
                 <li key={item} className="cl-includes__item">
                   <span className="cl-includes__check" aria-hidden="true">—</span>
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="cl-includes__note">
-              Exact dates, group sizes, and pricing are shared upon enquiry.
-              Bursary places are available for leaders in financial hardship.
-            </p>
+            <p className="cl-includes__note">{c.includes_note}</p>
           </div>
         </div>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
         <section className="cl-testimonies">
           <div className="cl-testimonies__header">
-            <span className="cl-testimonies__eyebrow">From those who went</span>
+            <span className="cl-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
             <h2 className="cl-testimonies__title">
-              Pastors who returned <span className="cl-testimonies__title-em">changed</span>
+              {c.testimonies_title}{" "}
+              <span className="cl-testimonies__title-em">{c.testimonies_title_accent}</span>
             </h2>
           </div>
-          <TestimonialCarousel testimonials={TESTIMONIES} />
+          <TestimonialCarousel testimonials={testimonies} />
         </section>
 
-        {/* ── Enquiry form ─────────────────────────────────────── */}
-        <section className="cl-enquiry" id="enquire">
-          <div className="cl-enquiry__inner">
-            <div className="cl-enquiry__header">
-              <span className="cl-enquiry__eyebrow">Church Leaders Pilgrimage</span>
-              <h2 className="cl-enquiry__title">
-                Register your <span className="cl-enquiry__title-em">interest</span>
-              </h2>
-              <p className="cl-enquiry__subtitle">
-                Send us your details and we&apos;ll follow up within two working days with dates,
-                costs, and next steps. No commitment is required at this stage.
-              </p>
+        {/* ── Practical band ───────────────────────────────────── */}
+        <div className="cl-practical">
+          <div className="cl-practical__inner">
+            <div className="cl-practical__col">
+              <span className="cl-practical__label">{c.practical_when_label}</span>
+              <p className="cl-practical__value">{c.practical_when_value}</p>
             </div>
-            <VisitIsraelForm audience="church-leaders" />
+            <div className="cl-practical__divider" aria-hidden="true" />
+            <div className="cl-practical__col">
+              <span className="cl-practical__label">{c.practical_group_label}</span>
+              <p className="cl-practical__value">{c.practical_group_value}</p>
+            </div>
+            <div className="cl-practical__divider" aria-hidden="true" />
+            <div className="cl-practical__col">
+              <span className="cl-practical__label">{c.practical_cost_label}</span>
+              <p className="cl-practical__value">{c.practical_cost_value}</p>
+            </div>
+            <div className="cl-practical__divider" aria-hidden="true" />
+            <div className="cl-practical__col">
+              <span className="cl-practical__label">{c.practical_duration_label}</span>
+              <p className="cl-practical__value">{c.practical_duration_value}</p>
+            </div>
           </div>
-        </section>
+        </div>
 
       </main>
 
@@ -236,41 +248,6 @@ export default function ChurchLeadersPage() {
           background: #ffffff;
           min-height: 100vh;
           padding-top: 72px;
-        }
-
-        /* ── Topbar ── */
-        .cl-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.75rem;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
-        }
-        .cl-topbar__back {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.75rem;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #888888;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          transition: color 0.2s;
-        }
-        .cl-topbar__back:hover { color: #0038A8; }
-        .cl-topbar__breadcrumb {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
-          font-weight: 400;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #bbbbbb;
         }
 
         /* ── Hero ── */
@@ -360,7 +337,7 @@ export default function ChurchLeadersPage() {
 
         /* ── Itinerary ── */
         .cl-itinerary {
-          padding: 5rem 2rem;
+          padding: 4.5rem 2rem 2rem;
           border-top: 1px solid rgba(0,56,168,0.1);
           max-width: 1280px;
           margin: 0 auto;
@@ -436,6 +413,11 @@ export default function ChurchLeadersPage() {
           line-height: 1.8;
           color: #555555;
           margin: 0;
+        }
+
+        /* ── Gallery wrapper ── */
+        .cl-gallery-wrap {
+          padding-bottom: 2rem;
         }
 
         /* ── Includes (blue band) ── */
@@ -522,45 +504,52 @@ export default function ChurchLeadersPage() {
         }
         .cl-testimonies__title-em { color: #0038A8; }
 
-        /* ── Enquiry ── */
-        .cl-enquiry {
-          background: #fafbfd;
-          border-top: 1px solid rgba(0,56,168,0.12);
-          padding: 5rem 2rem 6rem;
+        /* ── Practical band ── */
+        .cl-practical {
+          background: #0038A8;
+          padding: 3.5rem 2rem;
+          border-top: 1px solid rgba(0,56,168,0.3);
         }
-        .cl-enquiry__inner { max-width: 760px; margin: 0 auto; }
-        .cl-enquiry__header { margin-bottom: 3rem; }
-        .cl-enquiry__eyebrow {
+        .cl-practical__inner {
+          max-width: 1100px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+          gap: 1.5rem;
+          align-items: center;
+        }
+        .cl-practical__divider {
+          width: 1px;
+          background: rgba(255,255,255,0.2);
+          align-self: stretch;
+        }
+        .cl-practical__label {
           display: block;
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
+          font-size: 0.65rem;
           font-weight: 600;
-          letter-spacing: 0.3em;
+          letter-spacing: 0.28em;
           text-transform: uppercase;
-          color: #0038A8;
-          margin-bottom: 0.75rem;
+          color: rgba(255,255,255,0.5);
+          margin-bottom: 0.4rem;
         }
-        .cl-enquiry__title {
-          font-family: var(--font-primary), serif;
-          font-size: clamp(1.8rem, 4vw, 3rem);
-          font-weight: 900;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: #0a0a0a;
-          margin: 0 0 1rem;
-          line-height: 1.1;
-        }
-        .cl-enquiry__title-em { color: #0038A8; }
-        .cl-enquiry__subtitle {
+        .cl-practical__value {
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.9rem;
+          font-size: 0.88rem;
           font-weight: 300;
-          line-height: 1.8;
-          color: #666666;
+          line-height: 1.6;
+          color: rgba(255,255,255,0.9);
           margin: 0;
         }
 
         /* ── Responsive ── */
+        @media (max-width: 1100px) {
+          .cl-practical__inner {
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: auto;
+          }
+          .cl-practical__divider { display: none; }
+        }
         @media (max-width: 1024px) {
           .cl-itinerary__grid { grid-template-columns: repeat(3, 1fr); }
         }
@@ -573,13 +562,14 @@ export default function ChurchLeadersPage() {
           .cl-includes__list { grid-template-columns: 1fr; }
         }
         @media (max-width: 580px) {
-          .cl-topbar { padding: 1rem 1.25rem; }
           .cl-hero__inner { padding: 2.5rem 1.25rem 2rem; }
-          .cl-itinerary { padding: 3rem 1.25rem; }
+          .cl-itinerary { padding: 2.75rem 1.25rem 1.5rem; }
           .cl-itinerary__grid { grid-template-columns: 1fr; }
+          .cl-gallery-wrap { padding-bottom: 1.5rem; }
           .cl-includes { padding: 3rem 1.25rem; }
           .cl-testimonies { padding: 3rem 1.25rem; }
-          .cl-enquiry { padding: 3rem 1.25rem 4rem; }
+          .cl-practical { padding: 2.5rem 1.25rem; }
+          .cl-practical__inner { grid-template-columns: 1fr; gap: 1.5rem; }
         }
         .cl-hero__events {
           display: block;

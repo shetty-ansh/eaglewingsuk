@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import VisitIsraelForm from "@/components/VisitIsraelForm";
 import {
   TestimonialCarousel,
   type Testimonial,
@@ -171,19 +170,19 @@ export default function VisitIsraelPage() {
           <TestimonialCarousel testimonials={TESTIMONIES} />
         </section>
 
-        {/* ── Enquiry form ─────────────────────────────────────── */}
-        <section className="vi-enquiry" id="enquire">
-          <div className="vi-enquiry__inner">
-            <div className="vi-enquiry__header">
-              <span className="vi-enquiry__eyebrow">Register your interest</span>
-              <h2 className="vi-enquiry__title">
-                Take the first <span className="vi-enquiry__title-em">step</span>
-              </h2>
-              <p className="vi-enquiry__subtitle">
-                Fill in the short form and we&apos;ll send you the details. No commitment.
-              </p>
-            </div>
-            <VisitIsraelForm audience="general" />
+        {/* ── CTA Band ─────────────────────────────────────────── */}
+        <section className="vi-cta">
+          <div className="vi-cta__inner">
+            <span className="vi-cta__eyebrow">Register your interest</span>
+            <h2 className="vi-cta__title">
+              Take the first <span className="vi-cta__title-em">step</span>
+            </h2>
+            <p className="vi-cta__subtitle">
+              Get in touch through our enquiry form and we&apos;ll send you the details. No commitment.
+            </p>
+            <Link href="/#reach-out" className="vi-cta__btn">
+              Register interest <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
         </section>
 
@@ -528,21 +527,19 @@ export default function VisitIsraelPage() {
         .vi-testimonies__title-em { color: #0038A8; }
 
         /* ═══════════════════════════════════════════════════════════
-           ENQUIRY SECTION
+           CTA SECTION
         ═══════════════════════════════════════════════════════════ */
-        .vi-enquiry {
+        .vi-cta {
           background: #fafbfd;
           border-top: 1px solid rgba(0, 56, 168, 0.12);
-          padding: 5rem 2rem 6rem;
+          padding: 4.5rem 2rem 5rem;
+          text-align: center;
         }
-        .vi-enquiry__inner {
-          max-width: 760px;
+        .vi-cta__inner {
+          max-width: 640px;
           margin: 0 auto;
         }
-        .vi-enquiry__header {
-          margin-bottom: 3rem;
-        }
-        .vi-enquiry__eyebrow {
+        .vi-cta__eyebrow {
           display: block;
           font-family: var(--font-manrope), sans-serif;
           font-size: 0.72rem;
@@ -552,7 +549,7 @@ export default function VisitIsraelPage() {
           color: #0038A8;
           margin-bottom: 0.75rem;
         }
-        .vi-enquiry__title {
+        .vi-cta__title {
           font-family: var(--font-primary), serif;
           font-size: clamp(1.8rem, 4vw, 3rem);
           font-weight: 900;
@@ -562,14 +559,33 @@ export default function VisitIsraelPage() {
           margin: 0 0 1rem;
           line-height: 1.1;
         }
-        .vi-enquiry__title-em { color: #0038A8; }
-        .vi-enquiry__subtitle {
+        .vi-cta__title-em { color: #0038A8; }
+        .vi-cta__subtitle {
           font-family: var(--font-manrope), sans-serif;
           font-size: 0.9rem;
           font-weight: 300;
           line-height: 1.8;
           color: #666666;
-          margin: 0;
+          margin: 0 0 2rem;
+        }
+        .vi-cta__btn {
+          display: inline-block;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          text-decoration: none;
+          color: #ffffff;
+          background: #0038A8;
+          border: 1.5px solid #0038A8;
+          border-radius: 2px;
+          padding: 0.9rem 2.25rem;
+          transition: background 0.2s, border-color 0.2s;
+        }
+        .vi-cta__btn:hover {
+          background: #002870;
+          border-color: #002870;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -621,7 +637,7 @@ export default function VisitIsraelPage() {
           .vi-testimonies {
             padding: 3.5rem 1.25rem 4rem;
           }
-          .vi-enquiry {
+          .vi-cta {
             padding: 3.5rem 1.25rem 4rem;
           }
           .vi-routes__label {

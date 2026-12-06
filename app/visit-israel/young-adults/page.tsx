@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import VisitIsraelForm from "@/components/VisitIsraelForm";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import {
   TestimonialCarousel,
   type Testimonial,
@@ -16,119 +16,127 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — replace with spreadsheet fetch later
+// CONTENT — loaded from "visit_israel_young_adults" tab of the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 
-const HERO = {
-  eyebrow: "For Young Adults \u00b7 Ages 18\u201335",
-  title: "Encounter",
-  titleAccent: "The Real",
-  subtitle:
+const DEFAULTS = {
+  hero_eyebrow: "For Young Adults \u00b7 Ages 18\u201335",
+  hero_title: "Encounter",
+  hero_title_accent: "The Real",
+  hero_subtitle:
     "Israel is the ground of an unbroken claim: that Jesus rose from the dead. Come and see for yourself.",
+  hero_cta: "Register interest",
+  hero_events_cta: "See upcoming events",
+  hero_image: "/images/visit-youth-1-web.jpg",
+  hero_image_alt: "A young traveller in an Eagle's Wings shirt, eyes closed in prayer",
+  itinerary_eyebrow: "Sample itinerary",
+  itinerary_title: "Eight days in the Land",
+  itinerary1_day: "Day 1\u20132",
+  itinerary1_place: "Jerusalem",
+  itinerary1_desc: "Arrive, rest, and walk the Old City walls at dusk.",
+  itinerary2_day: "Day 3\u20134",
+  itinerary2_place: "The Mount of Olives & Gethsemane",
+  itinerary2_desc: "Unhurried prayer in the garden, worship, and space to encounter Jesus.",
+  itinerary3_day: "Day 5",
+  itinerary3_place: "The Empty Tomb & Via Dolorosa",
+  itinerary3_desc: "Walk the route of the cross together and stand at the place of the resurrection.",
+  itinerary4_day: "Day 6\u20137",
+  itinerary4_place: "Galilee",
+  itinerary4_desc: "The Sermon on the Mount hillside, Capernaum, and worship on the Sea.",
+  itinerary5_day: "Day 8",
+  itinerary5_place: "The Jordan River",
+  itinerary5_desc: "Renewal, baptism, and shared meals before heading home.",
+  gallery1_image: "/images/visit-youth2-web.jpg",
+  gallery1_alt: "A speaker addresses young travellers in a Jerusalem room",
+  gallery2_image: "/images/visit-youth4-web.jpg",
+  gallery2_alt: "Two men embrace in the Jordan River after their baptism",
+  gallery3_image: "/images/israel2-web.jpg",
+  gallery3_alt: "The Church of All Nations in the Garden of Gethsemane",
+  gallery4_image: "/images/israel3-web.jpg",
+  gallery4_alt: "Olive terraces and the old city wall beneath Jerusalem",
+  gallery5_image: "/images/israel5-web.jpg",
+  gallery5_alt: "The synagogue ruins at Capernaum on the shore of Galilee",
+  gallery6_image: "/images/visit-israel3-web.jpg",
+  gallery6_alt: "A baptism in the Jordan River",
+  includes_eyebrow: "What's included",
+  includes_1: "Return flights from UK",
+  includes_2: "Full board accommodation",
+  includes_3: "Expert local guide (Christian)",
+  includes_4: "All entrance fees and transport",
+  includes_5: "Daily devotional guide",
+  includes_6: "Pre-trip preparation pack",
+  includes_7: "Post-trip integration call with Mike",
+  includes_note:
+    "Exact dates, group sizes, and pricing are shared upon enquiry. Bursary places are available for young adults in financial hardship.",
+  testimonies_eyebrow: "From those who went",
+  testimonies_title: "Young adults who",
+  testimonies_title_accent: "found Him",
+  testimony1_name: "Ellie R., 24",
+  testimony1_title: "University Student, Sheffield",
+  testimony1_text:
+    "I went as a doubter. Not aggressively — just quietly uncertain. Standing at the tomb on Easter morning in Jerusalem, the doubt didn\u2019t get answered by an argument. It got answered by a place. By a fact.",
+  testimony1_image:
+    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
+  testimony2_name: "Marcus T., 27",
+  testimony2_title: "Young Professional, London",
+  testimony2_text:
+    "The Beatitudes hillside is where I finally understood that Jesus was not giving us morality — He was describing the life of the Kingdom. I read it every week now. It\u2019s a different text.",
+  testimony2_image:
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
+  testimony3_name: "Naomi K., 22",
+  testimony3_title: "Youth Worker, Birmingham",
+  testimony3_text:
+    "I made the best friends of my life on this trip. We went as strangers and came home as a family. I didn\u2019t expect that to be part of encountering Jesus — but it was completely part of it.",
+  testimony3_image:
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=600&fit=crop&crop=face",
+  practical_when_label: "When",
+  practical_when_value: "Annual trip — dates shared upon enquiry",
+  practical_group_label: "Group size",
+  practical_group_value: "Small groups (max 20) for a personal experience",
+  practical_cost_label: "Cost",
+  practical_cost_value: "Full details on enquiry. Bursary places available",
+  practical_duration_label: "Duration",
+  practical_duration_value: "8 days including flights & full board",
 };
 
-const HIGHLIGHTS = [
-  {
-    id: "01",
-    icon: "\u2693",
-    title: "The Empty Tomb",
-    desc: "Stand in the place of the resurrection.",
-  },
-  {
-    id: "02",
-    icon: "\u{1F30A}",
-    title: "Galilee & the Sea",
-    desc: "Worship on the water and walk the hillside of the Beatitudes.",
-  },
-  {
-    id: "03",
-    icon: "\u{1F334}",
-    title: "Gethsemane",
-    desc: "Among ancient olive trees, in the garden where He prayed.",
-  },
-  {
-    id: "04",
-    icon: "\ud83c\udfbc",
-    title: "Worship & Community",
-    desc: "Evening worship, shared meals and deep conversation.",
-  },
-  {
-    id: "05",
-    icon: "\u{1F4D6}",
-    title: "Scripture Come Alive",
-    desc: "Every site unlocks a passage you thought you knew.",
-  },
-  {
-    id: "06",
-    icon: "\u2764\ufe0f",
-    title: "Safe & Well-Supported",
-    desc: "Eagle's Wings leaders accompany every trip. You are known and cared for.",
-  },
-];
-
-const HERO_PHOTO = {
-  src: "/images/visit-youth-1-web.jpg",
-  alt: "A young traveller in an Eagle's Wings shirt, eyes closed in prayer",
-};
-
-// Scrollable gallery — swipe or scroll sideways
-const GALLERY = [
-  { src: "/images/visit-youth2-web.jpg", alt: "A speaker addresses young travellers in a Jerusalem room" },
-  { src: "/images/visit-youth4-web.jpg", alt: "Two men embrace in the Jordan River after their baptism" },
-  { src: "/images/israel2-web.jpg", alt: "The Church of All Nations in the Garden of Gethsemane" },
-  { src: "/images/israel3-web.jpg", alt: "Olive terraces and the old city wall beneath Jerusalem" },
-  { src: "/images/israel5-web.jpg", alt: "The synagogue ruins at Capernaum on the shore of Galilee" },
-  { src: "/images/visit-israel3-web.jpg", alt: "A baptism in the Jordan River" },
-];
-
-const TESTIMONIES: Testimonial[] = [
-  {
-    name: "Ellie R., 24",
-    title: "University Student, Sheffield",
-    description:
-      "I went as a doubter. Not aggressively — just quietly uncertain. Standing at the tomb on Easter morning in Jerusalem, the doubt didn\u2019t get answered by an argument. It got answered by a place. By a fact.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Marcus T., 27",
-    title: "Young Professional, London",
-    description:
-      "The Beatitudes hillside is where I finally understood that Jesus was not giving us morality — He was describing the life of the Kingdom. I read it every week now. It\u2019s a different text.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Naomi K., 22",
-    title: "Youth Worker, Birmingham",
-    description:
-      "I made the best friends of my life on this trip. We went as strangers and came home as a family. I didn\u2019t expect that to be part of encountering Jesus — but it was completely part of it.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=600&fit=crop&crop=face",
-  },
-];
+type Content = typeof DEFAULTS;
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function YoungAdultsPage() {
+export default async function YoungAdultsPage() {
+  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel_young_adults"));
+
+  const itinerary = [1, 2, 3, 4, 5].map((n) => ({
+    id: `0${n}`,
+    day: c[`itinerary${n}_day` as keyof Content],
+    place: c[`itinerary${n}_place` as keyof Content],
+    desc: c[`itinerary${n}_desc` as keyof Content],
+  }));
+
+  const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({
+    src: normaliseImageUrl(c[`gallery${n}_image` as keyof Content]),
+    alt: c[`gallery${n}_alt` as keyof Content],
+  }));
+
+  const includes = [1, 2, 3, 4, 5, 6, 7].map((n) => c[`includes_${n}` as keyof Content]);
+
+  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
+    name: c[`testimony${n}_name` as keyof Content],
+    title: c[`testimony${n}_title` as keyof Content],
+    description: c[`testimony${n}_text` as keyof Content],
+    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
+  }));
+
   return (
     <>
       <main className="ya-page">
-
-        {/* ── Topbar ───────────────────────────────────────────── */}
-        <div className="ya-topbar">
-          <Link href="/visit-israel" className="ya-topbar__back">
-            <span aria-hidden="true">&larr;</span> Visit Israel
-          </Link>
-          <span className="ya-topbar__breadcrumb">Young Adults</span>
-        </div>
 
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="ya-hero">
           <div className="ya-hero__img-panel">
             <Image
-              src={HERO_PHOTO.src}
-              alt={HERO_PHOTO.alt}
+              src={normaliseImageUrl(c.hero_image)}
+              alt={c.hero_image_alt}
               fill
               className="ya-hero__img"
               priority
@@ -137,35 +145,35 @@ export default function YoungAdultsPage() {
             <div className="ya-hero__img-overlay" aria-hidden="true" />
           </div>
           <div className="ya-hero__inner">
-            <span className="ya-hero__eyebrow">{HERO.eyebrow}</span>
+            <span className="ya-hero__eyebrow">{c.hero_eyebrow}</span>
             <h1 className="ya-hero__title">
-              {HERO.title}
+              {c.hero_title}
               <br />
-              <span className="ya-hero__title-em">{HERO.titleAccent}</span>
+              <span className="ya-hero__title-em">{c.hero_title_accent}</span>
             </h1>
-            <p className="ya-hero__subtitle">{HERO.subtitle}</p>
-            <a href="#enquire" className="ya-hero__btn">
-              Register interest &darr;
-            </a>
+            <p className="ya-hero__subtitle">{c.hero_subtitle}</p>
+            <Link href="/#reach-out" className="ya-hero__btn">
+              {c.hero_cta} &rarr;
+            </Link>
             <Link href="/events" className="ya-hero__events">
-              See upcoming events &rarr;
+              {c.hero_events_cta} &rarr;
             </Link>
           </div>
         </section>
 
-        {/* ── Highlights grid ──────────────────────────────────── */}
-        <section className="ya-highlights">
-          <div className="ya-highlights__header">
-            <span className="ya-highlights__eyebrow">What you&apos;ll experience</span>
-            <h2 className="ya-highlights__title">More than sightseeing</h2>
+        {/* ── Itinerary ────────────────────────────────────────── */}
+        <section className="ya-itinerary">
+          <div className="ya-itinerary__header">
+            <span className="ya-itinerary__eyebrow">{c.itinerary_eyebrow}</span>
+            <h2 className="ya-itinerary__title">{c.itinerary_title}</h2>
           </div>
-          <div className="ya-highlights__grid">
-            {HIGHLIGHTS.map((h) => (
-              <div key={h.id} className="ya-highlight">
-                <span className="ya-highlight__icon" aria-hidden="true">{h.icon}</span>
-                <span className="ya-highlight__num">{h.id}</span>
-                <h3 className="ya-highlight__title">{h.title}</h3>
-                <p className="ya-highlight__desc">{h.desc}</p>
+          <div className="ya-itinerary__grid">
+            {itinerary.map((item) => (
+              <div key={item.id} className="ya-itinerary__item">
+                <span className="ya-itinerary__num">{item.id}</span>
+                <span className="ya-itinerary__day">{item.day}</span>
+                <h3 className="ya-itinerary__place">{item.place}</h3>
+                <p className="ya-itinerary__desc">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -173,61 +181,61 @@ export default function YoungAdultsPage() {
 
         {/* ── Image gallery ────────────────────────────────── */}
         <div className="ya-gallery-wrap">
-          <ScrollGallery items={GALLERY} />
+          <ScrollGallery items={gallery} />
+        </div>
+
+        {/* ── Includes ─────────────────────────────────────────── */}
+        <div className="ya-includes">
+          <div className="ya-includes__inner">
+            <span className="ya-includes__eyebrow">{c.includes_eyebrow}</span>
+            <ul className="ya-includes__list">
+              {includes.map((item) => (
+                <li key={item} className="ya-includes__item">
+                  <span className="ya-includes__check" aria-hidden="true">—</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="ya-includes__note">{c.includes_note}</p>
+          </div>
         </div>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
         <section className="ya-testimonies">
           <div className="ya-testimonies__header">
-            <span className="ya-testimonies__eyebrow">From those who went</span>
+            <span className="ya-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
             <h2 className="ya-testimonies__title">
-              Young adults who <span className="ya-testimonies__title-em">found Him</span>
+              {c.testimonies_title}{" "}
+              <span className="ya-testimonies__title-em">{c.testimonies_title_accent}</span>
             </h2>
           </div>
-          <TestimonialCarousel testimonials={TESTIMONIES} />
+          <TestimonialCarousel testimonials={testimonies} />
         </section>
 
         {/* ── Practical band ───────────────────────────────────── */}
         <div className="ya-practical">
           <div className="ya-practical__inner">
             <div className="ya-practical__col">
-              <span className="ya-practical__label">When</span>
-              <p className="ya-practical__value">Annual trip — dates shared upon enquiry</p>
+              <span className="ya-practical__label">{c.practical_when_label}</span>
+              <p className="ya-practical__value">{c.practical_when_value}</p>
             </div>
             <div className="ya-practical__divider" aria-hidden="true" />
             <div className="ya-practical__col">
-              <span className="ya-practical__label">Group size</span>
-              <p className="ya-practical__value">Small groups (max 20) for a personal experience</p>
+              <span className="ya-practical__label">{c.practical_group_label}</span>
+              <p className="ya-practical__value">{c.practical_group_value}</p>
             </div>
             <div className="ya-practical__divider" aria-hidden="true" />
             <div className="ya-practical__col">
-              <span className="ya-practical__label">Cost</span>
-              <p className="ya-practical__value">Full details on enquiry. Bursary places available</p>
+              <span className="ya-practical__label">{c.practical_cost_label}</span>
+              <p className="ya-practical__value">{c.practical_cost_value}</p>
             </div>
             <div className="ya-practical__divider" aria-hidden="true" />
             <div className="ya-practical__col">
-              <span className="ya-practical__label">Duration</span>
-              <p className="ya-practical__value">8 days including flights &amp; full board</p>
+              <span className="ya-practical__label">{c.practical_duration_label}</span>
+              <p className="ya-practical__value">{c.practical_duration_value}</p>
             </div>
           </div>
         </div>
-
-        {/* ── Enquiry form ─────────────────────────────────────── */}
-        <section className="ya-enquiry" id="enquire">
-          <div className="ya-enquiry__inner">
-            <div className="ya-enquiry__header">
-              <span className="ya-enquiry__eyebrow">Young Adults Pilgrimage</span>
-              <h2 className="ya-enquiry__title">
-                I want to <span className="ya-enquiry__title-em">go</span>
-              </h2>
-              <p className="ya-enquiry__subtitle">
-                Fill in this short form and we&apos;ll send you full trip information within two working
-                days. No commitment required — just the first step.
-              </p>
-            </div>
-            <VisitIsraelForm audience="young-adults" />
-          </div>
-        </section>
 
       </main>
 
@@ -238,41 +246,6 @@ export default function YoungAdultsPage() {
           background: #ffffff;
           min-height: 100vh;
           padding-top: 72px;
-        }
-
-        /* ── Topbar ── */
-        .ya-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.75rem;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
-        }
-        .ya-topbar__back {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.75rem;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #888888;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          transition: color 0.2s;
-        }
-        .ya-topbar__back:hover { color: #0038A8; }
-        .ya-topbar__breadcrumb {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
-          font-weight: 400;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #bbbbbb;
         }
 
         /* ── Hero — image left, text right ── */
@@ -354,13 +327,15 @@ export default function YoungAdultsPage() {
         }
         .ya-hero__btn:hover { background: #002870; border-color: #002870; }
 
-        /* ── Highlights grid ── */
-        .ya-highlights {
-          padding: 5rem 2rem;
+        /* ── Itinerary ── */
+        .ya-itinerary {
+          padding: 4.5rem 2rem 2rem;
           border-top: 1px solid rgba(0,56,168,0.1);
+          max-width: 1280px;
+          margin: 0 auto;
         }
-        .ya-highlights__header { margin-bottom: 3rem; }
-        .ya-highlights__eyebrow {
+        .ya-itinerary__header { margin-bottom: 3rem; }
+        .ya-itinerary__eyebrow {
           display: block;
           font-family: var(--font-manrope), sans-serif;
           font-size: 0.72rem;
@@ -370,7 +345,7 @@ export default function YoungAdultsPage() {
           color: #0038A8;
           margin-bottom: 0.6rem;
         }
-        .ya-highlights__title {
+        .ya-itinerary__title {
           font-family: var(--font-primary), serif;
           font-size: clamp(1.6rem, 3vw, 2.5rem);
           font-weight: 900;
@@ -379,44 +354,51 @@ export default function YoungAdultsPage() {
           color: #0a0a0a;
           margin: 0;
         }
-        .ya-highlights__grid {
+        .ya-itinerary__grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(5, 1fr);
           border-top: 1px solid rgba(0,56,168,0.15);
           border-left: 1px solid rgba(0,56,168,0.15);
-          max-width: 1280px;
         }
-        .ya-highlight {
+        .ya-itinerary__item {
           border-right: 1px solid rgba(0,56,168,0.15);
           border-bottom: 1px solid rgba(0,56,168,0.15);
-          padding: 2.5rem 2rem;
+          padding: 2rem 1.5rem;
+          display: flex;
+          flex-direction: column;
         }
-        .ya-highlight__icon {
-          display: block;
-          font-size: 1.5rem;
-          margin-bottom: 0.75rem;
-        }
-        .ya-highlight__num {
+        .ya-itinerary__num {
           font-family: var(--font-primary), serif;
-          font-size: 0.82rem;
+          font-size: 0.85rem;
           font-weight: 700;
           letter-spacing: 0.2em;
           color: #0038A8;
           display: block;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.4rem;
         }
-        .ya-highlight__title {
+        .ya-itinerary__day {
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.68rem;
+          font-weight: 600;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #999999;
+          display: block;
+          margin-bottom: 0.9rem;
+        }
+        .ya-itinerary__place {
           font-family: var(--font-primary), serif;
-          font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+          font-size: clamp(0.88rem, 1.2vw, 1.05rem);
           font-weight: 900;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: #0a0a0a;
           margin: 0 0 0.9rem;
+          line-height: 1.3;
         }
-        .ya-highlight__desc {
+        .ya-itinerary__desc {
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.84rem;
+          font-size: 0.82rem;
           font-weight: 300;
           line-height: 1.8;
           color: #555555;
@@ -424,6 +406,65 @@ export default function YoungAdultsPage() {
         }
 
         /* ── Photo strip ── */
+
+        /* ── Gallery wrapper ── */
+        .ya-gallery-wrap {
+          padding-bottom: 2rem;
+        }
+
+        /* ── Includes (blue band) ── */
+        .ya-includes {
+          background: #0038A8;
+          padding: 4rem 2rem;
+          border-top: 1px solid rgba(0,56,168,0.3);
+        }
+        .ya-includes__inner {
+          max-width: 760px;
+          margin: 0 auto;
+        }
+        .ya-includes__eyebrow {
+          display: block;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.6);
+          margin-bottom: 2rem;
+        }
+        .ya-includes__list {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 2rem;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.75rem 2rem;
+        }
+        .ya-includes__item {
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.88rem;
+          font-weight: 300;
+          line-height: 1.6;
+          color: rgba(255,255,255,0.88);
+          display: flex;
+          align-items: baseline;
+          gap: 0.75rem;
+        }
+        .ya-includes__check {
+          color: rgba(255,255,255,0.4);
+          font-weight: 700;
+          flex-shrink: 0;
+        }
+        .ya-includes__note {
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.78rem;
+          font-weight: 300;
+          line-height: 1.8;
+          color: rgba(255,255,255,0.55);
+          border-top: 1px solid rgba(255,255,255,0.15);
+          padding-top: 1.5rem;
+          margin: 0;
+        }
 
         /* ── Testimonies ── */
         .ya-testimonies {
@@ -493,44 +534,6 @@ export default function YoungAdultsPage() {
           margin: 0;
         }
 
-        /* ── Enquiry ── */
-        .ya-enquiry {
-          background: #fafbfd;
-          border-top: 1px solid rgba(0,56,168,0.12);
-          padding: 5rem 2rem 6rem;
-        }
-        .ya-enquiry__inner { max-width: 760px; margin: 0 auto; }
-        .ya-enquiry__header { margin-bottom: 3rem; }
-        .ya-enquiry__eyebrow {
-          display: block;
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
-          font-weight: 600;
-          letter-spacing: 0.3em;
-          text-transform: uppercase;
-          color: #0038A8;
-          margin-bottom: 0.75rem;
-        }
-        .ya-enquiry__title {
-          font-family: var(--font-primary), serif;
-          font-size: clamp(1.8rem, 4vw, 3rem);
-          font-weight: 900;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: #0a0a0a;
-          margin: 0 0 1rem;
-          line-height: 1.1;
-        }
-        .ya-enquiry__title-em { color: #0038A8; }
-        .ya-enquiry__subtitle {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.9rem;
-          font-weight: 300;
-          line-height: 1.8;
-          color: #666666;
-          margin: 0;
-        }
-
         /* ── Responsive ── */
         @media (max-width: 1100px) {
           .ya-practical__inner {
@@ -539,23 +542,27 @@ export default function YoungAdultsPage() {
           }
           .ya-practical__divider { display: none; }
         }
+        @media (max-width: 1024px) {
+          .ya-itinerary__grid { grid-template-columns: repeat(3, 1fr); }
+        }
         @media (max-width: 900px) {
           .ya-hero { grid-template-columns: 1fr; min-height: unset; }
           .ya-hero__img-panel { height: 55vw; min-height: 300px; border-right: none; border-bottom: 1px solid rgba(0,56,168,0.12); }
           .ya-hero__inner { padding: 3rem 1.5rem 2.5rem; }
-          .ya-highlights__grid { grid-template-columns: repeat(2, 1fr); }
+          .ya-itinerary__grid { grid-template-columns: repeat(2, 1fr); }
+          .ya-includes__list { grid-template-columns: 1fr; }
           .ya-practical__inner { grid-template-columns: 1fr 1fr; }
         }
         /* ── Scrollable gallery ─ */
         @media (max-width: 580px) {
-          .ya-topbar { padding: 1rem 1.25rem; }
           .ya-hero__inner { padding: 2.5rem 1.25rem 2rem; }
-          .ya-highlights { padding: 3rem 1.25rem; }
-          .ya-highlights__grid { grid-template-columns: 1fr; }
+          .ya-itinerary { padding: 2.75rem 1.25rem 1.5rem; }
+          .ya-itinerary__grid { grid-template-columns: 1fr; }
+          .ya-gallery-wrap { padding-bottom: 1.5rem; }
+          .ya-includes { padding: 3rem 1.25rem; }
           .ya-testimonies { padding: 3rem 1.25rem; }
           .ya-practical { padding: 2.5rem 1.25rem; }
           .ya-practical__inner { grid-template-columns: 1fr; gap: 1.5rem; }
-          .ya-enquiry { padding: 3rem 1.25rem 4rem; }
         }
         .ya-hero__events {
           display: block;
