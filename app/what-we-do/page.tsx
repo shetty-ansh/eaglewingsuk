@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { TestimonialCarousel } from "@/components/ui/profile-card-testimonial-carousel";
-import { loadSheetKeyValues, withDefaults } from "@/lib/sheets";
+import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "What We Do | Eagle's Wings Ministries UK",
@@ -42,23 +43,27 @@ export default async function WhatWeDoPage() {
   const services = [1, 2, 3, 4].map((n) => ({
     title: content[`service${n}_title` as keyof Content],
     text: content[`service${n}_text` as keyof Content],
-    image: content[`service${n}_image` as keyof Content],
+    image: normaliseImageUrl(content[`service${n}_image` as keyof Content]),
   }));
 
   return (
     <>
+      <SubtleDitherBg />
       <main className="wwd-page">
-
-        <div className="wwd-topbar">
-          <Link href="/" className="wwd-topbar__back">
-            <span aria-hidden="true">&larr;</span> Home
-          </Link>
-          <span className="wwd-topbar__breadcrumb">Eagle&apos;s Wings Ministries UK</span>
-        </div>
 
         {/* ── Header ─────────────────────────────────────────── */}
         <header className="wwd-header">
-          <h1 className="wwd-header__title">{content.title}</h1>
+          <h1 className="wwd-header__title">
+            {content.title.split(/\b(we)\b/i).map((part, i) =>
+              part.toLowerCase() === "we" ? (
+                <span key={i} className="wwd-header__title-em">
+                  {part}
+                </span>
+              ) : (
+                part
+              )
+            )}
+          </h1>
           <p className="wwd-header__subtitle">{content.subtitle}</p>
         </header>
 
@@ -67,7 +72,13 @@ export default async function WhatWeDoPage() {
           {services.map((s, i) => (
             <article key={s.title} className={`wwd-row ${i % 2 === 1 ? "wwd-row--reverse" : ""}`}>
               <div className="wwd-row__media">
-                <img src={s.image} alt="" className="wwd-row__img" loading={i === 0 ? "eager" : "lazy"} />
+                <img
+                  src={s.image}
+                  alt=""
+                  className="wwd-row__img"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div className="wwd-row__text">
                 <h2 className="wwd-row__title">{s.title}</h2>
@@ -95,52 +106,33 @@ export default async function WhatWeDoPage() {
 
       <style>{`
         .wwd-page {
-          background: #ffffff;
+          position: relative;
+          z-index: 1;
+          background: transparent;
           color: #0a0a0a;
           min-height: 100vh;
           padding-top: 72px;
           font-family: var(--font-manrope), sans-serif;
-        }
-        .wwd-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
-        }
-        .wwd-topbar__back {
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #666666;
-          text-decoration: none;
-        }
-        .wwd-topbar__back:hover { color: #0038A8; }
-        .wwd-topbar__breadcrumb {
-          font-size: 0.72rem;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #aaaaaa;
         }
 
         /* ── Header ─ */
         .wwd-header {
           max-width: 900px;
           margin: 0 auto;
-          padding: 4rem 2rem 3rem;
+          padding: 2rem 2rem 1.75rem;
           text-align: center;
         }
         .wwd-header__title {
           font-family: var(--font-primary), sans-serif;
-          font-size: clamp(2.8rem, 7vw, 5.5rem);
+          font-size: clamp(1.75rem, 7.5vw, 5.2rem);
           font-weight: 900;
           letter-spacing: 0.06em;
           text-transform: uppercase;
           line-height: 1.05;
           margin: 0 0 1rem;
+        }
+        .wwd-header__title-em {
+          color: #0038A8;
         }
         .wwd-header__subtitle {
           font-size: clamp(1rem, 1.5vw, 1.15rem);
@@ -151,12 +143,12 @@ export default async function WhatWeDoPage() {
 
         /* ── Activity rows ─ */
         .wwd-services {
-          max-width: 1280px;
+          max-width: 1040px;
           margin: 0 auto;
-          padding: 0 2rem 4rem;
+          padding: 0 2rem 2.25rem;
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 24px;
         }
         .wwd-row {
           display: grid;
@@ -164,7 +156,9 @@ export default async function WhatWeDoPage() {
           min-height: 460px;
           border-radius: 8px;
           overflow: hidden;
-          background: #f3f6fc;
+          background: #ffffff;
+          border: 1px solid rgba(0, 56, 168, 0.12);
+          box-shadow: 0 8px 30px -10px rgba(0, 56, 168, 0.12), 0 2px 10px -2px rgba(0, 0, 0, 0.05);
         }
         .wwd-row--reverse { grid-template-columns: 1fr 1.6fr; }
         .wwd-row--reverse .wwd-row__media { order: 2; }
@@ -218,12 +212,12 @@ export default async function WhatWeDoPage() {
 
         /* ── Testimonials ─ */
         .wwd-testimonials {
-          padding: 5rem 2rem 6rem;
+          padding: 2.75rem 2rem 3.25rem;
           border-top: 1px solid rgba(0, 56, 168, 0.1);
         }
         .wwd-testimonials__header {
           text-align: center;
-          margin-bottom: 3.5rem;
+          margin-bottom: 2rem;
         }
         .wwd-testimonials__eyebrow {
           display: block;
@@ -245,15 +239,14 @@ export default async function WhatWeDoPage() {
         }
 
         @media (max-width: 860px) {
-          .wwd-topbar { padding: 1rem 1.25rem; }
-          .wwd-header { padding: 2.75rem 1.25rem 2rem; }
-          .wwd-services { padding: 0 1.25rem 3rem; }
+          .wwd-header { padding: 1.5rem 1.25rem 1.25rem; }
+          .wwd-services { padding: 0 1.25rem 2rem; }
           .wwd-row,
           .wwd-row--reverse { grid-template-columns: 1fr; min-height: unset; }
           .wwd-row--reverse .wwd-row__media { order: 0; }
           .wwd-row__media { height: 52vw; min-height: 240px; }
           .wwd-row__text { padding: 1.75rem 1.5rem 2rem; }
-          .wwd-testimonials { padding: 3.5rem 1.25rem 4rem; }
+          .wwd-testimonials { padding: 2.25rem 1.25rem 2.5rem; }
         }
       `}</style>
     </>

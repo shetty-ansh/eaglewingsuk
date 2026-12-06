@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { loadSheetKeyValues, withDefaults } from "@/lib/sheets";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "About | Eagle's Wings Ministries UK",
@@ -59,9 +59,10 @@ export default async function AboutPage() {
         {/* ── Hero ───────────────────────────────────────────────── */}
         <section className="ab-hero">
           <img
-            src={content.hero_image_url}
+            src={normaliseImageUrl(content.hero_image_url)}
             alt={content.hero_image_alt}
             className="ab-hero__img"
+            referrerPolicy="no-referrer"
           />
           <div className="ab-hero__shade" aria-hidden="true" />
           <div className="ab-hero__text">
@@ -84,10 +85,11 @@ export default async function AboutPage() {
           >
             <div className="ab-split__media">
               <img
-                src={content[`block${s.key}_image_url` as const]}
+                src={normaliseImageUrl(content[`block${s.key}_image_url` as const])}
                 alt={content[`block${s.key}_image_alt` as const]}
                 className="ab-split__img"
                 loading="lazy"
+                referrerPolicy="no-referrer"
               />
             </div>
             <div className="ab-split__text">

@@ -159,6 +159,27 @@ export async function loadSheetKeyValues(
 }
 
 /**
+ * Converts a Google Drive share link (e.g. `.../file/d/<ID>/view`) into a
+ * direct image URL that works inside `<img src>`. Non-Drive URLs are returned as-is.
+ */
+export function normaliseImageUrl(url: string): string {
+  const trimmed = url.trim();
+  const fileMatch = trimmed.match(
+    /^https?:\/\/drive\.google\.com\/file\/d\/([^/]+)/,
+  );
+  if (fileMatch) {
+    return `https://lh3.googleusercontent.com/d/${fileMatch[1]}=w1600`;
+  }
+  const idMatch = trimmed.match(
+    /^https?:\/\/drive\.google\.com\/(?:open|uc|thumbnail)\?.*[?&]id=([^&]+)/,
+  );
+  if (idMatch) {
+    return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1600`;
+  }
+  return trimmed;
+}
+
+/**
  * Overlays non-empty sheet values onto defaults. A blank cell in the sheet
  * keeps the default, so the admin can leave a field empty without breaking the page.
  */
