@@ -15,7 +15,7 @@ export function showDummy(): boolean {
 export const DUMMY_EVENTS: SheetRow[] = [
   {
     title: "Sample: Leaders' Retreat Weekend",
-    date: "Sat 13 Mar 2027",
+    date: "Sat, 13-03-2027",
     time: "10:00",
     location: "Sample venue, London",
     description:
@@ -26,7 +26,7 @@ export const DUMMY_EVENTS: SheetRow[] = [
   },
   {
     title: "Sample: Prayer Evening",
-    date: "Fri 9 Apr 2027",
+    date: "Fri, 09-04-2027",
     time: "19:00",
     location: "Sample church, Manchester",
     description: "A sample description for an evening of worship and prayer for church leaders and their families.",
@@ -36,7 +36,7 @@ export const DUMMY_EVENTS: SheetRow[] = [
   },
   {
     title: "Sample: Holy Land Info Session",
-    date: "Sun 2 May 2027",
+    date: "Sun, 02-05-2027",
     time: "15:00",
     location: "Online",
     description: "A sample description for an information session about the pilgrimage to Israel, with time for questions.",
@@ -46,7 +46,7 @@ export const DUMMY_EVENTS: SheetRow[] = [
   },
   {
     title: "Sample: Leaders' Conference",
-    date: "Sat 5 Jun 2027",
+    date: "Sat, 05-06-2027",
     time: "09:30",
     location: "Sample conference centre, Birmingham",
     description: "A sample description for a one-day conference with teaching, worship and small-group conversation.",
