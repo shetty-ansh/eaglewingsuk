@@ -1,7 +1,7 @@
 key,value
-hero_image,/images/visit-israel1-web.jpg
 title,Media
 subtitle,Telling the story of what God is doing among church leaders and in the land of the Bible.
+subtitle_highlight,in the land of the Bible
 type1_title,Documentaries
 type1_text,Feature films following the people and places of our journeys.
 type1_tag,Coming soon
@@ -9,7 +9,7 @@ type1_image,/images/israel1-web.jpg
 type1_link,
 type2_title,Podcasts
 type2_text,"Conversations on faith, leadership, and the land of the Bible."
-type2_tag,
+type2_tag,Coming soon
 type2_image,/images/visit-youth2-web.jpg
 type2_link,
 type3_title,Videos & Photos
@@ -17,6 +17,11 @@ type3_text,"Moments from our gatherings, teaching, and trips."
 type3_tag,
 type3_image,/images/visit-leaders2-web.jpg
 type3_link,#gallery
+videos_heading,Videos
+videos_empty,Coming soon.
+photos_heading,Photos
+photos_empty,Coming soon.
+empty_message,Videos and photos coming soon.
 media1_type,video
 media1_title,
 media1_url,

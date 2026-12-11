@@ -6,11 +6,22 @@ import type { MediaItem } from "@/lib/media";
 interface MediaGalleryProps {
   videos: MediaItem[];
   images: MediaItem[];
+  videosHeading?: string;
+  videosEmpty?: string;
+  photosHeading?: string;
+  photosEmpty?: string;
 }
 
 // Videos first, then photos. Each tile shows its name in a translucent bar on
 // hover/focus (always faintly visible on touch screens). Clicking opens a viewer.
-export default function MediaGallery({ videos, images }: MediaGalleryProps) {
+export default function MediaGallery({
+  videos,
+  images,
+  videosHeading = "Videos",
+  videosEmpty = "",
+  photosHeading = "Photos",
+  photosEmpty = "",
+}: MediaGalleryProps) {
   const [open, setOpen] = useState<MediaItem | null>(null);
 
   useEffect(() => {
@@ -45,7 +56,7 @@ export default function MediaGallery({ videos, images }: MediaGalleryProps) {
       aria-label={item.kind === "video" ? `Play video: ${item.title}` : `View photo: ${item.title}`}
     >
       {item.thumb ? (
-        <img src={item.thumb} alt={item.title} loading="lazy" className="mg__img" />
+        <img src={item.thumb} alt={item.title} loading="lazy" referrerPolicy="no-referrer" className="mg__img" />
       ) : (
         <span className="mg__placeholder" aria-hidden="true" />
       )}
@@ -60,17 +71,25 @@ export default function MediaGallery({ videos, images }: MediaGalleryProps) {
 
   return (
     <div className="mg">
-      {videos.length > 0 && (
-        <section className="mg__section" aria-label="Videos">
-          <h2 className="mg__heading">Videos</h2>
-          <div className="mg__grid mg__grid--video">{videos.map(tile)}</div>
+      {(videos.length > 0 || videosEmpty) && (
+        <section className="mg__section" aria-label={videosHeading}>
+          <h2 className="mg__heading">{videosHeading}</h2>
+          {videos.length > 0 ? (
+            <div className="mg__grid mg__grid--video">{videos.map(tile)}</div>
+          ) : (
+            <p className="mg__empty">{videosEmpty}</p>
+          )}
         </section>
       )}
 
-      {images.length > 0 && (
-        <section className="mg__section" aria-label="Photos">
-          <h2 className="mg__heading">Photos</h2>
-          <div className="mg__grid mg__grid--image">{images.map(tile)}</div>
+      {(images.length > 0 || photosEmpty) && (
+        <section className="mg__section" aria-label={photosHeading}>
+          <h2 className="mg__heading">{photosHeading}</h2>
+          {images.length > 0 ? (
+            <div className="mg__grid mg__grid--image">{images.map(tile)}</div>
+          ) : (
+            <p className="mg__empty">{photosEmpty}</p>
+          )}
         </section>
       )}
 
@@ -114,6 +133,12 @@ export default function MediaGallery({ videos, images }: MediaGalleryProps) {
           margin: 0 0 1.5rem;
         }
         .mg__grid { display: grid; gap: 6px; }
+        .mg__empty {
+          margin: 0;
+          padding: 1.5rem 0;
+          color: #666666;
+          font-size: 0.95rem;
+        }
         .mg__grid--video { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
         /* Photos keep their own aspect ratio: masonry columns, no cropping */
         .mg__grid--image { display: block; column-width: 260px; column-gap: 6px; }

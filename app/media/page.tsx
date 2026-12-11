@@ -14,15 +14,16 @@ export const metadata: Metadata = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENT — loaded from the "media" tab of the Google Sheet (key | value).
-//   Page intro & types: hero_image, title, subtitle, type1_*, type2_*, type3_*
-//   Gallery items:      media1_type (video|image), media1_title, media1_url,
-//                       media1_thumbnail_url, media2_..., ...
+//   Page intro & types:    title, subtitle, subtitle_highlight, type1_*, type2_*, type3_*
+//   Gallery headings/text: videos_heading, videos_empty, photos_heading, photos_empty, empty_message
+//   Gallery items:         media1_type (video|image), media1_title, media1_url,
+//                          media1_thumbnail_url, media2_..., ...
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
-  hero_image: "/images/visit-israel1-web.jpg",
   title: "Media",
   subtitle: "Telling the story of what God is doing among church leaders and in the land of the Bible.",
+  subtitle_highlight: "in the land of the Bible",
   type1_title: "Documentaries",
   type1_text: "Feature films following the people and places of our journeys.",
   type1_tag: "Coming soon",
@@ -38,6 +39,11 @@ const DEFAULTS = {
   type3_tag: "",
   type3_image: "/images/visit-leaders2-web.jpg",
   type3_link: "#gallery",
+  videos_heading: "Videos",
+  videos_empty: "",
+  photos_heading: "Photos",
+  photos_empty: "",
+  empty_message: "Videos and photos coming soon.",
 };
 
 type Content = typeof DEFAULTS;
@@ -77,33 +83,47 @@ export default async function MediaPage() {
   if (videos.length === 0 && images.length === 0 && showDummy()) {
     ({ videos, images } = toMediaItems(DUMMY_MEDIA));
   }
-  const isEmpty = videos.length === 0 && images.length === 0;
+  const isEmpty =
+    videos.length === 0 &&
+    images.length === 0 &&
+    !content.videos_empty &&
+    !content.photos_empty;
 
-  const types = [1, 2, 3].map((n) => ({
-    title: content[`type${n}_title` as keyof Content],
-    text: content[`type${n}_text` as keyof Content],
-    tag: content[`type${n}_tag` as keyof Content],
-    image: normaliseImageUrl(content[`type${n}_image` as keyof Content]),
-    link: safeLink(content[`type${n}_link` as keyof Content]),
-  }));
+  const hasSheetKey = (key: string) => Object.prototype.hasOwnProperty.call(pageText, key);
+
+  const types = [1, 2, 3].map((n) => {
+    const tagKey = `type${n}_tag` as keyof Content;
+    const linkKey = `type${n}_link` as keyof Content;
+    return {
+      title: content[`type${n}_title` as keyof Content],
+      text: content[`type${n}_text` as keyof Content],
+      // Allow clearing a tag (e.g. removing "Coming soon") by leaving the sheet cell blank
+      tag: hasSheetKey(tagKey) ? pageText[tagKey].trim() : content[tagKey],
+      image: normaliseImageUrl(content[`type${n}_image` as keyof Content]),
+      link: safeLink(hasSheetKey(linkKey) ? pageText[linkKey].trim() : content[linkKey]),
+    };
+  });
+
+  const highlight = content.subtitle_highlight.trim();
 
   return (
     <>
       <main className="md-page">
 
-        {/* ── Hero with an organisation photo ────────────────── */}
+        {/* ── Header ─────────────────────────────────────────── */}
         <section className="md-hero">
-          <img
-            src={normaliseImageUrl(content.hero_image)}
-            alt=""
-            className="md-hero__img"
-            referrerPolicy="no-referrer"
-          />
-          <div className="md-hero__shade" aria-hidden="true" />
-          <div className="md-hero__text">
-            <h1 className="md-hero__title">{content.title}</h1>
-            <p className="md-hero__subtitle">{content.subtitle}</p>
-          </div>
+          <h1 className="md-hero__title">{content.title}</h1>
+          <p className="md-hero__subtitle">
+            {highlight && content.subtitle.includes(highlight) ? (
+              <>
+                {content.subtitle.split(highlight)[0]}
+                <mark className="md-mark">{highlight}</mark>
+                {content.subtitle.split(highlight).slice(1).join(highlight)}
+              </>
+            ) : (
+              content.subtitle
+            )}
+          </p>
         </section>
 
         {/* ── What we produce ─────────────────────────────────── */}
@@ -131,9 +151,16 @@ export default async function MediaPage() {
         {/* ── Gallery ─────────────────────────────────────────── */}
         <div id="gallery" className="md-gallery">
           {isEmpty ? (
-            <p className="md-empty">Videos and photos are coming soon. Please check back.</p>
+            <p className="md-empty">{content.empty_message}</p>
           ) : (
-            <MediaGallery videos={videos} images={images} />
+            <MediaGallery
+              videos={videos}
+              images={images}
+              videosHeading={content.videos_heading}
+              videosEmpty={hasSheetKey("videos_empty") ? pageText.videos_empty.trim() : content.videos_empty}
+              photosHeading={content.photos_heading}
+              photosEmpty={hasSheetKey("photos_empty") ? pageText.photos_empty.trim() : content.photos_empty}
+            />
           )}
         </div>
 
@@ -150,59 +177,44 @@ export default async function MediaPage() {
           font-family: var(--font-manrope), sans-serif;
         }
 
-        /* ── Hero ─ */
+        /* ── Header ─ */
         .md-hero {
-          position: relative;
-          height: 60vh;
-          min-height: 380px;
-          max-height: 640px;
-          overflow: hidden;
-          background: #0b1424;
-        }
-        .md-hero__img {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: 50% 40%;
-        }
-        .md-hero__shade {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(to top, rgba(8, 14, 30, 0.82) 0%, rgba(8, 14, 30, 0.3) 50%, rgba(8, 14, 30, 0) 75%);
-        }
-        .md-hero__text {
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          max-width: 1280px;
+          max-width: 900px;
           margin: 0 auto;
-          padding: 0 2rem 2.75rem;
+          padding: 3rem 2rem 1rem;
+          text-align: center;
         }
         .md-hero__title {
           font-family: var(--font-primary), sans-serif;
-          font-size: clamp(3rem, 8vw, 6.5rem);
+          font-size: clamp(2.8rem, 7vw, 5.5rem);
           font-weight: 900;
-          letter-spacing: 0.04em;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
-          line-height: 0.95;
-          color: #ffffff;
-          margin: 0 0 0.9rem;
+          line-height: 1.05;
+          color: #0a0a0a;
+          margin: 0 0 1rem;
         }
         .md-hero__subtitle {
           font-size: clamp(0.95rem, 1.4vw, 1.1rem);
-          color: rgba(255, 255, 255, 0.88);
+          font-weight: 400;
+          color: #555555;
           max-width: 46ch;
-          margin: 0;
+          margin: 0 auto;
+        }
+        .md-mark {
+          color: inherit;
+          font-weight: 600;
+          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
+          padding: 0 0.1em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
         }
 
         /* ── What we produce ─ */
         .md-types {
           max-width: 1280px;
           margin: 0 auto;
-          padding: 4rem 2rem 4.5rem;
+          padding: 1.25rem 2rem 4.5rem;
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 10px;
@@ -277,8 +289,8 @@ export default async function MediaPage() {
         }
 
         @media (max-width: 860px) {
-          .md-hero__text { padding: 0 1.25rem 2rem; }
-          .md-types { grid-template-columns: 1fr; padding: 2.5rem 1.25rem 3rem; gap: 8px; }
+          .md-hero { padding: 2rem 1.25rem 0.75rem; }
+          .md-types { grid-template-columns: 1fr; padding: 1rem 1.25rem 3rem; gap: 8px; }
           .md-type { aspect-ratio: 16 / 10; }
         }
       `}</style>
