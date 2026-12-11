@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
+import DonateButton from "@/components/DonateButton";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
@@ -113,10 +114,9 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
 
             {/* Donate button */}
-            <Link
-              href="/donate"
+            <DonateButton
               className={[
-                "no-underline font-[family-name:var(--font-manrope)] text-[0.65rem] sm:text-[0.72rem] font-semibold tracking-[0.12em] sm:tracking-[0.16em] uppercase",
+                "cursor-pointer no-underline font-[family-name:var(--font-manrope)] text-[0.65rem] sm:text-[0.72rem] font-semibold tracking-[0.12em] sm:tracking-[0.16em] uppercase",
                 "px-3 py-[0.38rem] sm:px-5 sm:py-[0.45rem] rounded-sm border-[1.5px]",
                 "transition-[background,border-color,color,box-shadow] duration-300",
                 isDarkText
@@ -128,9 +128,7 @@ export default function Navbar() {
                     "min-[901px]:hover:bg-white/[0.22] min-[901px]:hover:border-white/90 min-[901px]:hover:shadow-[0_0_16px_rgba(243,207,114,0.4)]",
                   ].join(" "),
               ].join(" ")}
-            >
-              Donate
-            </Link>
+            />
 
             {/* Hamburger – visible below 900 px */}
             <button
@@ -183,13 +181,10 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
-            <Link
-              href="/donate"
+            <DonateButton
               onClick={() => setMenuOpen(false)}
-              className="inline-block mt-6 no-underline font-[family-name:var(--font-manrope)] text-[0.78rem] font-bold tracking-[0.16em] uppercase text-black border-[1.5px] border-black px-8 py-[0.65rem] rounded-full text-center transition-[background,color] duration-200 hover:bg-black hover:text-white"
-            >
-              Donate
-            </Link>
+              className="cursor-pointer inline-block mt-6 no-underline font-[family-name:var(--font-manrope)] text-[0.78rem] font-bold tracking-[0.16em] uppercase text-black bg-transparent border-[1.5px] border-black px-8 py-[0.65rem] rounded-full text-center transition-[background,color] duration-200 hover:bg-black hover:text-white"
+            />
           </nav>
         </div>
       )}

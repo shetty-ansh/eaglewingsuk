@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DonateButton from "@/components/DonateButton";
 
 const FOOTER_LINKS = [
   { label: "About", href: "/about" },
@@ -31,9 +32,7 @@ export default function Footer() {
 
           {/* Action */}
           <div className="footer__actions">
-            <Link href="/donate" className="footer__donate-btn">
-              Donate
-            </Link>
+            <DonateButton className="footer__donate-btn cursor-pointer" />
           </div>
         </div>
 
