@@ -64,7 +64,7 @@ A blank cell keeps the built-in default text, so a field can be left empty witho
 | `/visit-israel` | `visit_israel` (key/value) | Wired up. Template: `sheet-templates/visit_israel.csv` |
 | `/visit-israel/church-leaders` | `visit_israel_church_leaders` (key/value) | Wired up. Template: `sheet-templates/visit_israel_church_leaders.csv` |
 | `/visit-israel/young-adults` | `visit_israel_young_adults` (key/value) | Wired up. Template: `sheet-templates/visit_israel_young_adults.csv` |
-| `/covenant` | `covenant` (key/value) | Wired up. |
+| `/covenant` | — | Static essay (`app/covenant/page.tsx`) |
 | `/media` | `media` (key/value) | Wired up. Template: `sheet-templates/media.csv` |
 | `/events` | `events` (key/value), `event_gallery` (list) | Wired up. Templates: `sheet-templates/events.csv`, `sheet-templates/event_gallery.csv` |
 

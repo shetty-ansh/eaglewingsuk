@@ -37,13 +37,11 @@ export default function DonateModal() {
       onClick={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
-      className={[
-        "fixed inset-0 z-[200] flex items-center justify-center p-4 transition-opacity duration-200",
-        "bg-black/55 backdrop-blur-sm",
+      className={
         open
-          ? "opacity-100 pointer-events-auto visible"
-          : "opacity-0 pointer-events-none invisible",
-      ].join(" ")}
+          ? "fixed inset-0 z-[200] flex items-center justify-center p-4 transition-opacity duration-200 bg-black/55 backdrop-blur-sm opacity-100 pointer-events-auto"
+          : "fixed -left-[9999px] top-0 w-[440px] opacity-0 pointer-events-none"
+      }
     >
       <div className="relative w-full max-w-[440px] max-h-[90vh] overflow-y-auto bg-white rounded-md shadow-2xl p-4 sm:p-6">
         <button
