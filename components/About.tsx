@@ -10,7 +10,7 @@ export default function About() {
         <div className="about__content">
           {/* One big bold title */}
           <h2 className="about__title">
-            Encouraging and equipping church leaders across the nation.
+            Encouraging and equipping across the nation.
           </h2>
 
           {/* 2 small lines */}

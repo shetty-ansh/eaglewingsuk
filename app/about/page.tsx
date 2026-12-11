@@ -12,8 +12,6 @@ export const metadata: Metadata = {
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENT — loaded from the "about" tab of the Google Sheet (key | value).
 // These defaults are used if the sheet can't be read or a cell is left blank.
-// Note: a value already in the sheet overrides these defaults, so update the
-// sheet's header_subtitle cell to "… Est. 2024" as well.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -21,8 +19,7 @@ const DEFAULTS = {
   hero_image_alt: "A man in a Eagles' Wings cap places his hand on the Western Wall in Jerusalem",
   header_title: "About",
   header_accent: "Us",
-  intro_text: "Encouraging and equipping church leaders across the nation.",
-  header_subtitle: "Eagle's Wings Ministries UK  ·  Est. 2024",
+  intro_text: "Encouraging and equipping across the nation.",
   block1_heading: "Our Foundation",
   block1_body: "Eagle's Wings Ministries UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
   block1_image_url: "/images/bishop-hero.jpg",
@@ -66,7 +63,7 @@ export default async function AboutPage() {
           />
           <div className="ab-hero__shade" aria-hidden="true" />
           <div className="ab-hero__text">
-            <p className="ab-hero__eyebrow">{content.header_subtitle}</p>
+            <p className="ab-hero__eyebrow">EAGLES WINGS UK</p>
             <h1 className="ab-hero__title">
               {content.header_title}{" "}
               <span className="ab-hero__title-em">{content.header_accent}</span>
