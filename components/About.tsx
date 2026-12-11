@@ -10,18 +10,18 @@ export default function About() {
         <div className="about__content">
           {/* One big bold title */}
           <h2 className="about__title">
-            Encouraging and equipping across the nation.
+            Faith that connects. Prayer that unites.
           </h2>
 
           {/* 2 small lines */}
           <div className="about__lines">
             <p>
-              Inspired by Isaiah 40:31, we offer personal consultations and
-              spiritual renewal for church leaders.
+              Putting faith and prayer into action through biblical teaching,
+              bridge-building, and standing against antisemitism and persecution.
             </p>
             <p>
-              Helping ministers rediscover God’s vision and lead with renewed
-              confidence in the Gospel.
+              Walking in friendship with the people of the land, and praying for
+              the peace of Jerusalem and all her inhabitants.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function About() {
           height: 100vh;
           height: 100svh;
           z-index: 20;
-          background: #f7f1e6;
+          background: #ffffff;
           display: flex;
           flex-direction: row; /* Horizontal on laptop */
           align-items: stretch;

@@ -1,13 +1,17 @@
-﻿key,value
-section_eyebrow,What We Do
-section_title,Three things we give ourselves to
-pillar1_title,Educate
-pillar1_text,"Grounding leaders in Scripture, on the land where it was written."
+key,value
+section_eyebrow,Building Together
+section_title,Faith that connects. Prayer that unites.
+section_subtitle,"Putting faith and prayer into action through biblical teaching, bridge-building, and standing against antisemitism and persecution."
+pillar1_title,Learning
+pillar1_text,Grounding Christians in the biblical roots of our faith and the story of the Holy Land.
 pillar1_image,/images/our-story-web.jpg
-pillar2_title,Mobilize
-pillar2_text,Taking church leaders and young adults to walk the land of the Bible.
+pillar2_title,Building Bridges
+pillar2_text,"Cultivating real friendship across cultures and communities through dialogue, travel, and shared tables."
 pillar2_image,/images/visit-israel2-web.jpg
-pillar3_title,Encourage
-pillar3_text,"Walking alongside church leaders in every season, in prayer and in person."
-pillar3_image,/images/visit-youth4-web.jpg
+pillar3_title,Standing Together
+pillar3_text,"Equipping believers to confront antisemitism and persecution with truth, courage, and compassion."
+pillar3_image,/images/visit-leaders-web.jpg
+pillar4_title,Prayer
+pillar4_text,"Mobilizing the Church to pray for the peace of Jerusalem, all her inhabitants, and God's purposes."
+pillar4_image,/images/visit-youth4-web.jpg
 cta_label,See what we do

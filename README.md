@@ -58,7 +58,7 @@ A blank cell keeps the built-in default text, so a field can be left empty witho
 
 | Page | Tab | Status |
 | --- | --- | --- |
-| `/` | `home` (key/value) | Wired up (`HomePillars`). |
+| `/` | `home` (key/value) | Wired up (`HomePillars`). Template: `sheet-templates/home.csv` |
 | `/about` | `about` (key/value) | Wired up. Template: `sheet-templates/about.csv` |
 | `/what-we-do` | `what_we_do` (key/value), `testaments` (list) | Wired up. Templates: `sheet-templates/what_we_do.csv`, `sheet-templates/testaments.csv` |
 | `/visit-israel` | `visit_israel` (key/value) | Wired up. Template: `sheet-templates/visit_israel.csv` |

@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Playfair_Display } from "next/font/google";
 import About from "@/components/About";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-hero-display",
+  display: "swap",
+});
 
 // Homepage hero: painting, holy-light scroll effect, and the About panel that fades in.
 // Moved out of app/page.tsx so the homepage itself can load sheet content on the server.
 
 const MOBILE_SRC = "/images/hero-2-mobile.png";
 const DESKTOP_SRC = "/images/hero-2-desktop.png";
-const ACCENT = "#f7f1e6";
+const ACCENT = "#ffffff";
 
 // ── Timing & Focus Controls (0.0 = top of hero, 1.0 = scroll complete) ───
 // Adjust these values to control when the About section appears:
@@ -31,34 +39,52 @@ export default function HomeHero() {
     if (!section) return;
 
     let frame = 0;
+    let currentP = 0;
+    let targetP = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const update = () => {
-      frame = 0;
+    const readTarget = () => {
       const rect = section.getBoundingClientRect();
       const scrollable = rect.height - window.innerHeight;
       const raw = scrollable > 0 ? -rect.top / scrollable : 0;
-      const p = Math.min(1, Math.max(0, raw));
+      targetP = Math.min(1, Math.max(0, raw));
+    };
 
-      // Cheap CSS write — no React re-render on every scroll frame
+    const applyP = (p: number) => {
       section.style.setProperty("--p", p.toFixed(4));
-
-      // As soon as the light starts engulfing (any scroll > 0.02), instantly drop text shadow
-      section.classList.toggle("hero--engulfing", p > 0.02);
-      // As soon as the light starts engulfing (any scroll > 0.015), text disappears completely
       section.classList.toggle("hero--engulfing", p > 0.015);
-
-      // Enable pointer events on About once it reaches view
       section.classList.toggle("hero--about-on", p >= ABOUT_FADE_END * 0.95);
-
-      // Notify Navbar to update color only when About comes into focus
       window.dispatchEvent(
         new CustomEvent("about-in-view", { detail: { inView: p >= ABOUT_FADE_START } })
       );
     };
 
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const tick = () => {
+      frame = 0;
+      if (reducedMotion) {
+        currentP = targetP;
+        applyP(currentP);
+        return;
+      }
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0005) {
+        currentP = targetP;
+        applyP(currentP);
+        return;
+      }
+      currentP += diff * 0.14;
+      applyP(currentP);
+      frame = requestAnimationFrame(tick);
+    };
 
-    update();
+    const onScroll = () => {
+      readTarget();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    readTarget();
+    currentP = targetP;
+    applyP(currentP);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -72,7 +98,7 @@ export default function HomeHero() {
     <section
       ref={sectionRef}
       aria-label="Hero"
-      className="hero"
+      className={`hero ${playfair.variable}`}
       style={{ ["--p" as string]: 0 }}
     >
       <div className="hero__stage">
@@ -130,12 +156,14 @@ export default function HomeHero() {
         {/* ── Tagline — fades out as scroll begins ──────── */}
         <div className="hero__tagline" aria-label="Tagline">
           <p className="hero__tagline-l1">
-            <span className="hidden md:inline">Encounter the God of the Bible.</span>
+            <span className="hidden md:inline">Encounter the God of the Bible</span>
             <span className="inline md:hidden">God of the Bible</span>
           </p>
           <p className="hero__tagline-l2">
-            <span className="hidden md:inline">Meet the people of the land.</span>
-            <span className="inline md:hidden">People of the land</span>
+            <mark className="hero__mark">
+              <span className="hidden md:inline">Meet the people of the land</span>
+              <span className="inline md:hidden">People of the land</span>
+            </mark>
           </p>
         </div>
 
@@ -169,10 +197,9 @@ export default function HomeHero() {
           height: 100%;
           object-fit: cover;
           object-position: center;
-          transform: scale(calc(1 + var(--p) * 0.1));
+          transform: scale3d(calc(1 + var(--p) * 0.08), calc(1 + var(--p) * 0.08), 1);
           transform-origin: center center;
-          filter: brightness(calc(1 + var(--p) * 0.22)) saturate(calc(1 - var(--p) * 0.3));
-          will-change: filter, transform;
+          will-change: transform;
         }
 
         /* ── Ambient glow ──────────────────────────────────────────── */
@@ -180,8 +207,9 @@ export default function HomeHero() {
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            ellipse 64% 44% at 100% -4%,
-            rgba(255, 252, 230, 0.95) 0%,
+            ellipse 68% 48% at 100% -4%,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 255, 255, 0.55) 45%,
             transparent 100%
           );
           mix-blend-mode: screen;
@@ -189,40 +217,43 @@ export default function HomeHero() {
         }
 
         /* ── Conical spotlight ─────────────────────────────────────── */
-        /* No clip-path. Shape + soft edges come entirely from the     */
-        /* radial-gradient ellipse. Rx grows with --p.                 */
+        /* GPU-composited scale3d + opacity from top-right corner.    */
 
         .hero__cone-halo {
           position: absolute;
           inset: 0;
+          transform-origin: 100% 0%;
+          transform: scale3d(calc(0.45 + var(--p) * 1.45), calc(0.65 + var(--p) * 0.85), 1);
           background: radial-gradient(
-            ellipse calc(30% + var(--p) * 130%) 155% at 100% -5%,
-            rgba(255, 252, 215, 0.88)  0%,
-            rgba(251, 231, 166, 0.48) 32%,
-            rgba(247, 241, 230, 0.24) 62%,
-            transparent 84%
+            ellipse 72% 92% at 100% 0%,
+            rgba(255, 255, 255, 0.94) 0%,
+            rgba(255, 255, 255, 0.58) 36%,
+            rgba(255, 255, 255, 0.24) 64%,
+            transparent 88%
           );
           mix-blend-mode: screen;
-          filter: blur(28px);
-          opacity: calc(0.7 + var(--p) * 0.3);
-          will-change: opacity;
+          opacity: calc(0.75 + var(--p) * 0.25);
+          pointer-events: none;
+          will-change: transform, opacity;
         }
 
         .hero__cone {
           position: absolute;
           inset: 0;
+          transform-origin: 100% 0%;
+          transform: scale3d(calc(0.35 + var(--p) * 1.5), calc(0.55 + var(--p) * 0.95), 1);
           background: radial-gradient(
-            ellipse calc(20% + var(--p) * 125%) 145% at 100% -5%,
-            rgba(255, 255, 255, 1)     0%,
-            rgba(255, 252, 230, 0.88) 16%,
-            rgba(252, 237, 180, 0.62) 38%,
-            rgba(248, 230, 158, 0.30) 58%,
-            transparent 78%
+            ellipse 60% 85% at 100% 0%,
+            rgba(255, 255, 255, 1)    0%,
+            rgba(255, 255, 255, 0.92) 22%,
+            rgba(255, 255, 255, 0.55) 48%,
+            rgba(255, 255, 255, 0.22) 70%,
+            transparent 90%
           );
           mix-blend-mode: screen;
-          filter: blur(10px);
-          opacity: calc(0.78 + var(--p) * 0.22);
-          will-change: opacity;
+          opacity: calc(0.85 + var(--p) * 0.15);
+          pointer-events: none;
+          will-change: transform, opacity;
         }
 
         /* ── Bokeh ─────────────────────────────────────────────────── */
@@ -231,14 +262,14 @@ export default function HomeHero() {
           inset: 0;
           pointer-events: none;
           mix-blend-mode: screen;
-          opacity: clamp(0, calc(0.32 + var(--p) * 1.5), 0.95);
+          opacity: clamp(0, calc(0.38 + var(--p) * 1.4), 1);
         }
         .hero__orb {
           position: absolute;
           top: 0;
           margin-top: calc(var(--travel) * -0.5vh);
           transform:
-            translateY(calc(var(--p) * var(--travel) * 1vh))
+            translate3d(0, calc(var(--p) * var(--travel) * 1vh), 0)
             scale(calc(0.6 + var(--p) * var(--grow)));
           will-change: transform;
         }
@@ -249,9 +280,9 @@ export default function HomeHero() {
           border-radius: 50%;
           background: radial-gradient(
             circle,
-            rgba(255,248,220,calc(var(--alpha) + 0.1)) 0%,
-            rgba(251,231,166,var(--alpha)) 45%,
-            rgba(243,207,114,calc(var(--alpha) * 0.35)) 70%,
+            rgba(255,255,255,calc(var(--alpha) + 0.25)) 0%,
+            rgba(255,255,255,var(--alpha)) 45%,
+            rgba(255,252,240,calc(var(--alpha) * 0.35)) 70%,
             transparent 100%
           );
           filter: blur(var(--blur));
@@ -279,49 +310,50 @@ export default function HomeHero() {
           pointer-events: none;
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: flex-end;
           justify-content: center;
-          text-align: center;
-          padding: 0 1.5rem;
-          padding-bottom: 22vh;
+          text-align: right;
+          padding: 72px clamp(1rem, 2.2vw, 2.25rem) 14vh;
           opacity: 1;
           transform: translateY(0);
-          will-change: opacity, transform;
-          transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                      transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-          animation: tagline-in 1.1s cubic-bezier(.22,.61,.36,1) both;
           will-change: opacity, transform, visibility;
           transition: opacity 0.25s ease-out,
                       visibility 0.25s ease-out,
                       transform 0.25s ease-out;
-          animation: tagline-in 1.1s cubic-bezier(.22,.61,.36,1);
+          animation: tagline-in 1.1s cubic-bezier(.22,.61,.36,1) both;
         }
         @keyframes tagline-in {
           from { opacity: 0; transform: translateY(16px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         .hero__tagline-l1 {
-          font-family: var(--font-primary), 'Trajan Pro', 'Times New Roman', serif;
-          font-size: clamp(1.35rem, 3.4vw, 2.95rem);
-          font-weight: 900;
-          line-height: 1.2;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
+          font-family: var(--font-hero-display), Georgia, serif;
+          font-size: clamp(2rem, 4.4vw, 4.1rem);
+          font-weight: 800;
+          line-height: 1.15;
+          letter-spacing: 0.005em;
           white-space: nowrap;
-          color: rgba(255, 255, 255, 0.96);
+          color: rgba(255, 255, 255, 0.98);
           text-shadow:
-            0 2px 24px rgba(60, 35, 5, 0.55),
-            0 0  60px rgba(243, 207, 114, 0.25);
-          margin: 0 0 0.45em;
+            0 2px 24px rgba(45, 25, 5, 0.6),
+            0 0 60px rgba(243, 207, 114, 0.28);
+          margin: 0 0 0.35em;
+        }
+        .hero__mark {
+          color: inherit;
+          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.7) 58%);
+          padding: 0 0.14em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
         }
         .hero__tagline-l2 {
           font-family: var(--font-manrope), sans-serif;
-          font-size: clamp(1rem, 2.4vw, 1.5rem);
-          font-weight: 500;
-          line-height: 1.6;
-          letter-spacing: 0.18em;
+          font-size: clamp(0.85rem, 1.35vw, 1.15rem);
+          font-weight: 600;
+          line-height: 1.5;
+          letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.9);
+          color: rgba(255, 255, 255, 0.92);
           text-shadow:
             0 2px 20px rgba(45, 25, 5, 0.65),
             0 0 36px rgba(243, 207, 114, 0.25);
@@ -348,8 +380,17 @@ export default function HomeHero() {
         }
         @media (max-width: 767px) {
           .hero__orb { scale: 0.7; }
+          .hero__tagline {
+            align-items: center;
+            text-align: center;
+            padding: 72px 1rem 16vh;
+          }
           .hero__tagline-l1 {
-            font-size: clamp(1.5rem, 6.5vw, 2.3rem);
+            font-size: clamp(2.35rem, 10.2vw, 3.4rem);
+          }
+          .hero__tagline-l2 {
+            font-size: clamp(0.78rem, 3.2vw, 0.98rem);
+            letter-spacing: 0.2em;
           }
         }
       `}</style>
