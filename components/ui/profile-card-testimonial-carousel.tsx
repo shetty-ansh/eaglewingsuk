@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DATA — replace with spreadsheet / API fetch later
+// DATA — supplied from the sheet/CSV, with built-in defaults if empty
 // ─────────────────────────────────────────────────────────────────────────────
 export interface Testimonial {
   name: string;
@@ -16,7 +16,7 @@ export interface Testimonial {
   imageUrl: string;
 }
 
-const defaultTestimonials: Testimonial[] = [
+const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     name: "Rev. Jonathan Ashworth",
     title: "Senior Pastor, Grace Community Church — Manchester",
@@ -55,19 +55,23 @@ export interface TestimonialCarouselProps {
 
 export function TestimonialCarousel({
   className,
-  testimonials = defaultTestimonials,
+  testimonials,
 }: TestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const items = testimonials && testimonials.length > 0 ? testimonials : DEFAULT_TESTIMONIALS;
+  const safeIndex = currentIndex % items.length;
+
   const handleNext = () =>
-    setCurrentIndex((i) => (i + 1) % testimonials.length);
+    setCurrentIndex((i) => (i + 1) % items.length);
   const handlePrevious = () =>
-    setCurrentIndex((i) => (i - 1 + testimonials.length) % testimonials.length);
+    setCurrentIndex((i) => (i - 1 + items.length) % items.length);
 
   const handleDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
   ) => {
+    if (items.length <= 1) return;
     if (
       info.offset.x < -SWIPE_OFFSET_THRESHOLD ||
       info.velocity.x < -SWIPE_VELOCITY_THRESHOLD
@@ -81,7 +85,7 @@ export function TestimonialCarousel({
     }
   };
 
-  const t = testimonials[currentIndex];
+  const t = items[safeIndex];
 
   return (
     <div className={cn("w-full max-w-5xl mx-auto px-4", className)}>
@@ -106,15 +110,17 @@ export function TestimonialCarousel({
               transition={{ duration: 0.4, ease: "easeInOut" }}
               className="w-full h-full"
             >
-              <Image
-                src={t.imageUrl}
-                alt={t.name}
-                width={420}
-                height={420}
-                className="w-full h-full object-cover pointer-events-none"
-                draggable={false}
-                priority
-              />
+              {t.imageUrl && (
+                <Image
+                  src={t.imageUrl}
+                  alt={t.name}
+                  width={420}
+                  height={420}
+                  className="w-full h-full object-cover pointer-events-none"
+                  draggable={false}
+                  priority
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -174,15 +180,17 @@ export function TestimonialCarousel({
               transition={{ duration: 0.4, ease: "easeInOut" }}
               className="w-full h-full"
             >
-              <Image
-                src={t.imageUrl}
-                alt={t.name}
-                width={400}
-                height={400}
-                className="w-full h-full object-cover pointer-events-none"
-                draggable={false}
-                priority
-              />
+              {t.imageUrl && (
+                <Image
+                  src={t.imageUrl}
+                  alt={t.name}
+                  width={400}
+                  height={400}
+                  className="w-full h-full object-cover pointer-events-none"
+                  draggable={false}
+                  priority
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -219,41 +227,43 @@ export function TestimonialCarousel({
       </motion.div>
 
       {/* ── Navigation ─────────────────────────────────────────────── */}
-      <div className="flex justify-center items-center gap-6 mt-8">
+      {items.length > 1 && (
+        <div className="flex justify-center items-center gap-6 mt-8">
 
-        <button
-          onClick={handlePrevious}
-          aria-label="Previous testimonial"
-          className="w-11 h-11 border border-[rgba(0,56,168,0.25)] bg-white flex items-center justify-center hover:bg-[#0038A8] hover:border-[#0038A8] transition-all group cursor-pointer"
-        >
-          <ChevronLeft className="w-5 h-5 text-[#0038A8] group-hover:text-white transition-colors" />
-        </button>
+          <button
+            onClick={handlePrevious}
+            aria-label="Previous testimonial"
+            className="w-11 h-11 border border-[rgba(0,56,168,0.25)] bg-white flex items-center justify-center hover:bg-[#0038A8] hover:border-[#0038A8] transition-all group cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5 text-[#0038A8] group-hover:text-white transition-colors" />
+          </button>
 
-        <div className="flex gap-2">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentIndex(i)}
-              className={cn(
-                "transition-all duration-300 cursor-pointer",
-                i === currentIndex
-                  ? "w-8 h-2.5 bg-[#0038A8]"
-                  : "w-2.5 h-2.5 bg-[rgba(0,56,168,0.25)] hover:bg-[rgba(0,56,168,0.5)]"
-              )}
-              aria-label={`Go to testimonial ${i + 1}`}
-            />
-          ))}
+          <div className="flex gap-2">
+            {items.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentIndex(i)}
+                className={cn(
+                  "transition-all duration-300 cursor-pointer",
+                  i === safeIndex
+                    ? "w-8 h-2.5 bg-[#0038A8]"
+                    : "w-2.5 h-2.5 bg-[rgba(0,56,168,0.25)] hover:bg-[rgba(0,56,168,0.5)]"
+                )}
+                aria-label={`Go to testimonial ${i + 1}`}
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={handleNext}
+            aria-label="Next testimonial"
+            className="w-11 h-11 border border-[rgba(0,56,168,0.25)] bg-white flex items-center justify-center hover:bg-[#0038A8] hover:border-[#0038A8] transition-all group cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5 text-[#0038A8] group-hover:text-white transition-colors" />
+          </button>
+
         </div>
-
-        <button
-          onClick={handleNext}
-          aria-label="Next testimonial"
-          className="w-11 h-11 border border-[rgba(0,56,168,0.25)] bg-white flex items-center justify-center hover:bg-[#0038A8] hover:border-[#0038A8] transition-all group cursor-pointer"
-        >
-          <ChevronRight className="w-5 h-5 text-[#0038A8] group-hover:text-white transition-colors" />
-        </button>
-
-      </div>
+      )}
     </div>
   );
 }

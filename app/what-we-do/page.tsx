@@ -39,9 +39,9 @@ const DEFAULTS = {
 type Content = typeof DEFAULTS;
 
 export default async function WhatWeDoPage() {
-  const [sheetValues, testimonialRows] = await Promise.all([
+  const [sheetValues, testamentRows] = await Promise.all([
     loadSheetKeyValues("what_we_do"),
-    loadSheetRows("testimonials"),
+    loadSheetRows("testaments"),
   ]);
   const content = withDefaults(DEFAULTS, sheetValues);
   const services = [1, 2, 3, 4].map((n) => ({
@@ -49,16 +49,13 @@ export default async function WhatWeDoPage() {
     text: content[`service${n}_text` as keyof Content],
     image: normaliseImageUrl(content[`service${n}_image` as keyof Content]),
   }));
-  const testimonials: Testimonial[] = (testimonialRows ?? [])
+  const testaments: Testimonial[] = (testamentRows ?? [])
     .filter((r) => r.name && r.description)
     .map((r) => ({
       name: r.name,
       title: r.title || "",
       description: r.description,
-      imageUrl: normaliseImageUrl(
-        r.image_url ||
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-      ),
+      imageUrl: r.image_url ? normaliseImageUrl(r.image_url) : "",
     }));
 
   return (
@@ -112,7 +109,7 @@ export default async function WhatWeDoPage() {
             <span className="wwd-testimonials__eyebrow">{content.testimonials_eyebrow}</span>
             <h2 className="wwd-testimonials__title">{content.testimonials_title}</h2>
           </div>
-          <TestimonialCarousel testimonials={testimonials.length > 0 ? testimonials : undefined} />
+          <TestimonialCarousel testimonials={testaments} />
         </section>
 
       </main>

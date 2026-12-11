@@ -60,7 +60,7 @@ A blank cell keeps the built-in default text, so a field can be left empty witho
 | --- | --- | --- |
 | `/` | `home` (key/value) | Wired up (`HomePillars`). |
 | `/about` | `about` (key/value) | Wired up. Template: `sheet-templates/about.csv` |
-| `/what-we-do` | `what_we_do` (key/value), `testimonials` (list) | Wired up. Templates: `sheet-templates/what_we_do.csv`, `sheet-templates/testimonials.csv` |
+| `/what-we-do` | `what_we_do` (key/value), `testaments` (list) | Wired up. Templates: `sheet-templates/what_we_do.csv`, `sheet-templates/testaments.csv` |
 | `/visit-israel` | `visit_israel` (key/value) | Wired up. Template: `sheet-templates/visit_israel.csv` |
 | `/visit-israel/church-leaders` | `visit_israel_church_leaders` (key/value) | Wired up. Template: `sheet-templates/visit_israel_church_leaders.csv` |
 | `/visit-israel/young-adults` | `visit_israel_young_adults` (key/value) | Wired up. Template: `sheet-templates/visit_israel_young_adults.csv` |

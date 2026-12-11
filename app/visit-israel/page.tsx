@@ -73,7 +73,8 @@ type Content = typeof DEFAULTS;
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default async function VisitIsraelPage() {
-  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel"));
+  const sheet = await loadSheetKeyValues("visit_israel");
+  const c = withDefaults(DEFAULTS, sheet);
 
   const routes = [
     {
@@ -94,26 +95,37 @@ export default async function VisitIsraelPage() {
     },
   ];
 
-  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
-    name: c[`testimony${n}_name` as keyof Content],
-    title: c[`testimony${n}_title` as keyof Content],
-    description: c[`testimony${n}_text` as keyof Content],
-    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
-  }));
+  // Read as many testimony<N>_* entries as exist in the sheet (or fall back to 1..3 defaults)
+  const sheetTestimonyNums = Array.from(
+    new Set(
+      Object.keys(sheet)
+        .map((k) => k.match(/^testimony(\d+)_name$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const sheetTestimonies: Testimonial[] = sheetTestimonyNums
+    .map((n) => ({
+      name: (sheet[`testimony${n}_name`] ?? "").trim(),
+      title: (sheet[`testimony${n}_title`] ?? "").trim(),
+      description: (sheet[`testimony${n}_text`] ?? "").trim(),
+      imageUrl: sheet[`testimony${n}_image`] ? normaliseImageUrl(sheet[`testimony${n}_image`]) : "",
+    }))
+    .filter((t) => t.name && t.description);
+
+  const testimonies: Testimonial[] =
+    sheetTestimonies.length > 0
+      ? sheetTestimonies
+      : [1, 2, 3].map((n) => ({
+          name: c[`testimony${n}_name` as keyof Content],
+          title: c[`testimony${n}_title` as keyof Content],
+          description: c[`testimony${n}_text` as keyof Content],
+          imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
+        }));
 
   return (
     <>
       <main className="vi-page">
-
-        {/* ── Topbar ───────────────────────────────────────────── */}
-        <div className="vi-topbar">
-          <Link href="/" className="vi-topbar__back">
-            <span aria-hidden="true">&larr;</span> Home
-          </Link>
-          <span className="vi-topbar__breadcrumb">
-            Eagle&apos;s Wings Ministries UK
-          </span>
-        </div>
 
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section className="vi-hero">
@@ -217,43 +229,6 @@ export default async function VisitIsraelPage() {
           background: #ffffff;
           min-height: 100vh;
           padding-top: 72px;
-        }
-
-        /* ═══════════════════════════════════════════════════════════
-           TOPBAR
-        ═══════════════════════════════════════════════════════════ */
-        .vi-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.75rem;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 1.25rem 2rem;
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
-        }
-        .vi-topbar__back {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.75rem;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #888888;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          transition: color 0.2s;
-        }
-        .vi-topbar__back:hover { color: #0038A8; }
-        .vi-topbar__breadcrumb {
-          font-family: var(--font-manrope), sans-serif;
-          font-size: 0.72rem;
-          font-weight: 400;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: #bbbbbb;
         }
 
         /* ═══════════════════════════════════════════════════════════
@@ -644,9 +619,6 @@ export default async function VisitIsraelPage() {
            MOBILE
         ═══════════════════════════════════════════════════════════ */
         @media (max-width: 580px) {
-          .vi-topbar {
-            padding: 1rem 1.25rem;
-          }
           .vi-hero__inner {
             padding: 2.5rem 1.25rem 2rem;
           }
