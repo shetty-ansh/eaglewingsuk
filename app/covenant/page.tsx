@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 // Project photos (web-sized copies in public/images/)
-const HERO_IMG = "/images/israel1-web.jpg"; // Jerusalem's walls and the golden dome
-const SYNAGOGUE_IMG = "/images/israel5-web.jpg"; // Capernaum synagogue columns
+const HERO_IMG = "/images/our-story-web.jpg"; // Jerusalem panorama from the Mount of Olives
+const SYNAGOGUE_IMG = "/images/about-hero-web.jpg"; // Hand on the Western Wall stones
 const OLIVE_IMG = "/images/israel3-web.jpg"; // Olive terraces below the city wall
-const END_IMG = "/images/visit-israel3-web.jpg"; // Baptism in the water
+const END_IMG = "/images/visit-leaders-web.jpg"; // Praying together at the Western Wall
 
 export default function CovenantPage() {
   return (
@@ -32,7 +32,7 @@ export default function CovenantPage() {
         <section className="cv-hero">
           <img
             src={HERO_IMG}
-            alt="The walls of Jerusalem and the golden dome rising above the old city"
+            alt="A group gathered on the Mount of Olives listening to a teacher, with Jerusalem and the golden dome spread out below"
             className="cv-hero__img"
           />
           <div className="cv-hero__shade" aria-hidden="true" />
@@ -106,12 +106,12 @@ export default function CovenantPage() {
         <figure className="cv-band">
           <img
             src={SYNAGOGUE_IMG}
-            alt="Ancient stone columns of the synagogue ruins at Capernaum under a clear blue sky"
+            alt="A visitor wearing an Eagles' Wings cap rests a hand on the ancient stones of the Western Wall"
             className="cv-band__img"
-            style={{ objectPosition: "50% 40%" }}
+            style={{ objectPosition: "50% 45%" }}
           />
           <figcaption className="cv-band__caption">
-            Capernaum &mdash; <em>real places, real people</em>
+            Stones that have heard four thousand years of prayer &mdash; <em>real places, real people</em>
           </figcaption>
         </figure>
 
@@ -165,12 +165,12 @@ export default function CovenantPage() {
         <figure className="cv-band cv-band--tall">
           <img
             src={END_IMG}
-            alt="Three men standing together in the water during a baptism, hands laid in prayer"
+            alt="Christian visitors and a Jewish worshipper praying side by side at the Western Wall"
             className="cv-band__img"
-            style={{ objectPosition: "50% 35%" }}
+            style={{ objectPosition: "50% 40%" }}
           />
           <figcaption className="cv-band__caption">
-            Friendship worth the name <em>turns up</em>
+            Standing beside them &mdash; <em>friendship worth the name turns up</em>
           </figcaption>
         </figure>
 
@@ -231,7 +231,7 @@ export default function CovenantPage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: 50% 78%;
+          object-position: 50% 18%;
         }
         .cv-hero__shade {
           position: absolute;
