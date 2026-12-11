@@ -179,9 +179,13 @@ export function normaliseImageUrl(url: string): string {
   return trimmed;
 }
 
+/** Keys for images (and their alt text). These always come from the code, never the sheet. */
+const IMAGE_KEY = /(^|_)(image|img|thumbnail)(_|$)/i;
+
 /**
  * Overlays non-empty sheet values onto defaults. A blank cell in the sheet
  * keeps the default, so the admin can leave a field empty without breaking the page.
+ * Only text comes from the sheet: image cells are ignored (see IMAGE_KEY).
  */
 export function withDefaults<T extends Record<string, string>>(
   defaults: T,
@@ -189,6 +193,7 @@ export function withDefaults<T extends Record<string, string>>(
 ): T {
   const out = { ...defaults };
   for (const key of Object.keys(defaults) as (keyof T)[]) {
+    if (IMAGE_KEY.test(key as string)) continue;
     const value = fromSheet[key as string];
     if (value && value.trim() !== "") out[key] = value as T[keyof T];
   }

@@ -23,6 +23,7 @@ const DEFAULTS = {
   title_accent: "& Gatherings",
   subtitle:
     "Retreats, conferences, and moments of renewal for the leaders who carry the church.",
+  subtitle_highlight: "for the leaders who carry the church",
   upcoming_heading: "Coming Up",
   empty_message: "No upcoming events have been announced yet. Please check back soon.",
   gallery_heading: "Previous Gatherings",
@@ -88,7 +89,17 @@ export default async function EventsPage() {
             {content.title}{" "}
             <span className="ev-header__title-em">{content.title_accent}</span>
           </h1>
-          <p className="ev-header__subtitle">{content.subtitle}</p>
+          <p className="ev-header__subtitle">
+            {content.subtitle_highlight && content.subtitle.includes(content.subtitle_highlight) ? (
+              <>
+                {content.subtitle.split(content.subtitle_highlight)[0]}
+                <mark className="ev-mark">{content.subtitle_highlight}</mark>
+                {content.subtitle.split(content.subtitle_highlight).slice(1).join(content.subtitle_highlight)}
+              </>
+            ) : (
+              <mark className="ev-mark">{content.subtitle}</mark>
+            )}
+          </p>
         </div>
 
         {/* ── Upcoming events: compact timeline ─────────────────── */}
@@ -157,7 +168,11 @@ export default async function EventsPage() {
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
-                  {g.caption && <figcaption className="ev-gallery__caption">{g.caption}</figcaption>}
+                  {g.caption && (
+                    <figcaption className="ev-gallery__caption">
+                      <mark className="ev-mark">{g.caption}</mark>
+                    </figcaption>
+                  )}
                 </figure>
               ))}
             </div>
@@ -234,12 +249,10 @@ export default async function EventsPage() {
 
         .ev-header__subtitle {
           font-family: var(--font-manrope), sans-serif;
-          font-size: clamp(0.88rem, 1.4vw, 1.05rem);
-          font-weight: 300;
-          line-height: 1.8;
-          letter-spacing: 0.03em;
-          color: #666666;
-          max-width: 600px;
+          font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+          font-weight: 400;
+          color: #555555;
+          max-width: 46ch;
           margin: 0 auto;
         }
 
@@ -342,7 +355,7 @@ export default async function EventsPage() {
         .ev-tl__card {
           display: flex;
           border: 1px solid rgba(0, 56, 168, 0.16);
-          border-radius: 2px;
+          border-radius: 8px;
           background: #ffffff;
           overflow: hidden;
         }
@@ -456,15 +469,23 @@ export default async function EventsPage() {
           width: 100%;
           aspect-ratio: 4 / 3;
           object-fit: cover;
-          border-radius: 2px;
+          border-radius: 10px;
           background: #e8ecf5;
         }
         .ev-gallery__caption {
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.78rem;
+          font-size: clamp(0.95rem, 1.25vw, 1.05rem);
           font-weight: 400;
-          color: #888888;
-          margin-top: 0.5rem;
+          color: #555555;
+          margin-top: 0.65rem;
+        }
+        .ev-mark {
+          color: inherit;
+          font-weight: 600;
+          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
+          padding: 0 0.1em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
         }
 
         /* ═══════════════════════════════════════════════════════════

@@ -22,16 +22,16 @@ const DEFAULTS = {
   subtitle: "Faithful church leaders deserve someone faithfully in their corner.",
   service1_title: "Personal Consultation",
   service1_text: "One-to-one time in confidence. We listen, pray, and walk with you.",
-  service1_image: "/images/bishop-hero.jpg",
+  service1_image: "/images/tree-planting-hands-wide-web.jpg",
   service2_title: "Leadership Team Support",
   service2_text: "Helping elders and leadership teams rebuild trust and find direction together.",
-  service2_image: "/images/visit-israel1-web.jpg",
+  service2_image: "/images/tree-planting-group-web.jpg",
   service3_title: "Prayer & Intercession",
   service3_text: "We pray with and for every leader we serve. It is the foundation of everything.",
-  service3_image: "/images/visit-leaders-web.jpg",
+  service3_image: "/images/woman-praying-hands-raised-web.jpg",
   service4_title: "Vision Renewal",
   service4_text: "Helping leaders lift their eyes and reconnect with God's calling.",
-  service4_image: "/images/visit-leaders2-web.jpg",
+  service4_image: "/images/israel1-web.jpg",
   testimonials_eyebrow: "Voices from the Field",
   testimonials_title: "Testimonials",
 };
@@ -55,7 +55,7 @@ export default async function WhatWeDoPage() {
       name: r.name,
       title: r.title || "",
       description: r.description,
-      imageUrl: r.image_url ? normaliseImageUrl(r.image_url) : "",
+      imageUrl: "",
     }));
 
   return (

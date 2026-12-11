@@ -14,19 +14,19 @@ export const PILLAR_DEFAULTS = {
   pillar1_title: "Learning",
   pillar1_text:
     "Grounding Christians in the biblical roots of our faith and the story of the Holy Land.",
-  pillar1_image: "/images/our-story-web.jpg",
+  pillar1_image: "/images/because-he-lives-tile-web.jpg",
   pillar2_title: "Building Bridges",
   pillar2_text:
     "Cultivating real friendship across cultures and communities through dialogue, travel, and shared tables.",
-  pillar2_image: "/images/visit-israel2-web.jpg",
+  pillar2_image: "/images/soup-kitchen-serving-web.jpg",
   pillar3_title: "Standing Together",
   pillar3_text:
     "Equipping believers to confront antisemitism and persecution with truth, courage, and compassion.",
-  pillar3_image: "/images/visit-leaders-web.jpg",
+  pillar3_image: "/images/jerusalem-night-worship-web.jpg",
   pillar4_title: "Prayer",
   pillar4_text:
     "Mobilizing the Church to pray for the peace of Jerusalem, all her inhabitants, and God's purposes.",
-  pillar4_image: "/images/visit-youth4-web.jpg",
+  pillar4_image: "/images/young-woman-praying-web.jpg",
   cta_label: "See what we do",
 };
 
