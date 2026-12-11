@@ -56,12 +56,12 @@ export default function Footer() {
         {/* Bottom Metadata Bar */}
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © 2026 Eagle&apos;s Wings Ministries UK. All rights reserved.
+            © 2026 Eagle&apos;s Wings UK. All rights reserved.
           </p>
 
           <div className="footer__meta">
-            <a href="mailto:contact@eagleswingsministries.org.uk" className="footer__email">
-              contact@eagleswingsministries.org.uk
+            <a href="mailto:contact@eagleswings.org.uk" className="footer__email">
+              contact@eagleswings.org.uk
             </a>
             <span className="footer__dot">•</span>
             <Link href="/privacy" className="footer__meta-link">

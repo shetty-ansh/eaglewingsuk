@@ -6,9 +6,9 @@ import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } fr
 import { DUMMY_EVENTS, DUMMY_EVENT_GALLERY, showDummy } from "@/lib/dummy";
 
 export const metadata: Metadata = {
-  title: "Events | Eagle’s Wings Ministries UK",
+  title: "Events | Eagle’s Wings UK",
   description:
-    "Upcoming events, retreats, and gatherings from Eagle’s Wings Ministries UK — equipping and encouraging church leaders.",
+    "Upcoming events, retreats, and gatherings from Eagle’s Wings UK — equipping and encouraging church leaders.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

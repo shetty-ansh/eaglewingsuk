@@ -12,7 +12,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "The God Who Keeps His Word | Eagle's Wings Ministries UK",
+  title: "The God Who Keeps His Word | Eagle's Wings UK",
   description:
     "Why covenant is the thread that holds the Bible together, and what it means for the land and its people. By Mike Omoniyi, Director, Eagles' Wings UK.",
 };

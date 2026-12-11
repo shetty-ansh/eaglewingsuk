@@ -7,9 +7,9 @@ import { toMediaItems } from "@/lib/media";
 import { DUMMY_MEDIA, showDummy } from "@/lib/dummy";
 
 export const metadata: Metadata = {
-  title: "Media | Eagle's Wings Ministries UK",
+  title: "Media | Eagle's Wings UK",
   description:
-    "Documentaries, podcasts, videos and photos from Eagle's Wings Ministries UK.",
+    "Documentaries, podcasts, videos and photos from Eagle's Wings UK.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

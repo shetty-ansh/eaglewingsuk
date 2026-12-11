@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Visit Israel | Eagle\u2019s Wings Ministries UK",
+  title: "Visit Israel | Eagle\u2019s Wings UK",
   description:
-    "Walk where Jesus walked. Eagle\u2019s Wings Ministries UK leads transformative pilgrimages to the Holy Land for church leaders and young adults.",
+    "Walk where Jesus walked. Eagle\u2019s Wings UK leads transformative pilgrimages to the Holy Land for church leaders and young adults.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -117,11 +117,11 @@ export default async function VisitIsraelPage() {
     sheetTestimonies.length > 0
       ? sheetTestimonies
       : [1, 2, 3].map((n) => ({
-          name: c[`testimony${n}_name` as keyof Content],
-          title: c[`testimony${n}_title` as keyof Content],
-          description: c[`testimony${n}_text` as keyof Content],
-          imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
-        }));
+        name: c[`testimony${n}_name` as keyof Content],
+        title: c[`testimony${n}_title` as keyof Content],
+        description: c[`testimony${n}_text` as keyof Content],
+        imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
+      }));
 
   return (
     <>

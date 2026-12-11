@@ -6,9 +6,9 @@ import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
 import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
-  title: "What We Do | Eagle's Wings Ministries UK",
+  title: "What We Do | Eagle's Wings UK",
   description:
-    "How Eagle's Wings Ministries UK walks alongside church leaders: personal consultation, team support, prayer, and vision renewal.",
+    "How Eagle's Wings UK walks alongside church leaders: personal consultation, team support, prayer, and vision renewal.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

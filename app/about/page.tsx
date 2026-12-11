@@ -4,9 +4,9 @@ import Footer from "@/components/Footer";
 import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
-  title: "About | Eagle's Wings Ministries UK",
+  title: "About | Eagle's Wings UK",
   description:
-    "Eagle's Wings Ministries UK — encouraging and equipping church leaders with renewed strength, rooted in Isaiah 40:31.",
+    "Eagle's Wings UK — encouraging and equipping church leaders with renewed strength, rooted in Isaiah 40:31.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -21,7 +21,7 @@ const DEFAULTS = {
   header_accent: "Us",
   intro_text: "Encouraging and equipping across the nation.",
   block1_heading: "Our Foundation",
-  block1_body: "Eagle's Wings Ministries UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
+  block1_body: "Eagle's Wings UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
   block1_image_url: "/images/bishop-hero.jpg",
   block1_image_alt: "A speaker in a blue shirt raises one hand while addressing an outdoor gathering",
   block2_heading: "Our Story",
@@ -34,7 +34,7 @@ const DEFAULTS = {
   block3_image_alt: "A baptism in the Jordan River",
   scripture: "“Those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.”",
   scripture_reference: "Isaiah 40:31",
-  block4_body: "Every faithful leader who has carried the congregation, prayed through the night, wrestled with doubt, and kept going deserves someone standing in their corner. Eagle’s Wings Ministries UK is that place of safety, prayer, and renewed vision. We are not a programme or a platform. We are a ministry of presence — walking beside you in confidence, without agenda, grounded entirely in the love and authority of Jesus Christ. Whether you need a listening ear, prayerful wisdom for your leadership council, or simply someone to believe in you when belief is hard — our door is open.",
+  block4_body: "Every faithful leader who has carried the congregation, prayed through the night, wrestled with doubt, and kept going deserves someone standing in their corner. Eagle’s Wings UK is that place of safety, prayer, and renewed vision. We are not a programme or a platform. We are a ministry of presence — walking beside you in confidence, without agenda, grounded entirely in the love and authority of Jesus Christ. Whether you need a listening ear, prayerful wisdom for your leadership council, or simply someone to believe in you when belief is hard — our door is open.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Israel for Young Adults | Eagle\u2019s Wings Ministries UK",
+  title: "Israel for Young Adults | Eagle\u2019s Wings UK",
   description:
     "A Holy Land pilgrimage for young adults aged 18\u201335 — immersive, affordable, and shaped to anchor the next generation in the unchanging story of Jesus.",
 };

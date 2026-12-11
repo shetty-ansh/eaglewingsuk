@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Israel for Church Leaders | Eagle\u2019s Wings Ministries UK",
+  title: "Israel for Church Leaders | Eagle\u2019s Wings UK",
   description:
     "A curated Holy Land pilgrimage for pastors and elders — itineraries shaped around leadership renewal, prophetic sites, and unhurried time in the Word.",
 };
