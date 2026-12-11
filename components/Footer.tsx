@@ -8,6 +8,11 @@ const FOOTER_LINKS = [
   { label: "Visit Israel", href: "/visit-israel" },
   { label: "Events", href: "/events" },
   { label: "Media", href: "/media" },
+  {
+    label: "Newsletter",
+    href: "https://eagleswings.info/f/eagles-wings-newsletter-eagleswings-org",
+    external: true,
+  },
 ];
 
 export default function Footer() {
@@ -23,11 +28,23 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <nav className="footer__nav" aria-label="Footer navigation">
-            {FOOTER_LINKS.map(({ label, href }) => (
-              <Link key={href} href={href} className="footer__link">
-                {label}
-              </Link>
-            ))}
+            {FOOTER_LINKS.map(({ label, href, external }) =>
+              external ? (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer__link"
+                >
+                  {label}
+                </a>
+              ) : (
+                <Link key={href} href={href} className="footer__link">
+                  {label}
+                </Link>
+              ),
+            )}
           </nav>
 
           {/* Action */}

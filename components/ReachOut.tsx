@@ -57,6 +57,20 @@ export default function ReachOut() {
                 </a>
               </p>
             </div>
+
+            <div className="reach-out__detail-item">
+              <span className="reach-out__detail-label">Newsletter</span>
+              <p className="reach-out__detail-val">
+                <a
+                  href="https://eagleswings.info/f/eagles-wings-newsletter-eagleswings-org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="reach-out__email-link"
+                >
+                  Subscribe to Eagle&apos;s Wings updates &rarr;
+                </a>
+              </p>
+            </div>
           </div>
         </div>
 
