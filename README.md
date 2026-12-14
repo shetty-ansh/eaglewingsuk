@@ -84,4 +84,22 @@ Each event uses a numbered prefix (`event1_`, `event2_`, `event3_`, …). To add
 - **Date & time format:** `date` is displayed as plain text in a compact `120px` timeline column — use **`Day, DD-MM-YYYY`** (e.g. `Sat, 13-03-2027`) or **`TBC`**, and **`19:00`** (`HH:MM`) for `time` (or leave blank). In Google Sheets, format the `value` column as **Plain text** (or prefix with `'`) so Sheets doesn't auto-reformat dates or times.
 - **Cache delay** — edits can take a few minutes to appear on the live site.
 
+### Saving queries to the Google Sheet (`queries` tab)
+
+The homepage query form (`components/ReachOut.tsx`) posts to `/api/query`, which forwards submissions to `GOOGLE_SHEET_WEBHOOK_URL`:
+
+1. In your Google Sheet, create a tab named **`queries`** with headers: `Timestamp`, `Name`, `Email`, `Query`.
+2. Open **Extensions → Apps Script**, paste the following, and deploy as a **Web app** (**Execute as:** Me, **Who has access:** Anyone):
+
+```javascript
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("queries");
+  sheet.appendRow([data.timestamp, data.name, data.email, data.query]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+3. Set `GOOGLE_SHEET_WEBHOOK_URL=<your-web-app-url>` in `.env.local` and in your Vercel project environment variables.
+
 The loader lives in `lib/sheets.ts`. To wire up another page, copy the pattern in `app/about/page.tsx`.

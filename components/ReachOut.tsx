@@ -8,19 +8,39 @@ const Dithering = lazy(() =>
   })),
 );
 
-const NEWSLETTER_URL =
-  "https://eagleswings.info/f/eagles-wings-newsletter-eagleswings-org";
-
 export default function ReachOut() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
-    window.open(NEWSLETTER_URL, "_blank", "noopener,noreferrer");
+    if (!name.trim() || !email.trim() || !query.trim()) return;
+
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, query }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus("error");
+        setErrorMsg(data.error || "Something went wrong. Please try again.");
+        return;
+      }
+
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please try again.");
+    }
   };
 
   return (
@@ -47,42 +67,35 @@ export default function ReachOut() {
         {/* Left: Bold Headline */}
         <div className="join-section__left">
           <h2 className="join-section__title">
-            Join the work
+            Have a question?
             <br />
-            that matters
+            Reach out
           </h2>
-          <p className="join-section__sub"> - with eagles wings uk</p>
+          <p className="join-section__sub">with eagles wings</p>
         </div>
 
-        {/* Right: Subtext + Newsletter Form */}
+        {/* Right: Subtext + Query Form */}
         <div className="join-section__right">
           <p className="join-section__lead">
-            Get thoughtful updates, resources, and opportunities to engage with the movement.
+            Send us your query, prayer request, or trip enquiry and our team will be in touch.
           </p>
 
-          {submitted ? (
+          {status === "sent" ? (
             <div className="join-section__success">
               <p className="join-section__success-text">
-                Thank you, {name}. Complete your subscription in the newsletter window that opened, or{" "}
-                <a
-                  href={NEWSLETTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="join-section__success-link"
-                >
-                  open the form here &rarr;
-                </a>
+                Thank you, {name}. Your query has been received and our team will reply soon.
               </p>
               <button
                 type="button"
                 className="join-section__btn"
                 onClick={() => {
-                  setSubmitted(false);
+                  setStatus("idle");
                   setName("");
                   setEmail("");
+                  setQuery("");
                 }}
               >
-                Back
+                Send another
               </button>
             </div>
           ) : (
@@ -91,8 +104,8 @@ export default function ReachOut() {
                 type="text"
                 name="name"
                 required
-                placeholder="Full Name"
-                aria-label="Full Name"
+                placeholder="Name"
+                aria-label="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="join-section__input"
@@ -101,14 +114,33 @@ export default function ReachOut() {
                 type="email"
                 name="email"
                 required
-                placeholder="Email Address"
-                aria-label="Email Address"
+                placeholder="Email"
+                aria-label="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="join-section__input"
               />
-              <button type="submit" className="join-section__btn">
-                Subscribe
+              <textarea
+                name="query"
+                required
+                rows={3}
+                placeholder="Query"
+                aria-label="Query"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="join-section__input join-section__textarea"
+              />
+              {status === "error" && (
+                <p className="join-section__error" role="alert">
+                  {errorMsg}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="join-section__btn"
+              >
+                {status === "sending" ? "Sending…" : "Send Query"}
               </button>
             </form>
           )}
@@ -204,6 +236,18 @@ export default function ReachOut() {
         .join-section__input:focus {
           box-shadow: 0 0 0 2px rgba(233, 196, 106, 0.75);
         }
+        .join-section__textarea {
+          resize: vertical;
+          min-height: 96px;
+          line-height: 1.5;
+        }
+
+        .join-section__error {
+          margin: 0;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.85rem;
+          color: #fde68a;
+        }
 
         .join-section__btn {
           align-self: flex-start;
@@ -220,9 +264,13 @@ export default function ReachOut() {
           cursor: pointer;
           transition: transform 0.2s ease, background 0.2s ease;
         }
-        .join-section__btn:hover {
+        .join-section__btn:hover:not(:disabled) {
           background: #f3f6fc;
           transform: translateY(-1px);
+        }
+        .join-section__btn:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
         }
 
         .join-section__success {
@@ -237,12 +285,6 @@ export default function ReachOut() {
           font-size: 0.95rem;
           line-height: 1.7;
           color: rgba(255, 255, 255, 0.9);
-        }
-        .join-section__success-link {
-          color: #e9c46a;
-          text-decoration: underline;
-          text-underline-offset: 3px;
-          font-weight: 600;
         }
 
         @media (max-width: 860px) {
