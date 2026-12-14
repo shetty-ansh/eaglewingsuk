@@ -28,6 +28,7 @@ const DEFAULTS = {
   empty_message: "No upcoming events have been announced yet. Please check back soon.",
   gallery_heading: "Previous Gatherings",
   gallery_subtitle: "A glimpse of the people and places we have gathered.",
+  gallery_empty_message: "Photos from previous gatherings will appear here soon.",
   cta_heading: "Can’t find what you’re looking for?",
   cta_body:
     "Reach out to us directly — we’d love to hear from you and help you find the right gathering, retreat, or connection.",
@@ -152,12 +153,14 @@ export default async function EventsPage() {
         </section>
 
         {/* ── Gallery of previous events ────────────────────────── */}
-        {gallery.length > 0 && (
-          <section className="ev-gallery" aria-labelledby="ev-gallery-heading">
-            <h2 id="ev-gallery-heading" className="ev-section__heading">
-              {content.gallery_heading}
-            </h2>
-            <p className="ev-section__subtitle">{content.gallery_subtitle}</p>
+        <section className="ev-gallery" aria-labelledby="ev-gallery-heading">
+          <h2 id="ev-gallery-heading" className="ev-section__heading">
+            {content.gallery_heading}
+          </h2>
+          <p className="ev-section__subtitle">{content.gallery_subtitle}</p>
+          {gallery.length === 0 ? (
+            <p className="ev-empty">{content.gallery_empty_message}</p>
+          ) : (
             <div className="ev-gallery__grid">
               {gallery.map((g, i) => (
                 <figure key={`${g.image_url}-${i}`} className="ev-gallery__item">
@@ -176,8 +179,8 @@ export default async function EventsPage() {
                 </figure>
               ))}
             </div>
-          </section>
-        )}
+          )}
+        </section>
 
         {/* ── CTA Band ──────────────────────────────────────────── */}
         <div className="ev-cta">
@@ -584,10 +587,12 @@ export default async function EventsPage() {
           }
           .ev-upcoming,
           .ev-gallery {
+            display: block;
             padding-left: 1.25rem;
             padding-right: 1.25rem;
           }
           .ev-gallery__grid {
+            display: grid;
             grid-template-columns: 1fr;
           }
           .ev-cta {
