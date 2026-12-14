@@ -21,10 +21,12 @@ export const metadata: Metadata = {
 
 const DEFAULTS = {
   hero_eyebrow: "Pilgrimage for Pastors & Elders",
+  recruiting_status: "true",
   hero_title: "Lead From",
   hero_title_accent: "The Source",
   hero_subtitle: "Return to the ground where the Story began, and lead from its roots.",
   hero_cta: "Register interest",
+  enquiry_url: "/#reach-out",
   hero_events_cta: "See upcoming events",
   hero_image: "/images/visit-israel3-web.jpg",
   hero_image_alt: "Leaders lay hands on a man and pray over him in the Jordan River",
@@ -72,24 +74,6 @@ const DEFAULTS = {
   testimonies_eyebrow: "From those who went",
   testimonies_title: "Pastors who returned",
   testimonies_title_accent: "changed",
-  testimony1_name: "Rev. Andrew M.",
-  testimony1_title: "Senior Pastor, Edinburgh",
-  testimony1_text:
-    "I had been in ministry for eighteen years. I was competent, faithful — and quietly hollow. The week in Israel filled something that no conference ever had. I returned to my church not with new ideas but with new fire.",
-  testimony1_image:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  testimony2_name: "Elder Team, Cornerstone Church",
-  testimony2_title: "Bristol",
-  testimony2_text:
-    "Our elders\u2019 team went fractured and came back unified. What God did on that trip in five days — the conversations, the repentance, the laughter — took years off the relational deficit we\u2019d accumulated.",
-  testimony2_image:
-    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
-  testimony3_name: "Dr. Patricia W.",
-  testimony3_title: "Theologian & Church Leader, Cardiff",
-  testimony3_text:
-    "Standing in the synagogue at Capernaum, knowing Jesus taught in that very place — my ecclesiology became embodied. The Church is not an idea. It was born in stone and flesh.",
-  testimony3_image:
-    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
   practical_when_label: "When",
   practical_when_value: "Annual trip — dates shared upon enquiry",
   practical_group_label: "Group size",
@@ -105,7 +89,13 @@ type Content = typeof DEFAULTS;
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default async function ChurchLeadersPage() {
-  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel_church_leaders"));
+  const sheet = await loadSheetKeyValues("visit_israel_church_leaders");
+  const c = withDefaults(DEFAULTS, sheet);
+  const rawStatus = Object.prototype.hasOwnProperty.call(sheet, "recruiting_status")
+    ? sheet.recruiting_status.trim().toLowerCase()
+    : c.recruiting_status.trim().toLowerCase();
+  const showStatus = rawStatus === "true" || rawStatus === "false";
+  const isRecruiting = rawStatus === "true";
 
   const itinerary = [1, 2, 3, 4, 5].map((n) => ({
     id: `0${n}`,
@@ -121,12 +111,22 @@ export default async function ChurchLeadersPage() {
 
   const includes = [1, 2, 3, 4, 5, 6, 7].map((n) => c[`includes_${n}` as keyof Content]);
 
-  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
-    name: c[`testimony${n}_name` as keyof Content],
-    title: c[`testimony${n}_title` as keyof Content],
-    description: c[`testimony${n}_text` as keyof Content],
-    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
-  }));
+  const testimonyNums = Array.from(
+    new Set(
+      Object.keys(sheet)
+        .map((k) => k.match(/^testimony(\d+)_name$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const testimonies: Testimonial[] = testimonyNums
+    .map((n) => ({
+      name: (sheet[`testimony${n}_name`] ?? "").trim(),
+      title: (sheet[`testimony${n}_title`] ?? "").trim(),
+      description: (sheet[`testimony${n}_text`] ?? "").trim(),
+      imageUrl: sheet[`testimony${n}_image`] ? normaliseImageUrl(sheet[`testimony${n}_image`]) : "",
+    }))
+    .filter((t) => t.name && t.description);
 
   return (
     <>
@@ -136,15 +136,32 @@ export default async function ChurchLeadersPage() {
         <section className="cl-hero">
           <div className="cl-hero__inner">
             <span className="cl-hero__eyebrow">{c.hero_eyebrow}</span>
+            {showStatus && (
+              <div className={`cl-status ${isRecruiting ? "" : "cl-status--closed"}`}>
+                <span className="cl-status__dot" aria-hidden="true" />
+                <span>{isRecruiting ? "Recruiting Now" : "Recruitment Closed"}</span>
+              </div>
+            )}
             <h1 className="cl-hero__title">
               {c.hero_title}
               <br />
               <span className="cl-hero__title-em">{c.hero_title_accent}</span>
             </h1>
             <p className="cl-hero__subtitle">{c.hero_subtitle}</p>
-            <Link href="/#reach-out" className="cl-hero__btn">
-              {c.hero_cta} &rarr;
-            </Link>
+            {/^https?:\/\//i.test(c.enquiry_url.trim()) ? (
+              <a
+                href={c.enquiry_url.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cl-hero__btn"
+              >
+                {c.hero_cta} &rarr;
+              </a>
+            ) : (
+              <Link href={c.enquiry_url.trim() || "/#reach-out"} className="cl-hero__btn">
+                {c.hero_cta} &rarr;
+              </Link>
+            )}
             <Link href="/events" className="cl-hero__events">
               {c.hero_events_cta} &rarr;
             </Link>
@@ -203,16 +220,18 @@ export default async function ChurchLeadersPage() {
         </div>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
-        <section className="cl-testimonies">
-          <div className="cl-testimonies__header">
-            <span className="cl-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
-            <h2 className="cl-testimonies__title">
-              {c.testimonies_title}{" "}
-              <span className="cl-testimonies__title-em">{c.testimonies_title_accent}</span>
-            </h2>
-          </div>
-          <TestimonialCarousel testimonials={testimonies} />
-        </section>
+        {testimonies.length > 0 && (
+          <section className="cl-testimonies">
+            <div className="cl-testimonies__header">
+              <span className="cl-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
+              <h2 className="cl-testimonies__title">
+                {c.testimonies_title}{" "}
+                <span className="cl-testimonies__title-em">{c.testimonies_title_accent}</span>
+              </h2>
+            </div>
+            <TestimonialCarousel testimonials={testimonies} />
+          </section>
+        )}
 
         {/* ── Practical band ───────────────────────────────────── */}
         <div className="cl-practical">
@@ -272,7 +291,39 @@ export default async function ChurchLeadersPage() {
           text-transform: uppercase;
           color: #0038A8;
           display: block;
+          margin-bottom: 1rem;
+        }
+        .cl-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          align-self: flex-start;
+          padding: 0.38rem 0.85rem;
           margin-bottom: 1.25rem;
+          border-radius: 9999px;
+          border: 1px solid rgba(22, 163, 74, 0.3);
+          background: rgba(22, 163, 74, 0.08);
+          color: #15803d;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+        }
+        .cl-status__dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 9999px;
+          background: #16a34a;
+          flex-shrink: 0;
+        }
+        .cl-status--closed {
+          border-color: rgba(220, 38, 38, 0.3);
+          background: rgba(220, 38, 38, 0.08);
+          color: #b91c1c;
+        }
+        .cl-status--closed .cl-status__dot {
+          background: #dc2626;
         }
         .cl-hero__title {
           font-family: var(--font-primary), serif;

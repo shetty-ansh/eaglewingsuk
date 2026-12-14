@@ -26,8 +26,8 @@ const DEFAULTS = {
   hero_primary_cta: "Church Leaders",
   hero_secondary_cta: "Young Adults",
   hero_events_cta: "See upcoming events",
-  hero_image: "/images/visit-israel2-web.jpg",
-  hero_image_alt: "Eagle's Wings group in front of the Dome of the Rock in Jerusalem",
+  hero_image: "/images/Jerusalem-6.jpg",
+  hero_image_alt: "Believers gathered in worship and celebration at night in Jerusalem",
   pull_quote:
     "\u201cStanding at the Sea of Galilee, knowing He stood there too, changed everything. I returned a different pastor.\u201d",
   pull_quote_attribution: "Rev. Jonathan H., Bristol",
@@ -43,24 +43,6 @@ const DEFAULTS = {
   testimonies_eyebrow: "Voices from the journey",
   testimonies_title: "What travellers",
   testimonies_title_accent: "say",
-  testimony1_name: "Pastor Sarah L.",
-  testimony1_title: "Church Leader, Manchester",
-  testimony1_text:
-    "I had read Luke 24 a hundred times. Walking the Emmaus road changed what I saw in every single verse. I wept for an hour and have never preached the same since.",
-  testimony1_image:
-    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  testimony2_name: "Daniel K.",
-  testimony2_title: "Young Adult, Birmingham",
-  testimony2_text:
-    "As a young adult who had wrestled with faith, standing in the empty tomb left me with nothing to argue about. It was simply and utterly real.",
-  testimony2_image:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  testimony3_name: "Elder Ruth & Team",
-  testimony3_title: "Church Leadership Team, London",
-  testimony3_text:
-    "Our elders\u2019 team went together. We came home unified in a way years of meetings hadn\u2019t achieved. God did it on the mount of Beatitudes.",
-  testimony3_image:
-    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
   cta_eyebrow: "Register your interest",
   cta_title: "Take the first",
   cta_title_accent: "step",
@@ -73,8 +55,18 @@ type Content = typeof DEFAULTS;
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default async function VisitIsraelPage() {
-  const sheet = await loadSheetKeyValues("visit_israel");
+  const [sheet, clSheet, yaSheet] = await Promise.all([
+    loadSheetKeyValues("visit_israel"),
+    loadSheetKeyValues("visit_israel_church_leaders"),
+    loadSheetKeyValues("visit_israel_young_adults"),
+  ]);
   const c = withDefaults(DEFAULTS, sheet);
+
+  const parseStatus = (s: Record<string, string>) => {
+    const raw = (s.recruiting_status ?? "true").trim().toLowerCase();
+    if (raw !== "true" && raw !== "false") return null;
+    return raw === "true";
+  };
 
   const routes = [
     {
@@ -84,6 +76,7 @@ export default async function VisitIsraelPage() {
       title: c.route1_title,
       body: c.route1_body,
       cta: c.route1_cta,
+      recruiting: parseStatus(clSheet),
     },
     {
       id: "young-adults",
@@ -92,10 +85,11 @@ export default async function VisitIsraelPage() {
       title: c.route2_title,
       body: c.route2_body,
       cta: c.route2_cta,
+      recruiting: parseStatus(yaSheet),
     },
   ];
 
-  // Read as many testimony<N>_* entries as exist in the sheet (or fall back to 1..3 defaults)
+  // Read as many testimony<N>_* entries as exist in the sheet
   const sheetTestimonyNums = Array.from(
     new Set(
       Object.keys(sheet)
@@ -104,7 +98,7 @@ export default async function VisitIsraelPage() {
     ),
   ).sort((a, b) => Number(a) - Number(b));
 
-  const sheetTestimonies: Testimonial[] = sheetTestimonyNums
+  const testimonies: Testimonial[] = sheetTestimonyNums
     .map((n) => ({
       name: (sheet[`testimony${n}_name`] ?? "").trim(),
       title: (sheet[`testimony${n}_title`] ?? "").trim(),
@@ -112,16 +106,6 @@ export default async function VisitIsraelPage() {
       imageUrl: sheet[`testimony${n}_image`] ? normaliseImageUrl(sheet[`testimony${n}_image`]) : "",
     }))
     .filter((t) => t.name && t.description);
-
-  const testimonies: Testimonial[] =
-    sheetTestimonies.length > 0
-      ? sheetTestimonies
-      : [1, 2, 3].map((n) => ({
-        name: c[`testimony${n}_name` as keyof Content],
-        title: c[`testimony${n}_title` as keyof Content],
-        description: c[`testimony${n}_text` as keyof Content],
-        imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
-      }));
 
   return (
     <>
@@ -179,7 +163,15 @@ export default async function VisitIsraelPage() {
           <div className="vi-routes__grid">
             {routes.map((r) => (
               <Link key={r.id} href={r.href} className="vi-route-card">
-                <span className="vi-route-card__eyebrow">{r.eyebrow}</span>
+                <div className="vi-route-card__top">
+                  <span className="vi-route-card__eyebrow">{r.eyebrow}</span>
+                  {r.recruiting !== null && (
+                    <span className={`vi-route-status ${r.recruiting ? "" : "vi-route-status--closed"}`}>
+                      <span className="vi-route-status__dot" aria-hidden="true" />
+                      {r.recruiting ? "Recruiting Now" : "Recruitment Closed"}
+                    </span>
+                  )}
+                </div>
                 <h2 className="vi-route-card__title">{r.title}</h2>
                 <span className="vi-route-card__rule" aria-hidden="true" />
                 <p className="vi-route-card__body">{r.body}</p>
@@ -192,16 +184,18 @@ export default async function VisitIsraelPage() {
         </section>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
-        <section className="vi-testimonies">
-          <div className="vi-testimonies__header">
-            <span className="vi-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
-            <h2 className="vi-testimonies__title">
-              {c.testimonies_title}{" "}
-              <span className="vi-testimonies__title-em">{c.testimonies_title_accent}</span>
-            </h2>
-          </div>
-          <TestimonialCarousel testimonials={testimonies} />
-        </section>
+        {testimonies.length > 0 && (
+          <section className="vi-testimonies">
+            <div className="vi-testimonies__header">
+              <span className="vi-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
+              <h2 className="vi-testimonies__title">
+                {c.testimonies_title}{" "}
+                <span className="vi-testimonies__title-em">{c.testimonies_title_accent}</span>
+              </h2>
+            </div>
+            <TestimonialCarousel testimonials={testimonies} />
+          </section>
+        )}
 
         {/* ── CTA Band ─────────────────────────────────────────── */}
         <section className="vi-cta">
@@ -435,6 +429,14 @@ export default async function VisitIsraelPage() {
         .vi-route-card:hover {
           background: #f4f7ff;
         }
+        .vi-route-card__top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          margin-bottom: 1rem;
+        }
         .vi-route-card__eyebrow {
           font-family: var(--font-manrope), sans-serif;
           font-size: 0.7rem;
@@ -443,7 +445,36 @@ export default async function VisitIsraelPage() {
           text-transform: uppercase;
           color: #0038A8;
           display: block;
-          margin-bottom: 1rem;
+        }
+        .vi-route-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.3rem 0.75rem;
+          border-radius: 9999px;
+          border: 1px solid rgba(22, 163, 74, 0.3);
+          background: rgba(22, 163, 74, 0.08);
+          color: #15803d;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+        }
+        .vi-route-status__dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 9999px;
+          background: #16a34a;
+          flex-shrink: 0;
+        }
+        .vi-route-status--closed {
+          border-color: rgba(220, 38, 38, 0.3);
+          background: rgba(220, 38, 38, 0.08);
+          color: #b91c1c;
+        }
+        .vi-route-status--closed .vi-route-status__dot {
+          background: #dc2626;
         }
         .vi-route-card__title {
           font-family: var(--font-primary), serif;

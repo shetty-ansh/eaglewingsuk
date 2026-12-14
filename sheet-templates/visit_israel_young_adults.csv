@@ -1,9 +1,11 @@
 key,value
 hero_eyebrow,For Young Adults · Ages 18–35
+recruiting_status,true
 hero_title,Encounter
 hero_title_accent,The Real
 hero_subtitle,"Israel is the ground of an unbroken claim: that Jesus rose from the dead. Come and see for yourself."
 hero_cta,Register interest
+enquiry_url,/#reach-out
 hero_events_cta,See upcoming events
 hero_image,/images/visit-youth-1-web.jpg
 hero_image_alt,"A young traveller in an Eagle's Wings shirt, eyes closed in prayer"

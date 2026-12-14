@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DATA — supplied from the sheet/CSV, with built-in defaults if empty
+// DATA — supplied strictly from the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 export interface Testimonial {
   name: string;
@@ -15,33 +14,6 @@ export interface Testimonial {
   description: string;
   imageUrl: string;
 }
-
-const DEFAULT_TESTIMONIALS: Testimonial[] = [
-  {
-    name: "Rev. Jonathan Ashworth",
-    title: "Senior Pastor, Grace Community Church — Manchester",
-    description:
-      "Mike and Angie came alongside me during the most exhausting season of my ministry. I had nothing left to give — but through their prayerful presence and gentle wisdom, I found my footing again. Eagle's Wings is not a programme; it is a lifeline.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Pastor Sarah Okonkwo",
-    title: "Church Leader, New Dawn Fellowship — Birmingham",
-    description:
-      "I didn't realise how much I needed someone to pray with and think through the vision with. The consultations gave me clarity, fresh faith, and the courage to trust God's direction again. I am deeply grateful.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  },
-  {
-    name: "Dr. Peter Gallagher",
-    title: "Leadership Team Chair, Covenant Presbyterian — Edinburgh",
-    description:
-      "Our entire leadership team was stuck in a painful cycle. Mike helped us see one another with fresh eyes and guided us back to our shared calling. The difference to our church has been profound and lasting.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&h=600&fit=crop&crop=face",
-  },
-];
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -55,11 +27,13 @@ export interface TestimonialCarouselProps {
 
 export function TestimonialCarousel({
   className,
-  testimonials,
+  testimonials = [],
 }: TestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const items = testimonials && testimonials.length > 0 ? testimonials : DEFAULT_TESTIMONIALS;
+  if (testimonials.length === 0) return null;
+
+  const items = testimonials;
   const safeIndex = currentIndex % items.length;
 
   const handleNext = () =>
@@ -100,7 +74,7 @@ export function TestimonialCarousel({
       >
 
         {/* Photo */}
-        <div className="w-[420px] h-[420px] rounded-none overflow-hidden bg-[#e8ecf5] flex-shrink-0 border border-[rgba(0,56,168,0.15)]">
+        <div className="relative w-[420px] h-[420px] rounded-none overflow-hidden bg-[#e8ecf5] flex-shrink-0 border border-[rgba(0,56,168,0.15)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={t.imageUrl}
@@ -108,17 +82,15 @@ export function TestimonialCarousel({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="w-full h-full"
+              className="absolute inset-0"
             >
               {t.imageUrl && (
-                <Image
+                <img
                   src={t.imageUrl}
                   alt={t.name}
-                  width={420}
-                  height={420}
                   className="w-full h-full object-cover pointer-events-none"
                   draggable={false}
-                  priority
+                  referrerPolicy="no-referrer"
                 />
               )}
             </motion.div>
@@ -170,7 +142,7 @@ export function TestimonialCarousel({
       >
 
         {/* Photo */}
-        <div className="w-full aspect-square bg-[#e8ecf5] overflow-hidden mb-6 border border-[rgba(0,56,168,0.15)]">
+        <div className="relative w-full aspect-square bg-[#e8ecf5] overflow-hidden mb-6 border border-[rgba(0,56,168,0.15)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={t.imageUrl}
@@ -178,17 +150,15 @@ export function TestimonialCarousel({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="w-full h-full"
+              className="absolute inset-0"
             >
               {t.imageUrl && (
-                <Image
+                <img
                   src={t.imageUrl}
                   alt={t.name}
-                  width={400}
-                  height={400}
                   className="w-full h-full object-cover pointer-events-none"
                   draggable={false}
-                  priority
+                  referrerPolicy="no-referrer"
                 />
               )}
             </motion.div>

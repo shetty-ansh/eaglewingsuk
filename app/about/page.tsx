@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
+import { loadSheetKeyValues, normaliseImageUrl } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "About | Eagle's Wings UK",
@@ -10,33 +10,7 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from the "about" tab of the Google Sheet (key | value).
-// These defaults are used if the sheet can't be read or a cell is left blank.
-// ─────────────────────────────────────────────────────────────────────────────
-
-const DEFAULTS = {
-  hero_image_url: "/images/about-hero-web.jpg",
-  hero_image_alt: "A man in a Eagles' Wings cap places his hand on the Western Wall in Jerusalem",
-  header_title: "About",
-  header_accent: "Us",
-  intro_text: "Encouraging and equipping across the nation.",
-  block1_heading: "Our Foundation",
-  block1_body: "Eagle's Wings UK exists to encourage and equip church leaders to become strong, effective, Christ-like servant leaders. Inspired by Isaiah 40:31, we walk alongside ministers in every season — listening, praying, and pointing them back to the living God.",
-  block1_image_url: "/images/jerusalem-brothers-bw-web.jpg",
-  block1_image_alt: "Two men stand arm in arm on a stage in Jerusalem, one with his hand on the other's shoulder",
-  block2_heading: "Our Story",
-  block2_body: "Founded by Mike and Angie following Mike's miraculous healing from chronic pain in 2003, Eagle's Wings grew from a personal encounter with God's restoring power. That sovereign touch ignited a calling to care for the servants of God who carry unseen, heavy weights in private.",
-  block2_image_url: "/images/blessing-in-water-wide-web.jpg",
-  block2_image_alt: "A woman laughs with joy as a friend lays a hand on her head in blessing",
-  block3_heading: "Our Calling",
-  block3_body: "Through personal consultations and leadership team support, we offer encouragement, guidance, and spiritual renewal — helping leaders rediscover God's vision, grow in their walk with the Lord, and lead with renewed confidence in the power of the Gospel and the Holy Spirit.",
-  block3_image_url: "/images/worship-tower-of-david-web.jpg",
-  block3_image_alt: "Believers lift their hands in worship beneath the walls of Jerusalem's Old City",
-  scripture: "“Those who hope in the Lord will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.”",
-  scripture_reference: "Isaiah 40:31",
-  block4_body: "Every faithful leader who has carried the congregation, prayed through the night, wrestled with doubt, and kept going deserves someone standing in their corner. Eagle’s Wings UK is that place of safety, prayer, and renewed vision. We are not a programme or a platform. We are a ministry of presence — walking beside you in confidence, without agenda, grounded entirely in the love and authority of Jesus Christ. Whether you need a listening ear, prayerful wisdom for your leadership council, or simply someone to believe in you when belief is hard — our door is open.",
-};
-
+// CONTENT — loaded strictly from the "about" tab of the Google Sheet (key | value).
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Each story block alternates image and text sides. Labels are fixed layout text.
@@ -47,7 +21,7 @@ const STORY = [
 ] as const;
 
 export default async function AboutPage() {
-  const content = withDefaults(DEFAULTS, await loadSheetKeyValues("about"));
+  const content = await loadSheetKeyValues("about");
 
   return (
     <>
@@ -55,64 +29,82 @@ export default async function AboutPage() {
 
         {/* ── Hero ───────────────────────────────────────────────── */}
         <section className="ab-hero">
-          <img
-            src={normaliseImageUrl(content.hero_image_url)}
-            alt={content.hero_image_alt}
-            className="ab-hero__img"
-            referrerPolicy="no-referrer"
-          />
+          {content.hero_image_url && (
+            <img
+              src={normaliseImageUrl(content.hero_image_url)}
+              alt={content.hero_image_alt || ""}
+              className="ab-hero__img"
+              referrerPolicy="no-referrer"
+            />
+          )}
           <div className="ab-hero__shade" aria-hidden="true" />
           <div className="ab-hero__text">
             <p className="ab-hero__eyebrow">EAGLES WINGS UK</p>
-            <h1 className="ab-hero__title">
-              {content.header_title}{" "}
-              <span className="ab-hero__title-em">{content.header_accent}</span>
-            </h1>
+            {(content.header_title || content.header_accent) && (
+              <h1 className="ab-hero__title">
+                {content.header_title}{" "}
+                <span className="ab-hero__title-em">{content.header_accent}</span>
+              </h1>
+            )}
           </div>
         </section>
 
         {/* ── Intro line ─────────────────────────────────────────── */}
-        <p className="ab-intro">{content.intro_text}</p>
+        {content.intro_text && <p className="ab-intro">{content.intro_text}</p>}
 
         {/* ── Story: image and text panels ───────────────────────── */}
-        {STORY.map((s, i) => (
-          <section
-            key={s.key}
-            className={`ab-split ${i % 2 === 1 ? "ab-split--reverse" : ""} ${i === 1 ? "ab-split--tint" : ""}`}
-          >
-            <div className="ab-split__media">
-              <img
-                src={normaliseImageUrl(content[`block${s.key}_image_url` as const])}
-                alt={content[`block${s.key}_image_alt` as const]}
-                className="ab-split__img"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <div className="ab-split__text">
-              <p className="ab-split__label">{s.label}</p>
-              <h2 className="ab-split__heading">{content[`block${s.key}_heading` as const]}</h2>
-              <p className="ab-split__body">{content[`block${s.key}_body` as const]}</p>
-            </div>
-          </section>
-        ))}
+        {STORY.map((s, i) => {
+          const imageUrl = content[`block${s.key}_image_url`] ?? "";
+          const imageAlt = content[`block${s.key}_image_alt`] ?? "";
+          const heading = content[`block${s.key}_heading`] ?? "";
+          const body = content[`block${s.key}_body`] ?? "";
+          if (!imageUrl && !heading && !body) return null;
+
+          return (
+            <section
+              key={s.key}
+              className={`ab-split ${i % 2 === 1 ? "ab-split--reverse" : ""} ${i === 1 ? "ab-split--tint" : ""}`}
+            >
+              <div className="ab-split__media">
+                {imageUrl && (
+                  <img
+                    src={normaliseImageUrl(imageUrl)}
+                    alt={imageAlt}
+                    className="ab-split__img"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                )}
+              </div>
+              <div className="ab-split__text">
+                <p className="ab-split__label">{s.label}</p>
+                {heading && <h2 className="ab-split__heading">{heading}</h2>}
+                {body && <p className="ab-split__body">{body}</p>}
+              </div>
+            </section>
+          );
+        })}
 
         {/* ── Scripture band ─────────────────────────────────────── */}
-        <section className="ab-band">
-          <div className="ab-band__inner">
-            <p className="ab-band__scripture">{content.scripture}</p>
-            <p className="ab-band__ref">{content.scripture_reference}</p>
-            <p className="ab-band__body">{content.block4_body}</p>
-            <div className="ab-band__cta">
-              <Link href="/#reach-out" className="ab-btn ab-btn--light">
-                Reach Out
-              </Link>
-              <Link href="/what-we-do" className="ab-btn ab-btn--outline">
-                What We Do
-              </Link>
+        {(content.scripture || content.scripture_reference || content.block4_body) && (
+          <section className="ab-band">
+            <div className="ab-band__inner">
+              {content.scripture && <p className="ab-band__scripture">{content.scripture}</p>}
+              {content.scripture_reference && (
+                <p className="ab-band__ref">{content.scripture_reference}</p>
+              )}
+              {content.block4_body && <p className="ab-band__body">{content.block4_body}</p>}
+              <div className="ab-band__cta">
+                <Link href="/#reach-out" className="ab-btn ab-btn--light">
+                  Reach Out
+                </Link>
+                <Link href="/what-we-do" className="ab-btn ab-btn--outline">
+                  What We Do
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
       </main>
 

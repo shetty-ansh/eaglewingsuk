@@ -135,13 +135,23 @@ export default function ReachOut() {
                   {errorMsg}
                 </p>
               )}
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="join-section__btn"
-              >
-                {status === "sending" ? "Sending…" : "Send Query"}
-              </button>
+              <div className="join-section__actions">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="join-section__btn"
+                >
+                  {status === "sending" ? "Sending…" : "Send Query"}
+                </button>
+                <a
+                  href="https://eagleswings.info/f/eagles-wings-newsletter-eagleswings-org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="join-section__newsletter-btn"
+                >
+                  Subscribe to Newsletter <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </form>
           )}
         </div>
@@ -249,9 +259,16 @@ export default function ReachOut() {
           color: #fde68a;
         }
 
+        .join-section__actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.75rem;
+          margin-top: 0.25rem;
+        }
+
         .join-section__btn {
           align-self: flex-start;
-          margin-top: 0.25rem;
           background: #ffffff;
           color: #132544;
           border: none;
@@ -271,6 +288,28 @@ export default function ReachOut() {
         .join-section__btn:disabled {
           opacity: 0.65;
           cursor: not-allowed;
+        }
+
+        .join-section__newsletter-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          background: transparent;
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.45);
+          border-radius: 9999px;
+          padding: 0.82rem 1.75rem;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.85rem;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          text-decoration: none;
+          transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .join-section__newsletter-btn:hover {
+          border-color: #e9c46a;
+          background: rgba(233, 196, 106, 0.12);
+          transform: translateY(-1px);
         }
 
         .join-section__success {

@@ -1,9 +1,11 @@
 key,value
 hero_eyebrow,Pilgrimage for Pastors & Elders
+recruiting_status,true
 hero_title,Lead From
 hero_title_accent,The Source
 hero_subtitle,"Return to the ground where the Story began, and lead from its roots."
 hero_cta,Register interest
+enquiry_url,/#reach-out
 hero_events_cta,See upcoming events
 hero_image,/images/visit-leaders2-web.jpg
 hero_image_alt,Three men rejoice in the Jordan River after their baptism

@@ -64,6 +64,16 @@ export default function Footer() {
               contact@eagleswings.org.uk
             </a>
             <span className="footer__dot">•</span>
+            <a
+              href="https://www.instagram.com/eagleswingsuk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer__meta-link"
+              aria-label="Eagle's Wings UK on Instagram"
+            >
+              Instagram
+            </a>
+            <span className="footer__dot">•</span>
             <Link href="/privacy" className="footer__meta-link">
               Privacy
             </Link>

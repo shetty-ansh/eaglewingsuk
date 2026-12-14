@@ -21,11 +21,13 @@ export const metadata: Metadata = {
 
 const DEFAULTS = {
   hero_eyebrow: "For Young Adults \u00b7 Ages 18\u201335",
+  recruiting_status: "true",
   hero_title: "Encounter",
   hero_title_accent: "The Real",
   hero_subtitle:
     "Israel is the ground of an unbroken claim: that Jesus rose from the dead. Come and see for yourself.",
   hero_cta: "Register interest",
+  enquiry_url: "/#reach-out",
   hero_events_cta: "See upcoming events",
   hero_image: "/images/young-men-worship-masada-web.jpg",
   hero_image_alt: "Young men lift their hands in worship on the heights of Masada",
@@ -71,24 +73,6 @@ const DEFAULTS = {
   testimonies_eyebrow: "From those who went",
   testimonies_title: "Young adults who",
   testimonies_title_accent: "found Him",
-  testimony1_name: "Ellie R., 24",
-  testimony1_title: "University Student, Sheffield",
-  testimony1_text:
-    "I went as a doubter. Not aggressively — just quietly uncertain. Standing at the tomb on Easter morning in Jerusalem, the doubt didn\u2019t get answered by an argument. It got answered by a place. By a fact.",
-  testimony1_image:
-    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=600&fit=crop&crop=face",
-  testimony2_name: "Marcus T., 27",
-  testimony2_title: "Young Professional, London",
-  testimony2_text:
-    "The Beatitudes hillside is where I finally understood that Jesus was not giving us morality — He was describing the life of the Kingdom. I read it every week now. It\u2019s a different text.",
-  testimony2_image:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face",
-  testimony3_name: "Naomi K., 22",
-  testimony3_title: "Youth Worker, Birmingham",
-  testimony3_text:
-    "I made the best friends of my life on this trip. We went as strangers and came home as a family. I didn\u2019t expect that to be part of encountering Jesus — but it was completely part of it.",
-  testimony3_image:
-    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=600&fit=crop&crop=face",
   practical_when_label: "When",
   practical_when_value: "Annual trip — dates shared upon enquiry",
   practical_group_label: "Group size",
@@ -104,7 +88,13 @@ type Content = typeof DEFAULTS;
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default async function YoungAdultsPage() {
-  const c = withDefaults(DEFAULTS, await loadSheetKeyValues("visit_israel_young_adults"));
+  const sheet = await loadSheetKeyValues("visit_israel_young_adults");
+  const c = withDefaults(DEFAULTS, sheet);
+  const rawStatus = Object.prototype.hasOwnProperty.call(sheet, "recruiting_status")
+    ? sheet.recruiting_status.trim().toLowerCase()
+    : c.recruiting_status.trim().toLowerCase();
+  const showStatus = rawStatus === "true" || rawStatus === "false";
+  const isRecruiting = rawStatus === "true";
 
   const itinerary = [1, 2, 3, 4, 5].map((n) => ({
     id: `0${n}`,
@@ -120,12 +110,22 @@ export default async function YoungAdultsPage() {
 
   const includes = [1, 2, 3, 4, 5, 6, 7].map((n) => c[`includes_${n}` as keyof Content]);
 
-  const testimonies: Testimonial[] = [1, 2, 3].map((n) => ({
-    name: c[`testimony${n}_name` as keyof Content],
-    title: c[`testimony${n}_title` as keyof Content],
-    description: c[`testimony${n}_text` as keyof Content],
-    imageUrl: normaliseImageUrl(c[`testimony${n}_image` as keyof Content]),
-  }));
+  const testimonyNums = Array.from(
+    new Set(
+      Object.keys(sheet)
+        .map((k) => k.match(/^testimony(\d+)_name$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const testimonies: Testimonial[] = testimonyNums
+    .map((n) => ({
+      name: (sheet[`testimony${n}_name`] ?? "").trim(),
+      title: (sheet[`testimony${n}_title`] ?? "").trim(),
+      description: (sheet[`testimony${n}_text`] ?? "").trim(),
+      imageUrl: sheet[`testimony${n}_image`] ? normaliseImageUrl(sheet[`testimony${n}_image`]) : "",
+    }))
+    .filter((t) => t.name && t.description);
 
   return (
     <>
@@ -146,15 +146,32 @@ export default async function YoungAdultsPage() {
           </div>
           <div className="ya-hero__inner">
             <span className="ya-hero__eyebrow">{c.hero_eyebrow}</span>
+            {showStatus && (
+              <div className={`ya-status ${isRecruiting ? "" : "ya-status--closed"}`}>
+                <span className="ya-status__dot" aria-hidden="true" />
+                <span>{isRecruiting ? "Recruiting Now" : "Recruitment Closed"}</span>
+              </div>
+            )}
             <h1 className="ya-hero__title">
               {c.hero_title}
               <br />
               <span className="ya-hero__title-em">{c.hero_title_accent}</span>
             </h1>
             <p className="ya-hero__subtitle">{c.hero_subtitle}</p>
-            <Link href="/#reach-out" className="ya-hero__btn">
-              {c.hero_cta} &rarr;
-            </Link>
+            {/^https?:\/\//i.test(c.enquiry_url.trim()) ? (
+              <a
+                href={c.enquiry_url.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ya-hero__btn"
+              >
+                {c.hero_cta} &rarr;
+              </a>
+            ) : (
+              <Link href={c.enquiry_url.trim() || "/#reach-out"} className="ya-hero__btn">
+                {c.hero_cta} &rarr;
+              </Link>
+            )}
             <Link href="/events" className="ya-hero__events">
               {c.hero_events_cta} &rarr;
             </Link>
@@ -201,16 +218,18 @@ export default async function YoungAdultsPage() {
         </div>
 
         {/* ── Testimonies ──────────────────────────────────────── */}
-        <section className="ya-testimonies">
-          <div className="ya-testimonies__header">
-            <span className="ya-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
-            <h2 className="ya-testimonies__title">
-              {c.testimonies_title}{" "}
-              <span className="ya-testimonies__title-em">{c.testimonies_title_accent}</span>
-            </h2>
-          </div>
-          <TestimonialCarousel testimonials={testimonies} />
-        </section>
+        {testimonies.length > 0 && (
+          <section className="ya-testimonies">
+            <div className="ya-testimonies__header">
+              <span className="ya-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
+              <h2 className="ya-testimonies__title">
+                {c.testimonies_title}{" "}
+                <span className="ya-testimonies__title-em">{c.testimonies_title_accent}</span>
+              </h2>
+            </div>
+            <TestimonialCarousel testimonials={testimonies} />
+          </section>
+        )}
 
         {/* ── Practical band ───────────────────────────────────── */}
         <div className="ya-practical">
@@ -287,7 +306,39 @@ export default async function YoungAdultsPage() {
           text-transform: uppercase;
           color: #0038A8;
           display: block;
+          margin-bottom: 1rem;
+        }
+        .ya-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          align-self: flex-start;
+          padding: 0.38rem 0.85rem;
           margin-bottom: 1.25rem;
+          border-radius: 9999px;
+          border: 1px solid rgba(22, 163, 74, 0.3);
+          background: rgba(22, 163, 74, 0.08);
+          color: #15803d;
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+        }
+        .ya-status__dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 9999px;
+          background: #16a34a;
+          flex-shrink: 0;
+        }
+        .ya-status--closed {
+          border-color: rgba(220, 38, 38, 0.3);
+          background: rgba(220, 38, 38, 0.08);
+          color: #b91c1c;
+        }
+        .ya-status--closed .ya-status__dot {
+          background: #dc2626;
         }
         .ya-hero__title {
           font-family: var(--font-primary), serif;

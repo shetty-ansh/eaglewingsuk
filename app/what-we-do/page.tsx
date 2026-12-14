@@ -51,12 +51,15 @@ export default async function WhatWeDoPage() {
   }));
   const testaments: Testimonial[] = (testamentRows ?? [])
     .filter((r) => r.name && r.description)
-    .map((r) => ({
-      name: r.name,
-      title: r.title || "",
-      description: r.description,
-      imageUrl: "",
-    }));
+    .map((r) => {
+      const rawImg = r.image_url || r.image || r.photo || "";
+      return {
+        name: r.name,
+        title: r.title || "",
+        description: r.description,
+        imageUrl: rawImg ? normaliseImageUrl(rawImg) : "",
+      };
+    });
 
   return (
     <>
@@ -104,13 +107,15 @@ export default async function WhatWeDoPage() {
         </section>
 
         {/* ── Testimonials ───────────────────────────────────── */}
-        <section className="wwd-testimonials">
-          <div className="wwd-testimonials__header">
-            <span className="wwd-testimonials__eyebrow">{content.testimonials_eyebrow}</span>
-            <h2 className="wwd-testimonials__title">{content.testimonials_title}</h2>
-          </div>
-          <TestimonialCarousel testimonials={testaments} />
-        </section>
+        {testaments.length > 0 && (
+          <section className="wwd-testimonials">
+            <div className="wwd-testimonials__header">
+              <span className="wwd-testimonials__eyebrow">{content.testimonials_eyebrow}</span>
+              <h2 className="wwd-testimonials__title">{content.testimonials_title}</h2>
+            </div>
+            <TestimonialCarousel testimonials={testaments} />
+          </section>
+        )}
 
       </main>
 
