@@ -30,7 +30,9 @@ event2_description,
 event2_image_url,
 event2_button_label,
 event2_button_url,
-gallery1_image_url,
-gallery1_caption,
-gallery2_image_url,
-gallery2_caption,
+gallery1_image_url,/images/visit-leaders-web.jpg
+gallery1_caption,Praying together at the Western Wall
+gallery2_image_url,/images/visit-leaders2-web.jpg
+gallery2_caption,Celebrating together in the Jordan River
+gallery3_image_url,/images/israel1-web.jpg
+gallery3_caption,Gathered overlooking Jerusalem

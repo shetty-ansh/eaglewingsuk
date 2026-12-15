@@ -82,13 +82,17 @@ export function csvToRows(csv: string): SheetRow[] {
 }
 
 /**
- * Fetches one tab as CSV. Cached for a few minutes, so edits in the sheet
- * appear on the site shortly after the admin saves them.
+ * Fetches one tab as CSV. Cached for 5 minutes (`revalidate: 300`), so edits
+ * in the sheet appear on the site within ~5 minutes of saving.
  * Throws on failure so failed reads are not cached.
  */
 async function fetchTabCsv(sheetId: string, tab: string): Promise<string> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({
+    stale: 300,
+    revalidate: 300,
+    expire: 3600,
+  });
 
   const url =
     `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}` +
