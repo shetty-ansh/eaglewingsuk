@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import MediaGallery from "@/components/MediaGallery";
 import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 import { toMediaItems } from "@/lib/media";
-import { DUMMY_MEDIA, showDummy } from "@/lib/dummy";
 
 export const metadata: Metadata = {
   title: "Media | Eagle's Wings UK",
@@ -78,11 +77,7 @@ export default async function MediaPage() {
     })
     .filter((m) => m.url !== "");
 
-  let { videos, images } = toMediaItems(mediaRows);
-  // Sample content for previewing the design (development only; see lib/dummy.ts)
-  if (videos.length === 0 && images.length === 0 && showDummy()) {
-    ({ videos, images } = toMediaItems(DUMMY_MEDIA));
-  }
+  const { videos, images } = toMediaItems(mediaRows);
   const isEmpty =
     videos.length === 0 &&
     images.length === 0 &&
