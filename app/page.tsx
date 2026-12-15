@@ -1,5 +1,6 @@
 import HomeHero from "@/components/HomeHero";
 import HomePillars, { PILLAR_DEFAULTS } from "@/components/HomePillars";
+import CovenantPreview from "@/components/CovenantPreview";
 import ReachOut from "@/components/ReachOut";
 import Footer from "@/components/Footer";
 import { loadSheetKeyValues, withDefaults } from "@/lib/sheets";
@@ -12,6 +13,7 @@ export default async function RootPage() {
     <>
       <HomeHero />
       <HomePillars content={pillars} />
+      <CovenantPreview />
       <ReachOut />
       <Footer />
     </>

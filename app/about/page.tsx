@@ -40,17 +40,16 @@ export default async function AboutPage() {
           <div className="ab-hero__shade" aria-hidden="true" />
           <div className="ab-hero__text">
             <p className="ab-hero__eyebrow">EAGLES WINGS UK</p>
-            {(content.header_title || content.header_accent) && (
-              <h1 className="ab-hero__title">
-                {content.header_title}{" "}
-                <span className="ab-hero__title-em">{content.header_accent}</span>
-              </h1>
-            )}
+            <h1 className="ab-hero__title">
+              ABOUT <span className="ab-hero__title-em">US</span>
+            </h1>
           </div>
         </section>
 
         {/* ── Intro line ─────────────────────────────────────────── */}
-        {content.intro_text && <p className="ab-intro">{content.intro_text}</p>}
+        <p className="ab-intro">
+          {content.intro_text || "Faith that connects · Prayer that unites"}
+        </p>
 
         {/* ── Story: image and text panels ───────────────────────── */}
         {STORY.map((s, i) => {

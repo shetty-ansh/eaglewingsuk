@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useState, type FormEvent } from "react";
+import { Suspense, lazy, useEffect, useState, type FormEvent } from "react";
 
 const Dithering = lazy(() =>
   import("@paper-design/shaders-react").then((mod) => ({
@@ -12,8 +12,15 @@ export default function ReachOut() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [query, setQuery] = useState("");
+  const [tripLabel, setTripLabel] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const trip = (params.get("trip") ?? "").trim();
+    if (trip) setTripLabel(trip);
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -22,11 +29,13 @@ export default function ReachOut() {
     setStatus("sending");
     setErrorMsg("");
 
+    const labelledQuery = tripLabel ? `[${tripLabel}] ${query.trim()}` : query.trim();
+
     try {
       const res = await fetch("/api/query", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, query }),
+        body: JSON.stringify({ name, email, query: labelledQuery }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -79,6 +88,11 @@ export default function ReachOut() {
           <p className="join-section__lead">
             Send us your query, prayer request, or trip enquiry and our team will be in touch.
           </p>
+          {tripLabel && (
+            <p className="join-section__trip-tag">
+              Enquiry topic: <strong>{tripLabel}</strong>
+            </p>
+          )}
 
           {status === "sent" ? (
             <div className="join-section__success">
@@ -219,6 +233,18 @@ export default function ReachOut() {
           max-width: 38ch;
         }
 
+        .join-section__trip-tag {
+          display: inline-block;
+          margin: -0.75rem 0 1.1rem;
+          padding: 0.35rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(233, 196, 106, 0.16);
+          border: 1px solid rgba(233, 196, 106, 0.45);
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.78rem;
+          color: #fde68a;
+        }
+
         .join-section__form {
           display: flex;
           flex-direction: column;
@@ -334,7 +360,19 @@ export default function ReachOut() {
             grid-template-columns: 1fr;
             gap: 2rem;
           }
-          .join-section__form {
+          .join-section__trip-tag {
+          display: inline-block;
+          margin: -0.75rem 0 1.1rem;
+          padding: 0.35rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(233, 196, 106, 0.16);
+          border: 1px solid rgba(233, 196, 106, 0.45);
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.78rem;
+          color: #fde68a;
+        }
+
+        .join-section__form {
             max-width: 100%;
           }
         }

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Israel for Young Adults | Eagle\u2019s Wings UK",
   description:
-    "A Holy Land pilgrimage for young adults aged 18\u201335 — immersive, affordable, and shaped to anchor the next generation in the unchanging story of Jesus.",
+    "A Holy Land pilgrimage for young adults — immersive, affordable, and shaped to anchor the next generation in the unchanging story of Jesus.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
-  hero_eyebrow: "For Young Adults \u00b7 Ages 18\u201335",
-  recruiting_status: "true",
+  hero_eyebrow: "For Young Adults",
+  recruiting_status: "false",
   hero_title: "Encounter",
   hero_title_accent: "The Real",
-  hero_subtitle:
-    "Israel is the ground of an unbroken claim: that Jesus rose from the dead. Come and see for yourself.",
-  hero_cta: "Register interest",
-  enquiry_url: "/#reach-out",
+  hero_subtitle: "Applications for the upcoming Young Adults trip are closed.",
+  hero_cta: "Hear about future trips",
+  enquiry_url: "/?trip=Young+Adults+Future+Trips#reach-out",
+  hero_note: "Joining this list registers interest in future trips only \u2014 it is not an application.",
   hero_events_cta: "See upcoming events",
   hero_image: "/images/young-men-worship-masada-web.jpg",
   hero_image_alt: "Young men lift their hands in worship on the heights of Masada",
@@ -171,6 +171,9 @@ export default async function YoungAdultsPage() {
               <Link href={c.enquiry_url.trim() || "/#reach-out"} className="ya-hero__btn">
                 {c.hero_cta} &rarr;
               </Link>
+            )}
+            {!isRecruiting && c.hero_note && (
+              <p className="ya-hero__note">{c.hero_note}</p>
             )}
             <Link href="/events" className="ya-hero__events">
               {c.hero_events_cta} &rarr;
@@ -377,6 +380,15 @@ export default async function YoungAdultsPage() {
           transition: background 0.2s;
         }
         .ya-hero__btn:hover { background: #002870; border-color: #002870; }
+        .ya-hero__note {
+          font-family: var(--font-manrope), sans-serif;
+          font-size: 0.82rem;
+          font-weight: 400;
+          line-height: 1.5;
+          color: #666666;
+          margin: 0.75rem 0 0;
+          max-width: 420px;
+        }
 
         /* ── Itinerary ── */
         .ya-itinerary {

@@ -2,8 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
-import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } from "@/lib/sheets";
-import { DUMMY_EVENTS, DUMMY_EVENT_GALLERY, showDummy } from "@/lib/dummy";
+import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
   title: "Events | Eagle’s Wings UK",
@@ -12,20 +11,19 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from the Google Sheet:
-//   "events"        key | value   page text + numbered events (event1_title, event1_date, …)
-//   "event_gallery" list          photos of previous events (image_url, caption)
+// CONTENT — loaded from the "events" tab of the Google Sheet (key | value):
+//   page text + numbered events (event1_title, event1_date, …)
+//             + numbered past-gathering photos (gallery1_image_url, gallery1_caption, …)
 // The defaults below are used if a tab can't be read or a cell is left blank.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
   title: "Events",
   title_accent: "& Gatherings",
-  subtitle:
-    "Retreats, conferences, and moments of renewal for the leaders who carry the church.",
-  subtitle_highlight: "for the leaders who carry the church",
+  subtitle: "Join us in the UK to listen, learn and pray together.",
+  subtitle_highlight: "to listen, learn and pray together",
   upcoming_heading: "Coming Up",
-  empty_message: "No upcoming events have been announced yet. Please check back soon.",
+  empty_message: "There are no confirmed upcoming events.",
   gallery_heading: "Previous Gatherings",
   gallery_subtitle: "A glimpse of the people and places we have gathered.",
   gallery_empty_message: "Photos from previous gatherings will appear here soon.",
@@ -45,10 +43,7 @@ function safeUrl(url: string | undefined): string | null {
 }
 
 export default async function EventsPage() {
-  const [pageText, galleryRows] = await Promise.all([
-    loadSheetKeyValues("events"),
-    loadSheetRows("event_gallery"),
-  ]);
+  const pageText = await loadSheetKeyValues("events");
 
   const content = withDefaults(DEFAULTS, pageText);
 
@@ -74,10 +69,22 @@ export default async function EventsPage() {
     }))
     .filter((e) => e.title !== "");
 
-  const realGallery = (galleryRows ?? []).filter((g) => g.image_url);
-  // Sample content for previewing the design (development only; see lib/dummy.ts)
-  const events = realEvents.length > 0 || !showDummy() ? realEvents : DUMMY_EVENTS;
-  const gallery = realGallery.length > 0 || !showDummy() ? realGallery : DUMMY_EVENT_GALLERY;
+  // Extract numbered past-gathering photos (gallery1_*, gallery2_*, ...) in numerical order
+  const galleryNums = Array.from(
+    new Set(
+      Object.keys(pageText)
+        .map((k) => k.match(/^gallery(\d+)_image_url$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const events = realEvents;
+  const gallery = galleryNums
+    .map((n) => ({
+      image_url: (pageText[`gallery${n}_image_url`] ?? "").trim(),
+      caption: (pageText[`gallery${n}_caption`] ?? "").trim(),
+    }))
+    .filter((g) => g.image_url !== "");
 
   return (
     <>

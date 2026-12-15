@@ -24,9 +24,10 @@ const DEFAULTS = {
   recruiting_status: "true",
   hero_title: "Lead From",
   hero_title_accent: "The Source",
-  hero_subtitle: "Return to the ground where the Story began, and lead from its roots.",
-  hero_cta: "Register interest",
-  enquiry_url: "/#reach-out",
+  hero_subtitle:
+    "A journey for pastors, elders and church leaders who want to explore the land of the Bible and consider bringing a group from their church.",
+  hero_cta: "Enquire about the Church Leaders trip",
+  enquiry_url: "/?trip=Church+Leaders#reach-out",
   hero_events_cta: "See upcoming events",
   hero_image: "/images/visit-israel3-web.jpg",
   hero_image_alt: "Leaders lay hands on a man and pray over him in the Jordan River",

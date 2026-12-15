@@ -8,9 +8,9 @@ import { normaliseImageUrl } from "@/lib/sheets";
 
 export const PILLAR_DEFAULTS = {
   section_eyebrow: "Building Together",
-  section_title: "Faith that connects. Prayer that unites.",
+  section_title: "What Unites Us",
   section_subtitle:
-    "Putting faith and prayer into action through biblical teaching, bridge-building, and standing against antisemitism and persecution.",
+    "Four pillars that shape how we learn, build friendships, stand together, and pray across the UK and Israel.",
   pillar1_title: "Learning",
   pillar1_text:
     "Grounding Christians in the biblical roots of our faith and the story of the Holy Land.",

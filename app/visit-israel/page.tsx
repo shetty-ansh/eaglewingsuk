@@ -22,7 +22,8 @@ const DEFAULTS = {
   hero_eyebrow: "Holy Land Pilgrimage",
   hero_title: "Walk Where",
   hero_title_accent: "Jesus Walked",
-  hero_subtitle: "Some encounters with God cannot be explained — they must be experienced.",
+  hero_subtitle:
+    "Walk through places you\u2019ve read about in Scripture and meet the people who call the land home today.",
   hero_primary_cta: "Church Leaders",
   hero_secondary_cta: "Young Adults",
   hero_events_cta: "See upcoming events",
@@ -36,7 +37,7 @@ const DEFAULTS = {
   route1_title: "Church Leaders",
   route1_body: "A pilgrimage for those who carry the congregation.",
   route1_cta: "Explore this trip",
-  route2_eyebrow: "Ages 18\u201335",
+  route2_eyebrow: "For Young Adults",
   route2_title: "Young Adults",
   route2_body: "A journey to anchor the next generation in the story of Jesus.",
   route2_cta: "Explore this trip",

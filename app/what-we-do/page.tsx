@@ -19,19 +19,20 @@ export const metadata: Metadata = {
 
 const DEFAULTS = {
   title: "What We Do",
-  subtitle: "Faithful church leaders deserve someone faithfully in their corner.",
-  service1_title: "Personal Consultation",
-  service1_text: "One-to-one time in confidence. We listen, pray, and walk with you.",
-  service1_image: "/images/tree-planting-hands-wide-web.jpg",
-  service2_title: "Leadership Team Support",
-  service2_text: "Helping elders and leadership teams rebuild trust and find direction together.",
-  service2_image: "/images/tree-planting-group-web.jpg",
-  service3_title: "Prayer & Intercession",
-  service3_text: "We pray with and for every leader we serve. It is the foundation of everything.",
-  service3_image: "/images/woman-praying-hands-raised-web.jpg",
-  service4_title: "Vision Renewal",
-  service4_text: "Helping leaders lift their eyes and reconnect with God's calling.",
-  service4_image: "/images/israel1-web.jpg",
+  subtitle:
+    "Explore the land of the Bible, hear the stories of people who live there today, and find ways to pray and take part.",
+  service1_title: "Trips to Israel",
+  service1_text: "Explore journeys for UK church leaders and young adults.",
+  service1_image: "/images/Jerusalem-6.jpg",
+  service2_title: "Events and gatherings",
+  service2_text: "Find opportunities to meet, learn and pray together in the UK.",
+  service2_image: "/images/our-story-web.jpg",
+  service3_title: "Media and storytelling",
+  service3_text: "Hear from people who live in the land of the Bible today.",
+  service3_image: "/images/visit-leaders-web.jpg",
+  service4_title: "Prayer for Jerusalem",
+  service4_text: "Join us in praying for peace in Jerusalem.",
+  service4_image: "/images/woman-praying-hands-raised-web.jpg",
   testimonials_eyebrow: "Voices from the Field",
   testimonials_title: "Testimonials",
 };
@@ -44,11 +45,24 @@ export default async function WhatWeDoPage() {
     loadSheetRows("testaments"),
   ]);
   const content = withDefaults(DEFAULTS, sheetValues);
-  const services = [1, 2, 3, 4].map((n) => ({
-    title: content[`service${n}_title` as keyof Content],
-    text: content[`service${n}_text` as keyof Content],
-    image: normaliseImageUrl(content[`service${n}_image` as keyof Content]),
-  }));
+  const sheetServiceNums = Array.from(
+    new Set(
+      Object.keys(sheetValues)
+        .map((k) => k.match(/^service(\d+)_title$/)?.[1])
+        .filter((n): n is string => Boolean(n)),
+    ),
+  ).sort((a, b) => Number(a) - Number(b));
+
+  const serviceNums = sheetServiceNums.length > 0 ? sheetServiceNums : ["1", "2", "3", "4"];
+  const services = serviceNums
+    .map((n) => ({
+      title: (sheetValues[`service${n}_title`] || content[`service${n}_title` as keyof Content] || "").trim(),
+      text: (sheetValues[`service${n}_text`] || content[`service${n}_text` as keyof Content] || "").trim(),
+      image: normaliseImageUrl(
+        sheetValues[`service${n}_image`] || content[`service${n}_image` as keyof Content] || "",
+      ),
+    }))
+    .filter((s) => s.title !== "");
   const testaments: Testimonial[] = (testamentRows ?? [])
     .filter((r) => r.name && r.description)
     .map((r) => {

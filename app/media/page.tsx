@@ -40,10 +40,10 @@ const DEFAULTS = {
   type3_image: "/images/israel3-web.jpg",
   type3_link: "#gallery",
   videos_heading: "Videos",
-  videos_empty: "",
+  videos_empty: "Films and stories from Eagles\u2019 Wings UK are coming soon.",
   photos_heading: "Photos",
   photos_empty: "",
-  empty_message: "Videos and photos coming soon.",
+  empty_message: "Films and stories from Eagles\u2019 Wings UK are coming soon.",
 };
 
 type Content = typeof DEFAULTS;
