@@ -21,18 +21,22 @@ const DEFAULTS = {
   title: "What We Do",
   subtitle:
     "Explore the land of the Bible, hear the stories of people who live there today, and find ways to pray and take part.",
-  service1_title: "Trips to Israel",
-  service1_text: "Explore journeys for UK church leaders and young adults.",
-  service1_image: "/images/Jerusalem-6.jpg",
-  service2_title: "Events and gatherings",
-  service2_text: "Find opportunities to meet, learn and pray together in the UK.",
-  service2_image: "/images/our-story-web.jpg",
-  service3_title: "Media and storytelling",
-  service3_text: "Hear from people who live in the land of the Bible today.",
-  service3_image: "/images/visit-leaders-web.jpg",
-  service4_title: "Prayer for Jerusalem",
-  service4_text: "Join us in praying for peace in Jerusalem.",
-  service4_image: "/images/woman-praying-hands-raised-web.jpg",
+  service1_title: "Rediscover the Roots of Our Faith",
+  service1_text:
+    "Understanding the Bible through its Jewish heritage. Our Christian faith is deeply rooted in the story, history and promises of the Jewish people. Through biblical teaching, education and experiences in the Holy Land, we help believers explore the foundations of their faith and develop a deeper understanding of God's Word.",
+  service1_image: "/images/israel5-web.jpg",
+  service2_title: "A Heart for Jerusalem",
+  service2_text:
+    "Growing in prayer, faith and connection with the land. Prayer is at the heart of our relationship with God. We bring Christians together through prayer gatherings and shared devotion, encouraging a deeper connection with Jerusalem, the land of Israel and its people. Together, we seek God's wisdom, grace and guidance.",
+  service2_image: "/images/visit-leaders-web.jpg",
+  service3_title: "Build Bridges of Friendship",
+  service3_text:
+    "Creating meaningful relationships between Christians and Jewish people. We believe authentic relationships grow through friendship, dialogue and mutual understanding. We create opportunities for Christians and Jewish people to connect, share experiences and build lasting relationships rooted in respect, compassion and love.",
+  service3_image: "/images/soup-kitchen-serving-web.jpg",
+  service4_title: "The People of the Land",
+  service4_text:
+    "Connecting with the people, culture and stories of the Holy Land. We believe that understanding the Bible also means getting to know the people and places at the heart of its story. Through pilgrimages to Israel and meaningful encounters with local communities, we invite believers to experience the land, build friendships and deepen their connection with its people and biblical heritage.",
+  service4_image: "/images/Jerusalem-6.jpg",
   testimonials_eyebrow: "Voices from the Field",
   testimonials_title: "Testimonials",
 };
@@ -174,24 +178,24 @@ export default async function WhatWeDoPage() {
 
         /* ── Activity rows ─ */
         .wwd-services {
-          max-width: 1040px;
+          max-width: 960px;
           margin: 0 auto;
           padding: 0 2rem 2.25rem;
           display: flex;
           flex-direction: column;
-          gap: 24px;
+          gap: 20px;
         }
         .wwd-row {
           display: grid;
-          grid-template-columns: 1.6fr 1fr;
-          min-height: 460px;
+          grid-template-columns: 1.5fr 1fr;
+          min-height: 380px;
           border-radius: 8px;
           overflow: hidden;
           background: #ffffff;
           border: 1px solid rgba(0, 56, 168, 0.12);
           box-shadow: 0 8px 30px -10px rgba(0, 56, 168, 0.12), 0 2px 10px -2px rgba(0, 0, 0, 0.05);
         }
-        .wwd-row--reverse { grid-template-columns: 1fr 1.6fr; }
+        .wwd-row--reverse { grid-template-columns: 1fr 1.5fr; }
         .wwd-row--reverse .wwd-row__media { order: 2; }
         .wwd-row__media {
           position: relative;
@@ -212,24 +216,24 @@ export default async function WhatWeDoPage() {
           flex-direction: column;
           justify-content: center;
           align-items: flex-start;
-          padding: 3rem clamp(1.75rem, 4vw, 3.5rem);
+          padding: 2.25rem clamp(1.5rem, 3.5vw, 3rem);
         }
         .wwd-row__title {
           font-family: var(--font-primary), sans-serif;
-          font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+          font-size: clamp(1.4rem, 2.3vw, 2rem);
           font-weight: 900;
           letter-spacing: 0.03em;
           text-transform: uppercase;
-          line-height: 1.05;
-          margin: 0 0 1rem;
+          line-height: 1.08;
+          margin: 0 0 0.85rem;
           text-wrap: balance;
         }
         .wwd-row__line {
-          font-size: clamp(1rem, 1.3vw, 1.12rem);
-          line-height: 1.65;
+          font-size: clamp(0.92rem, 1.1vw, 1rem);
+          line-height: 1.6;
           color: #3a3a3a;
-          margin: 0 0 1.75rem;
-          max-width: 34ch;
+          margin: 0 0 1.35rem;
+          max-width: 40ch;
         }
         .wwd-row__link {
           font-size: 0.75rem;

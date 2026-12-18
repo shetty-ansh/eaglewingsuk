@@ -115,14 +115,8 @@ export default function HomeHero() {
           />
         </picture>
 
-        {/* ── Soft ambient glow at the light source ────── */}
-        <div className="hero__ambient" aria-hidden="true" />
-
-        {/* ── Conical spotlight — soft outer halo ──────── */}
-        <div className="hero__cone-halo" aria-hidden="true" />
-
-        {/* ── Conical spotlight — main beam ────────────── */}
-        <div className="hero__cone" aria-hidden="true" />
+        {/* ── Light beam from top-right onto Jesus: subtle at rest, engulfs screen on scroll ── */}
+        <div className="hero__spot" aria-hidden="true" />
 
         {/* ── Bokeh orbs ───────────────────────────────── */}
         <div className="hero__bokeh" aria-hidden="true">
@@ -202,58 +196,52 @@ export default function HomeHero() {
           will-change: transform;
         }
 
-        /* ── Ambient glow ──────────────────────────────────────────── */
-        .hero__ambient {
+        /* ── Light beam from top-right corner onto Jesus ───────────── */
+        /* --beam = direction (deg, clockwise from up) from the corner to Jesus. */
+        /* --w = beam half-width; it widens with scroll until the fill takes over. */
+        .hero {
+          --beam: 245deg;
+          --fx: 33%;
+          --fy: 56%;
+        }
+        @media (max-width: 767px) {
+          .hero { --beam: 200deg; --fx: 42%; --fy: 72%; }
+        }
+        .hero__spot {
+          --w: calc(12deg + var(--p) * 90deg);
+          position: absolute;
+          inset: 0;
+          background: conic-gradient(
+            from calc(var(--beam) - var(--w)) at 100% 0%,
+            transparent 0deg,
+            rgba(255, 224, 148, 0.24) calc(var(--w) * 0.5),
+            rgba(255, 236, 178, 0.62) var(--w),
+            rgba(255, 224, 148, 0.24) calc(var(--w) * 1.5),
+            transparent calc(var(--w) * 2),
+            transparent 360deg
+          );
+          -webkit-mask-image: radial-gradient(
+            circle calc(90vmax + var(--p) * 165vmax) at 100% 0%,
+            #000 0%, #000 58%, transparent 100%
+          );
+          mask-image: radial-gradient(
+            circle calc(90vmax + var(--p) * 165vmax) at 100% 0%,
+            #000 0%, #000 58%, transparent 100%
+          );
+          mix-blend-mode: screen;
+          opacity: calc(0.88 + var(--p) * 0.12);
+          pointer-events: none;
+        }
+        .hero__spot::after {
+          /* soft pool of light where the beam lands on Jesus */
+          content: "";
           position: absolute;
           inset: 0;
           background: radial-gradient(
-            ellipse 68% 48% at 100% -4%,
-            rgba(255, 255, 255, 1) 0%,
-            rgba(255, 255, 255, 0.55) 45%,
+            circle calc(14vmax + var(--p) * 120vmax) at var(--fx) var(--fy),
+            rgba(255, 226, 152, 0.44) 0%,
             transparent 100%
           );
-          mix-blend-mode: screen;
-          pointer-events: none;
-        }
-
-        /* ── Conical spotlight ─────────────────────────────────────── */
-        /* GPU-composited scale3d + opacity from top-right corner.    */
-
-        .hero__cone-halo {
-          position: absolute;
-          inset: 0;
-          transform-origin: 100% 0%;
-          transform: scale3d(calc(0.45 + var(--p) * 1.45), calc(0.65 + var(--p) * 0.85), 1);
-          background: radial-gradient(
-            ellipse 72% 92% at 100% 0%,
-            rgba(255, 255, 255, 0.94) 0%,
-            rgba(255, 255, 255, 0.58) 36%,
-            rgba(255, 255, 255, 0.24) 64%,
-            transparent 88%
-          );
-          mix-blend-mode: screen;
-          opacity: calc(0.75 + var(--p) * 0.25);
-          pointer-events: none;
-          will-change: transform, opacity;
-        }
-
-        .hero__cone {
-          position: absolute;
-          inset: 0;
-          transform-origin: 100% 0%;
-          transform: scale3d(calc(0.35 + var(--p) * 1.5), calc(0.55 + var(--p) * 0.95), 1);
-          background: radial-gradient(
-            ellipse 60% 85% at 100% 0%,
-            rgba(255, 255, 255, 1)    0%,
-            rgba(255, 255, 255, 0.92) 22%,
-            rgba(255, 255, 255, 0.55) 48%,
-            rgba(255, 255, 255, 0.22) 70%,
-            transparent 90%
-          );
-          mix-blend-mode: screen;
-          opacity: calc(0.85 + var(--p) * 0.15);
-          pointer-events: none;
-          will-change: transform, opacity;
         }
 
         /* ── Bokeh ─────────────────────────────────────────────────── */
@@ -262,7 +250,7 @@ export default function HomeHero() {
           inset: 0;
           pointer-events: none;
           mix-blend-mode: screen;
-          opacity: clamp(0, calc(0.38 + var(--p) * 1.4), 1);
+          opacity: clamp(0, calc(var(--p) * 1.6), 1);
         }
         .hero__orb {
           position: absolute;
