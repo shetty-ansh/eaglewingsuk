@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
+import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl } from "@/lib/sheets";
 import {
   TestimonialCarousel,
   type Testimonial,
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from "visit_israel" tab of the Google Sheet (key | value)
+// CONTENT — hardcoded on this page.
+// Recruiting status pills are loaded from "visit_israel_church_leaders" and
+// "visit_israel_young_adults", and testimonies from the shared "testaments" tab.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -24,14 +26,9 @@ const DEFAULTS = {
   hero_title_accent: "Jesus Walked",
   hero_subtitle:
     "Walk through places you\u2019ve read about in Scripture and meet the people who call the land home today.",
-  hero_primary_cta: "Church Leaders",
-  hero_secondary_cta: "Young Adults",
   hero_events_cta: "See upcoming events",
   hero_image: "/images/Jerusalem-6.jpg",
   hero_image_alt: "Believers gathered in worship and celebration at night in Jerusalem",
-  pull_quote:
-    "\u201cStanding at the Sea of Galilee, knowing He stood there too, changed everything. I returned a different pastor.\u201d",
-  pull_quote_attribution: "Rev. Jonathan H., Bristol",
   routes_label: "Choose your journey",
   route1_eyebrow: "For Pastors & Elders",
   route1_title: "Church Leaders",
@@ -44,11 +41,6 @@ const DEFAULTS = {
   testimonies_eyebrow: "Voices from the journey",
   testimonies_title: "What travellers",
   testimonies_title_accent: "say",
-  cta_eyebrow: "Register your interest",
-  cta_title: "Take the first",
-  cta_title_accent: "step",
-  cta_subtitle: "Get in touch through our enquiry form and we\u2019ll send you the details. No commitment.",
-  cta_button: "Register interest",
 };
 
 type Content = typeof DEFAULTS;
@@ -56,12 +48,12 @@ type Content = typeof DEFAULTS;
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default async function VisitIsraelPage() {
-  const [sheet, clSheet, yaSheet] = await Promise.all([
-    loadSheetKeyValues("visit_israel"),
+  const [clSheet, yaSheet, testamentRows] = await Promise.all([
     loadSheetKeyValues("visit_israel_church_leaders"),
     loadSheetKeyValues("visit_israel_young_adults"),
+    loadSheetRows("testaments"),
   ]);
-  const c = withDefaults(DEFAULTS, sheet);
+  const c = DEFAULTS;
 
   const parseStatus = (s: Record<string, string>) => {
     const raw = (s.recruiting_status ?? "true").trim().toLowerCase();
@@ -90,23 +82,17 @@ export default async function VisitIsraelPage() {
     },
   ];
 
-  // Read as many testimony<N>_* entries as exist in the sheet
-  const sheetTestimonyNums = Array.from(
-    new Set(
-      Object.keys(sheet)
-        .map((k) => k.match(/^testimony(\d+)_name$/)?.[1])
-        .filter((n): n is string => Boolean(n)),
-    ),
-  ).sort((a, b) => Number(a) - Number(b));
-
-  const testimonies: Testimonial[] = sheetTestimonyNums
-    .map((n) => ({
-      name: (sheet[`testimony${n}_name`] ?? "").trim(),
-      title: (sheet[`testimony${n}_title`] ?? "").trim(),
-      description: (sheet[`testimony${n}_text`] ?? "").trim(),
-      imageUrl: sheet[`testimony${n}_image`] ? normaliseImageUrl(sheet[`testimony${n}_image`]) : "",
-    }))
-    .filter((t) => t.name && t.description);
+  const testimonies: Testimonial[] = (testamentRows ?? [])
+    .filter((r) => r.name && r.description)
+    .map((r) => {
+      const rawImg = r.image_url || r.image || r.photo || "";
+      return {
+        name: r.name,
+        title: r.title || "",
+        description: r.description,
+        imageUrl: rawImg ? normaliseImageUrl(rawImg) : "",
+      };
+    });
 
   return (
     <>
@@ -122,14 +108,9 @@ export default async function VisitIsraelPage() {
               <span className="vi-hero__title-em">{c.hero_title_accent}</span>
             </h1>
             <p className="vi-hero__subtitle">{c.hero_subtitle}</p>
-            <div className="vi-hero__ctas">
-              <Link href="/visit-israel/church-leaders" className="vi-hero__btn vi-hero__btn--primary">
-                {c.hero_primary_cta}
-              </Link>
-              <Link href="/visit-israel/young-adults" className="vi-hero__btn vi-hero__btn--ghost">
-                {c.hero_secondary_cta}
-              </Link>
-            </div>
+            <a href="#journeys" className="vi-hero__btn vi-hero__btn--primary" style={{ alignSelf: "flex-start" }}>
+              Choose your journey &darr;
+            </a>
             <Link href="/events" className="vi-hero__events">
               {c.hero_events_cta} &rarr;
             </Link>
@@ -148,16 +129,22 @@ export default async function VisitIsraelPage() {
           </div>
         </section>
 
-        {/* ── Pull quote ───────────────────────────────────────── */}
-        <div className="vi-pull-quote">
-          <span className="vi-pull-quote__rule" aria-hidden="true" />
-          <blockquote className="vi-pull-quote__text">{c.pull_quote}</blockquote>
-          <cite className="vi-pull-quote__attr">{c.pull_quote_attribution}</cite>
-          <span className="vi-pull-quote__rule" aria-hidden="true" />
-        </div>
+        {/* ── Testimonies (shared from "testaments" sheet tab) ── */}
+        {testimonies.length > 0 && (
+          <section className="vi-testimonies">
+            <div className="vi-testimonies__header">
+              <span className="vi-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
+              <h2 className="vi-testimonies__title">
+                {c.testimonies_title}{" "}
+                <span className="vi-testimonies__title-em">{c.testimonies_title_accent}</span>
+              </h2>
+            </div>
+            <TestimonialCarousel testimonials={testimonies} />
+          </section>
+        )}
 
         {/* ── Route cards ──────────────────────────────────────── */}
-        <section className="vi-routes">
+        <section id="journeys" className="vi-routes">
           <div className="vi-routes__label">
             <span className="vi-routes__label-text">{c.routes_label}</span>
           </div>
@@ -181,34 +168,6 @@ export default async function VisitIsraelPage() {
                 </span>
               </Link>
             ))}
-          </div>
-        </section>
-
-        {/* ── Testimonies ──────────────────────────────────────── */}
-        {testimonies.length > 0 && (
-          <section className="vi-testimonies">
-            <div className="vi-testimonies__header">
-              <span className="vi-testimonies__eyebrow">{c.testimonies_eyebrow}</span>
-              <h2 className="vi-testimonies__title">
-                {c.testimonies_title}{" "}
-                <span className="vi-testimonies__title-em">{c.testimonies_title_accent}</span>
-              </h2>
-            </div>
-            <TestimonialCarousel testimonials={testimonies} />
-          </section>
-        )}
-
-        {/* ── CTA Band ─────────────────────────────────────────── */}
-        <section className="vi-cta">
-          <div className="vi-cta__inner">
-            <span className="vi-cta__eyebrow">{c.cta_eyebrow}</span>
-            <h2 className="vi-cta__title">
-              {c.cta_title} <span className="vi-cta__title-em">{c.cta_title_accent}</span>
-            </h2>
-            <p className="vi-cta__subtitle">{c.cta_subtitle}</p>
-            <Link href="/#reach-out" className="vi-cta__btn">
-              {c.cta_button} <span aria-hidden="true">&rarr;</span>
-            </Link>
           </div>
         </section>
 
@@ -386,15 +345,18 @@ export default async function VisitIsraelPage() {
         ═══════════════════════════════════════════════════════════ */
         .vi-routes {
           border-top: 1px solid rgba(0, 56, 168, 0.1);
+          padding: 2.5rem 0 0;
         }
         .vi-routes__label {
           display: flex;
           align-items: center;
-          gap: 1.5rem;
-          padding: 2.5rem 2rem 0;
-          max-width: 1280px;
-          margin: 0 auto;
+          justify-content: center;
+          gap: 1.25rem;
+          max-width: 880px;
+          padding: 0 2rem;
+          margin: 0 auto 1.5rem;
         }
+        .vi-routes__label::before,
         .vi-routes__label::after {
           content: '';
           flex: 1;
@@ -413,19 +375,24 @@ export default async function VisitIsraelPage() {
         .vi-routes__grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          border-top: 1px solid rgba(0, 56, 168, 0.12);
-          border-left: 1px solid rgba(0, 56, 168, 0.12);
-          margin-top: 2rem;
+          width: 100%;
+          gap: 0;
+          border-top: 1px solid rgba(0, 56, 168, 0.14);
         }
         .vi-route-card {
           display: flex;
           flex-direction: column;
-          padding: 3rem 2.5rem;
-          border-right: 1px solid rgba(0, 56, 168, 0.12);
-          border-bottom: 1px solid rgba(0, 56, 168, 0.12);
+          min-height: 260px;
+          padding: 2.5rem 2.5rem;
+          border-right: 1px solid rgba(0, 56, 168, 0.14);
+          border-bottom: 1px solid rgba(0, 56, 168, 0.14);
+          border-radius: 0;
           text-decoration: none;
           background: #ffffff;
           transition: background 0.2s;
+        }
+        .vi-route-card:last-child {
+          border-right: none;
         }
         .vi-route-card:hover {
           background: #f4f7ff;
@@ -435,14 +402,14 @@ export default async function VisitIsraelPage() {
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: 0.75rem;
-          margin-bottom: 1rem;
+          gap: 0.65rem;
+          margin-bottom: 0.85rem;
         }
         .vi-route-card__eyebrow {
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.7rem;
+          font-size: 0.68rem;
           font-weight: 600;
-          letter-spacing: 0.28em;
+          letter-spacing: 0.24em;
           text-transform: uppercase;
           color: #0038A8;
           display: block;
@@ -451,13 +418,13 @@ export default async function VisitIsraelPage() {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
-          padding: 0.3rem 0.75rem;
+          padding: 0.25rem 0.65rem;
           border-radius: 9999px;
           border: 1px solid rgba(22, 163, 74, 0.3);
           background: rgba(22, 163, 74, 0.08);
           color: #15803d;
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.65rem;
+          font-size: 0.62rem;
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
@@ -479,29 +446,29 @@ export default async function VisitIsraelPage() {
         }
         .vi-route-card__title {
           font-family: var(--font-primary), serif;
-          font-size: clamp(1.6rem, 3vw, 2.6rem);
+          font-size: clamp(1.25rem, 2vw, 1.65rem);
           font-weight: 900;
-          letter-spacing: 0.08em;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
           color: #0a0a0a;
-          line-height: 1.1;
-          margin: 0 0 1.5rem;
+          line-height: 1.15;
+          margin: 0 0 0.9rem;
         }
         .vi-route-card__rule {
           display: block;
-          width: 2.5rem;
+          width: 2rem;
           height: 1.5px;
           background: #0038A8;
-          margin-bottom: 1.25rem;
+          margin-bottom: 0.9rem;
           flex-shrink: 0;
         }
         .vi-route-card__body {
           font-family: var(--font-manrope), sans-serif;
-          font-size: 0.88rem;
+          font-size: 0.85rem;
           font-weight: 300;
-          line-height: 1.9;
+          line-height: 1.65;
           color: #444444;
-          margin: 0 0 2rem;
+          margin: 0 0 1.25rem;
           flex: 1;
         }
         .vi-route-card__cta {
