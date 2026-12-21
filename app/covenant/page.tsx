@@ -1,15 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Lora, Playfair_Display } from "next/font/google";
 import Footer from "@/components/Footer";
-
-const lora = Lora({ subsets: ["latin"], variable: "--font-cv-body", display: "swap" });
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-cv-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "The God Who Keeps His Word | Eagle's Wings UK",
@@ -26,7 +17,7 @@ const END_IMG = "/images/visit-leaders-web.jpg"; // Praying together at the West
 export default function CovenantPage() {
   return (
     <>
-      <main className={`cv-page ${lora.variable} ${playfair.variable}`}>
+      <main className="cv-page">
 
         {/* ── Hero ───────────────────────────────────────────── */}
         <section className="cv-hero">
@@ -39,7 +30,7 @@ export default function CovenantPage() {
           <div className="cv-hero__text">
             <span className="cv-hero__kicker">Covenant</span>
             <h1 className="cv-hero__title">
-              The God Who <span className="cv-gold-text">Keeps His Word</span>
+              The God Who <span className="cv-accent-text">Keeps His Word</span>
             </h1>
           </div>
         </section>
@@ -48,7 +39,7 @@ export default function CovenantPage() {
         <article className="cv-body">
           <p className="cv-body__para cv-body__para--lead">
             Why covenant is the thread that holds the Bible together, and what it means for{" "}
-            <mark className="cv-mark">the land and its people</mark>.
+            <strong>the land and its people</strong>.
           </p>
           <p className="cv-body__byline">
             By Mike Omoniyi, Director, Eagles&apos; Wings UK
@@ -61,7 +52,7 @@ export default function CovenantPage() {
             Then I found myself out on the Sea of Galilee. I had pictured that water hundreds of times, in sermons I had preached and stories I had known since childhood, and in my mind&apos;s eye it had always been somewhere slightly unreal. Now it was simply there, with wind coming off it and hills around it, entirely indifferent to how I had imagined it. <strong>A place I had treated as scenery turned out to have an address.</strong>
           </p>
           <p className="cv-body__para">
-            The apostle Paul writes about a veil that lies over the heart when Scripture is read. I had always taken that as a comment about other people. Out on that water I began to suspect it described me, and the only phrase I have for what followed is that <mark className="cv-mark">the veil was lifted</mark>. Some time later I spent ten weeks walking a group through the whole story of Israel, from Abraham to the present day, largely because I needed to walk through it myself. One word surfaced in every session, and that word was <strong className="cv-gold-text">covenant</strong>.
+            The apostle Paul writes about a veil that lies over the heart when Scripture is read. I had always taken that as a comment about other people. Out on that water I began to suspect it described me, and the only phrase I have for what followed is that <strong>the veil was lifted</strong>. Some time later I spent ten weeks walking a group through the whole story of Israel, from Abraham to the present day, largely because I needed to walk through it myself. One word surfaced in every session, and that word was <strong>covenant</strong>.
           </p>
 
           <h2 className="cv-body__heading">
@@ -99,7 +90,7 @@ export default function CovenantPage() {
           </blockquote>
 
           <p className="cv-body__para">
-            This matters far beyond the question of Israel. <mark className="cv-mark">If God could walk away from his promises to them, none of us should sleep easily about his promises to us.</mark> The security I have in Christ stands on the same character that has kept faith with the Jewish people through four thousand years of their failure and ours.
+            This matters far beyond the question of Israel. <strong>If God could walk away from his promises to them, none of us should sleep easily about his promises to us.</strong> The security I have in Christ stands on the same character that has kept faith with the Jewish people through four thousand years of their failure and ours.
           </p>
         </article>
 
@@ -125,7 +116,7 @@ export default function CovenantPage() {
             Covenant also explains why a strip of land on the eastern Mediterranean keeps appearing in a book about the salvation of the world. God&apos;s promises were never abstractions. They came with <strong>soil, borders, a city and a family name</strong>, and the land remains a standing reminder that he deals in real places and real people.
           </p>
           <p className="cv-body__para">
-            I want to be careful here. Holding to covenant does not hand Christians a political programme, and it settles no argument about any particular government or policy. The same Scriptures that promise the land also command justice, mercy and care for the stranger, and that land is home today to Jews, Arabs, Druze, Christians and many others, every one of them made in God&apos;s image. <mark className="cv-mark">Covenant gives us a reason to love the place and everyone in it, and no excuse to stop thinking.</mark>
+            I want to be careful here. Holding to covenant does not hand Christians a political programme, and it settles no argument about any particular government or policy. The same Scriptures that promise the land also command justice, mercy and care for the stranger, and that land is home today to Jews, Arabs, Druze, Christians and many others, every one of them made in God&apos;s image. <strong>Covenant gives us a reason to love the place and everyone in it, and no excuse to stop thinking.</strong>
           </p>
         </article>
 
@@ -150,7 +141,7 @@ export default function CovenantPage() {
             Seeing God as covenantal rearranged three relationships. <strong>My relationship with him</strong> became steadier, because I stopped imagining a God who revises his commitments. <strong>My relationship with Scripture</strong> widened, because the Old Testament stopped being a prologue and became the family history I had been grafted into. That is Paul&apos;s own picture in Romans 11, where Gentile believers are wild branches joined to an old olive tree and are warned never to look down on the root that holds them up.
           </p>
           <p className="cv-body__para">
-            The third change was in <strong>how I saw Jewish people</strong>. They had been characters in my Bible. They became neighbours, and in a real sense <mark className="cv-mark">elder brothers and sisters</mark> in a story that began long before the Church existed.
+            The third change was in <strong>how I saw Jewish people</strong>. They had been characters in my Bible. They became neighbours, and in a real sense <strong>elder brothers and sisters</strong> in a story that began long before the Church existed.
           </p>
 
           <h2 className="cv-body__heading">
@@ -176,7 +167,7 @@ export default function CovenantPage() {
 
         <article className="cv-body cv-body--cont">
           <p className="cv-body__para">
-            It does ask us to turn up. Christian England has a long record of contempt towards Jewish people, from the massacre at York in 1190 to the expulsion of 1290, and that record cannot be answered with polite indifference. What answers it is <strong>philosemitism</strong> in the plainest sense: a settled, practical love for the Jewish people, shown in <mark className="cv-mark">friendship, shared tables, honest conversation and standing beside them when it costs something.</mark>
+            It does ask us to turn up. Christian England has a long record of contempt towards Jewish people, from the massacre at York in 1190 to the expulsion of 1290, and that record cannot be answered with polite indifference. What answers it is <strong>philosemitism</strong> in the plainest sense: a settled, practical love for the Jewish people, shown in <strong>friendship, shared tables, honest conversation and standing beside them when it costs something.</strong>
           </p>
           <p className="cv-body__para">
             That is what Eagles&apos; Wings UK exists to encourage. There is a special relationship between Christians and Jews because the same God made promises that hold us both.
@@ -187,15 +178,15 @@ export default function CovenantPage() {
             <p className="cv-closing__text">
               He has kept his word to them.
               <br />
-              <span className="cv-gold-text">Our part is to live as though we believe it.</span>
+              <span className="cv-accent-text">Our part is to live as though we believe it.</span>
             </p>
             <span className="cv-closing__rule" aria-hidden="true" />
           </div>
         </article>
 
         <div className="cv-cta">
-          <Link href="/#reach-out" className="cv-cta__btn">Reach Out</Link>
-          <Link href="/about" className="cv-cta__btn cv-cta__btn--ghost">About Us</Link>
+          <Link href="/#reach-out" className="cv-cta__btn">Get Involved</Link>
+          <Link href="/about" className="cv-cta__btn cv-cta__btn--ghost">Learn More About Us</Link>
         </div>
 
       </main>
@@ -204,12 +195,10 @@ export default function CovenantPage() {
 
       <style>{`
         .cv-page {
-          --cv-gold: #B8892B;
-          --cv-gold-light: #E9C46A;
           --cv-navy: #0038A8;
-          --cv-serif: var(--font-cv-body), Georgia, serif;
-          --cv-display: var(--font-cv-display), Georgia, serif;
-          background: #fffdf8;
+          --cv-serif: var(--font-manrope), sans-serif;
+          --cv-display: var(--font-primary), sans-serif;
+          background: #ffffff;
           min-height: 100vh;
           padding-top: 72px;
           font-family: var(--font-manrope), sans-serif;
@@ -254,25 +243,25 @@ export default function CovenantPage() {
           font-weight: 700;
           letter-spacing: 0.32em;
           text-transform: uppercase;
-          color: var(--cv-gold-light);
+          color: #ffffff;
           margin-bottom: 1rem;
           padding-bottom: 0.6rem;
-          border-bottom: 2px solid var(--cv-gold-light);
+          border-bottom: 2px solid var(--cv-navy);
         }
         .cv-hero__title {
           margin: 0;
           font-family: var(--cv-display);
           font-size: clamp(2.3rem, 5.8vw, 4.6rem);
-          font-weight: 800;
+          font-weight: 900;
           line-height: 1.08;
           color: #ffffff;
           text-shadow: 0 2px 24px rgba(0,0,0,0.35);
         }
-        .cv-gold-text {
-          color: var(--cv-gold);
-          font-style: italic;
+        .cv-accent-text {
+          color: var(--cv-navy);
+          font-weight: 800;
         }
-        .cv-hero__title .cv-gold-text { color: var(--cv-gold-light); }
+        .cv-hero__title .cv-accent-text { color: var(--cv-navy); }
 
         /* ── Covenant text ─ */
         .cv-body {
@@ -289,7 +278,7 @@ export default function CovenantPage() {
           color: var(--cv-navy);
           margin: 0 0 2.75rem;
           padding-bottom: 1.5rem;
-          border-bottom: 1px solid rgba(184, 137, 43, 0.4);
+          border-bottom: 1px solid rgba(0, 56, 168, 0.18);
         }
         .cv-body__heading {
           font-family: var(--cv-display);
@@ -306,7 +295,7 @@ export default function CovenantPage() {
           font-size: 0.75rem;
           font-weight: 800;
           letter-spacing: 0.3em;
-          color: var(--cv-gold);
+          color: var(--cv-navy);
           margin-bottom: 0.7rem;
         }
         .cv-body__num::after {
@@ -314,48 +303,36 @@ export default function CovenantPage() {
           display: block;
           width: 44px;
           height: 2px;
-          background: var(--cv-gold);
+          background: var(--cv-navy);
           margin-top: 0.7rem;
         }
         .cv-body__para {
           font-family: var(--cv-serif);
-          font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+          font-size: clamp(1.02rem, 1.25vw, 1.12rem);
           font-weight: 400;
-          line-height: 1.9;
+          line-height: 1.85;
           color: #2b2b2b;
           margin: 0 0 1.7rem;
         }
         .cv-body__para strong { color: #0a0a0a; font-weight: 700; }
         .cv-body__para--lead {
           font-family: var(--cv-display);
-          font-size: clamp(1.3rem, 2.1vw, 1.65rem);
-          font-style: italic;
-          font-weight: 500;
+          font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+          font-weight: 600;
           line-height: 1.55;
           color: #0a0a0a;
           margin-bottom: 1.2rem;
-        }
-        .cv-gold-text { font-weight: 700; }
-
-        /* golden highlighter */
-        .cv-mark {
-          color: inherit;
-          font-weight: 600;
-          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
-          padding: 0 0.1em;
-          -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
         }
 
         /* drop cap */
         .cv-dropcap::first-letter {
           font-family: var(--cv-display);
-          font-weight: 800;
-          font-size: 4.6em;
-          line-height: 0.82;
+          font-weight: 900;
+          font-size: 4.2em;
+          line-height: 0.85;
           float: left;
-          padding: 0.08em 0.12em 0 0;
-          color: var(--cv-gold);
+          padding: 0.06em 0.14em 0 0;
+          color: var(--cv-navy);
         }
 
         /* pull quotes */
@@ -363,11 +340,10 @@ export default function CovenantPage() {
           position: relative;
           margin: 3rem 0;
           padding: 1.5rem 0 1.5rem 2rem;
-          border-left: 3px solid var(--cv-gold);
+          border-left: 3px solid var(--cv-navy);
           font-family: var(--cv-display);
-          font-size: clamp(1.6rem, 3vw, 2.2rem);
-          font-style: italic;
-          font-weight: 600;
+          font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+          font-weight: 700;
           line-height: 1.3;
           color: #0a0a0a;
         }
@@ -377,8 +353,8 @@ export default function CovenantPage() {
           left: 1.4rem;
           font-size: 5rem;
           line-height: 1;
-          color: var(--cv-gold-light);
-          opacity: 0.55;
+          color: var(--cv-navy);
+          opacity: 0.18;
           pointer-events: none;
         }
         .cv-quote > :not(.cv-quote__mark) { position: relative; }
@@ -391,7 +367,7 @@ export default function CovenantPage() {
           font-weight: 700;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: var(--cv-gold);
+          color: var(--cv-navy);
         }
 
         /* ── Full-width photo bands ─ */
@@ -430,7 +406,7 @@ export default function CovenantPage() {
           font-size: clamp(1rem, 1.6vw, 1.3rem);
           color: #fff;
         }
-        .cv-band__caption em { color: var(--cv-gold-light); }
+        .cv-band__caption em { color: #ffffff; }
 
         /* ── Closing ─ */
         .cv-closing {
@@ -441,7 +417,7 @@ export default function CovenantPage() {
           display: block;
           width: 64px;
           height: 2px;
-          background: var(--cv-gold);
+          background: var(--cv-navy);
           margin: 0 auto;
         }
         .cv-closing__text {

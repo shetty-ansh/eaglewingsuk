@@ -1,17 +1,9 @@
 import Link from "next/link";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-cp-display",
-  display: "swap",
-});
 
 export default function CovenantPreview() {
   return (
     <section
-      className={`cp ${playfair.variable}`}
+      className="cp"
       aria-labelledby="cp-title"
     >
       <div className="cp__inner">
@@ -27,7 +19,7 @@ export default function CovenantPreview() {
         <div className="cp__body">
           <p className="cp__kicker">Covenant · Reflection</p>
           <h2 id="cp-title" className="cp__title">
-            The God Who <mark className="cp__mark">Keeps His Word</mark>
+            The God Who Keeps His Word
           </h2>
           <p className="cp__byline">
             By Mike Omoniyi, Director, Eagles&apos; Wings UK
@@ -84,20 +76,13 @@ export default function CovenantPreview() {
           margin: 0 0 0.75rem;
         }
         .cp__title {
-          font-family: var(--font-cp-display), Georgia, serif;
+          font-family: var(--font-primary), sans-serif;
           font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-          font-weight: 700;
+          font-weight: 900;
           line-height: 1.15;
           letter-spacing: -0.01em;
           color: #14120f;
           margin: 0 0 0.65rem;
-        }
-        .cp__mark {
-          color: inherit;
-          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
-          padding: 0 0.12em;
-          -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
         }
         .cp__byline {
           font-family: var(--font-manrope), sans-serif;
