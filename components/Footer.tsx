@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DonateButton from "@/components/DonateButton";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 const FOOTER_LINKS = [
   { label: "About", href: "/about" },
@@ -75,12 +76,10 @@ export default function Footer() {
             </a>
             <span className="footer__dot">•</span>
             <Link href="/privacy" className="footer__meta-link">
-              Privacy
+              Privacy Policy
             </Link>
             <span className="footer__dot">•</span>
-            <Link href="/terms" className="footer__meta-link">
-              Terms
-            </Link>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>
