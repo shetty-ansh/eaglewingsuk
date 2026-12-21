@@ -76,7 +76,25 @@ export default async function AboutPage() {
                 )}
               </div>
               <div className="ab-split__text">
-                <p className="ab-split__label">{s.label}</p>
+                <svg
+                  className="ab-split__watermark"
+                  viewBox="0 0 200 230"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points="100,12 186,162 14,162"
+                    stroke="currentColor"
+                    strokeWidth="14"
+                    strokeLinejoin="miter"
+                  />
+                  <polygon
+                    points="100,218 186,68 14,68"
+                    stroke="currentColor"
+                    strokeWidth="14"
+                    strokeLinejoin="miter"
+                  />
+                </svg>
                 {heading && <h2 className="ab-split__heading">{heading}</h2>}
                 {body && <p className="ab-split__body">{body}</p>}
               </div>
@@ -85,20 +103,28 @@ export default async function AboutPage() {
         })}
 
         {/* ── Scripture band ─────────────────────────────────────── */}
-        {(content.scripture || content.scripture_reference || content.block4_body) && (
+        {(content.scripture || content.scripture_reference || content.block4_heading || content.block4_body) && (
           <section className="ab-band">
             <div className="ab-band__inner">
               {content.scripture && <p className="ab-band__scripture">{content.scripture}</p>}
               {content.scripture_reference && (
                 <p className="ab-band__ref">{content.scripture_reference}</p>
               )}
+              {content.block4_heading && (
+                <h2 className="ab-band__heading">{content.block4_heading}</h2>
+              )}
               {content.block4_body && <p className="ab-band__body">{content.block4_body}</p>}
+              {!content.block4_body && (
+                <p className="ab-band__body">
+                  Eagles&apos; Wings UK is a Christian ministry committed to biblical teaching, prayer for the peace of Jerusalem, building genuine friendships between Christians and the Jewish people, and leading journeys to the Holy Land.
+                </p>
+              )}
               <div className="ab-band__cta">
                 <Link href="/#reach-out" className="ab-btn ab-btn--light">
-                  Reach Out
+                  Get Involved
                 </Link>
                 <Link href="/what-we-do" className="ab-btn ab-btn--outline">
-                  What We Do
+                  Explore What We Do
                 </Link>
               </div>
             </div>
@@ -176,7 +202,7 @@ export default async function AboutPage() {
           margin: 0;
         }
         .ab-hero__title-em {
-          color: #7fa6ff;
+          color: #0038A8;
         }
 
         /* ── Intro line between hero and story ──────────────────── */
@@ -217,11 +243,24 @@ export default async function AboutPage() {
         }
 
         .ab-split__text {
+          position: relative;
+          overflow: hidden;
           display: flex;
           flex-direction: column;
           justify-content: center;
           padding: 3.25rem clamp(1.75rem, 4.5vw, 4.5rem);
           background: #ffffff;
+        }
+        .ab-split__watermark {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          width: clamp(220px, 28vw, 340px);
+          height: auto;
+          transform: translate(50%, -50%);
+          color: rgba(15, 23, 42, 0.055);
+          pointer-events: none;
+          z-index: 0;
         }
         .ab-split__label {
           display: flex;
@@ -241,17 +280,21 @@ export default async function AboutPage() {
           background: #0038A8;
         }
         .ab-split__heading {
+          position: relative;
+          z-index: 1;
           font-family: var(--font-primary), sans-serif;
-          font-size: clamp(1.6rem, 2.8vw, 2.45rem);
+          font-size: clamp(2.35rem, 4.2vw, 3.65rem);
           font-weight: 900;
           letter-spacing: 0.02em;
           text-transform: uppercase;
           line-height: 1.02;
           color: #0a0a0a;
-          margin: 0 0 1.1rem;
+          margin: 0 0 1.25rem;
           text-wrap: balance;
         }
         .ab-split__body {
+          position: relative;
+          z-index: 1;
           font-size: clamp(0.92rem, 1.1vw, 1rem);
           font-weight: 400;
           line-height: 1.7;
@@ -295,11 +338,21 @@ export default async function AboutPage() {
           color: rgba(255, 255, 255, 0.7);
           margin: 0 0 3.5rem;
         }
+        .ab-band__heading {
+          font-family: var(--font-primary), sans-serif;
+          font-size: clamp(1.35rem, 2.6vw, 2rem);
+          font-weight: 900;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: #ffffff;
+          margin: 0 0 1.25rem;
+        }
         .ab-band__body {
           font-size: clamp(0.98rem, 1.3vw, 1.08rem);
           font-weight: 300;
           line-height: 1.95;
           color: rgba(255, 255, 255, 0.85);
+          white-space: pre-line;
           margin: 0 0 3rem;
         }
         .ab-band__cta {
@@ -339,11 +392,12 @@ export default async function AboutPage() {
         /* ── Mobile: stack image above text ──────────────────────── */
         @media (max-width: 860px) {
           .ab-hero {
-            height: 70vh;
-            min-height: 440px;
+            height: 44vh;
+            min-height: 300px;
+            max-height: 380px;
           }
           .ab-hero__text {
-            padding: 0 1.25rem 2.25rem;
+            padding: 0 1.25rem 1.75rem;
           }
           .ab-intro {
             padding: 1.75rem 1.25rem 1.5rem;

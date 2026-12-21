@@ -69,11 +69,14 @@ export default function Navbar() {
           >
             <span
               className={[
-                "font-[family-name:var(--font-primary)] text-[0.88rem] sm:text-[1.15rem] min-[901px]:text-[1.7rem] font-[900] tracking-[0.08em] sm:tracking-[0.12em] uppercase leading-none whitespace-nowrap",
+                "font-[family-name:var(--font-primary)] font-[900] tracking-[0.08em] sm:tracking-[0.12em] uppercase leading-none whitespace-nowrap",
+                isHome
+                  ? "text-[1.08rem] sm:text-[1.35rem] min-[901px]:text-[2.15rem]"
+                  : "text-[0.88rem] sm:text-[1.15rem] min-[901px]:text-[1.7rem]",
                 "transition-[color,text-shadow] duration-[400ms]",
                 isDarkText
                   ? "text-black [text-shadow:none]"
-                  : "text-black min-[901px]:text-white [text-shadow:none] min-[901px]:[text-shadow:0_1px_3px_rgba(100,70,20,0.6),0_0_18px_rgba(243,207,114,0.5)]",
+                  : "text-black min-[901px]:text-white [text-shadow:0_1px_10px_rgba(255,255,255,0.65)] min-[901px]:[text-shadow:0_1px_10px_rgba(0,0,0,0.45),0_2px_22px_rgba(0,0,0,0.22)]",
               ].join(" ")}
             >
               Eagles Wings UK
@@ -82,7 +85,12 @@ export default function Navbar() {
 
           {/* Desktop nav links – hidden below 900 px */}
           <nav
-            className="hidden min-[901px]:flex items-center gap-0.5"
+            className={[
+              "hidden min-[901px]:flex items-center gap-0.5 transition-all duration-300",
+              isScrolled
+                ? ""
+                : "bg-[radial-gradient(closest-side,rgba(0,0,0,0.16),transparent)]",
+            ].join(" ")}
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map(({ label, href }) => (
@@ -95,7 +103,7 @@ export default function Navbar() {
                   "px-3 py-1.5 transition-[color,text-shadow] duration-300",
                   isScrolled
                     ? "text-black hover:text-black/70 [text-shadow:none]"
-                    : "text-white/90 hover:text-white [text-shadow:0_1px_4px_rgba(80,50,10,0.55)] hover:[text-shadow:0_0_12px_rgba(243,207,114,0.8)]",
+                    : "text-white/95 hover:text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5),0_0_18px_rgba(0,0,0,0.25)]",
                 ].join(" ")}
               >
                 {label}
@@ -123,9 +131,9 @@ export default function Navbar() {
                   ? "text-black border-black bg-transparent hover:bg-black hover:text-white"
                   : [
                     "text-black border-black bg-transparent hover:bg-black hover:text-white",
-                    "min-[901px]:text-white min-[901px]:border-white/65 min-[901px]:bg-white/[0.08] min-[901px]:backdrop-blur-sm",
-                    "min-[901px]:[text-shadow:0_1px_3px_rgba(80,50,10,0.5)]",
-                    "min-[901px]:hover:bg-white/[0.22] min-[901px]:hover:border-white/90 min-[901px]:hover:shadow-[0_0_16px_rgba(243,207,114,0.4)]",
+                    "min-[901px]:text-white min-[901px]:border-white/65 min-[901px]:bg-black/10 min-[901px]:backdrop-blur-[4px]",
+                    "min-[901px]:[text-shadow:0_1px_6px_rgba(0,0,0,0.45)]",
+                    "min-[901px]:hover:bg-white/[0.22] min-[901px]:hover:border-white/90",
                   ].join(" "),
               ].join(" ")}
             />
@@ -136,7 +144,7 @@ export default function Navbar() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="min-[901px]:hidden shrink-0 flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer"
+              className="min-[901px]:hidden shrink-0 flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer drop-shadow-[0_1px_4px_rgba(255,255,255,0.65)]"
             >
               {[0, 1, 2].map((i) => (
                 <span

@@ -11,25 +11,17 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-// Homepage hero: painting, holy-light scroll effect, and the About panel that fades in.
+// Homepage hero: photography, scroll fade into the About panel.
 // Moved out of app/page.tsx so the homepage itself can load sheet content on the server.
 
-const MOBILE_SRC = "/images/hero-2-mobile.png";
-const DESKTOP_SRC = "/images/hero-2-desktop.png";
+const MOBILE_SRC = "/images/new-landing-mobile.webp";
+const DESKTOP_SRC = "/images/new-landing-desktop.webp";
 const ACCENT = "#ffffff";
 
 // ── Timing & Focus Controls (0.0 = top of hero, 1.0 = scroll complete) ───
 // Adjust these values to control when the About section appears:
 const ABOUT_FADE_START = 0.68; // Scroll point where About starts fading in
 const ABOUT_FADE_END = 0.94;   // Scroll point where About reaches full opacity
-
-const ORBS = [
-  { x: 50, size: 90, travel: 95, grow: 1.6, blur: 8, alpha: 0.45, float: 8 },
-  { x: 64, size: 120, travel: 85, grow: 1.9, blur: 12, alpha: 0.35, float: 9 },
-  { x: 80, size: 280, travel: 50, grow: 2.8, blur: 32, alpha: 0.30, float: 16 },
-  { x: 88, size: 70, travel: 105, grow: 1.5, blur: 6, alpha: 0.50, float: 7 },
-  { x: 94, size: 110, travel: 90, grow: 1.8, blur: 10, alpha: 0.38, float: 10 },
-];
 
 export default function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -103,48 +95,25 @@ export default function HomeHero() {
     >
       <div className="hero__stage">
 
-        {/* ── Painting ─────────────────────────────────── */}
+        {/* ── Hero Photography ─────────────────────────── */}
         <picture>
           <source media="(min-width: 768px)" srcSet={DESKTOP_SRC} />
           <img
             className="hero__image"
             src={MOBILE_SRC}
-            alt="Jesus standing among listeners on a hillside above a lake, arms open"
+            alt="Worshippers gathered outdoors in prayer with hands raised"
             fetchPriority="high"
             decoding="async"
           />
         </picture>
 
-        {/* ── Light beam from top-right onto Jesus: subtle at rest, engulfs screen on scroll ── */}
-        <div className="hero__spot" aria-hidden="true" />
+        {/* ── Subtle contrast scrim for headline legibility ── */}
+        <div className="hero__scrim" aria-hidden="true" />
 
-        {/* ── Bokeh orbs ───────────────────────────────── */}
-        <div className="hero__bokeh" aria-hidden="true">
-          {ORBS.map((o, i) => (
-            <span
-              key={i}
-              className="hero__orb"
-              style={{
-                left: `${o.x}%`,
-                width: o.size,
-                height: o.size,
-                ["--travel" as string]: o.travel,
-                ["--grow" as string]: o.grow,
-                ["--alpha" as string]: o.alpha,
-                ["--blur" as string]: `${o.blur}px`,
-                ["--float" as string]: `${o.float}s`,
-                ["--delay" as string]: `${-i * 1.3}s`,
-              }}
-            >
-              <i />
-            </span>
-          ))}
-        </div>
-
-        {/* ── Parchment fill — covers everything at p=1 ── */}
+        {/* ── White fill — covers everything as About fades in ── */}
         <div className="hero__fill" aria-hidden="true" />
 
-        {/* ── About section component (fades in as light completes) ── */}
+        {/* ── About section component ──────────────────── */}
         <About />
 
         {/* ── Tagline — fades out as scroll begins ──────── */}
@@ -183,7 +152,7 @@ export default function HomeHero() {
           isolation: isolate;
         }
 
-        /* ── Painting ──────────────────────────────────────────────── */
+        /* ── Photography ───────────────────────────────────────────── */
         .hero__image {
           position: absolute;
           inset: 0;
@@ -196,97 +165,25 @@ export default function HomeHero() {
           will-change: transform;
         }
 
-        /* ── Light beam from top-right corner onto Jesus ───────────── */
-        /* --beam = direction (deg, clockwise from up) from the corner to Jesus. */
-        /* --w = beam half-width; it widens with scroll until the fill takes over. */
-        .hero {
-          --beam: 245deg;
-          --fx: 33%;
-          --fy: 56%;
-        }
-        @media (max-width: 767px) {
-          .hero { --beam: 200deg; --fx: 42%; --fy: 72%; }
-        }
-        .hero__spot {
-          --w: calc(12deg + var(--p) * 90deg);
-          position: absolute;
-          inset: 0;
-          background: conic-gradient(
-            from calc(var(--beam) - var(--w)) at 100% 0%,
-            transparent 0deg,
-            rgba(255, 224, 148, 0.24) calc(var(--w) * 0.5),
-            rgba(255, 236, 178, 0.62) var(--w),
-            rgba(255, 224, 148, 0.24) calc(var(--w) * 1.5),
-            transparent calc(var(--w) * 2),
-            transparent 360deg
-          );
-          -webkit-mask-image: radial-gradient(
-            circle calc(90vmax + var(--p) * 165vmax) at 100% 0%,
-            #000 0%, #000 58%, transparent 100%
-          );
-          mask-image: radial-gradient(
-            circle calc(90vmax + var(--p) * 165vmax) at 100% 0%,
-            #000 0%, #000 58%, transparent 100%
-          );
-          mix-blend-mode: screen;
-          opacity: calc(0.88 + var(--p) * 0.12);
-          pointer-events: none;
-        }
-        .hero__spot::after {
-          /* soft pool of light where the beam lands on Jesus */
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(
-            circle calc(14vmax + var(--p) * 120vmax) at var(--fx) var(--fy),
-            rgba(255, 226, 152, 0.44) 0%,
-            transparent 100%
-          );
-        }
-
-        /* ── Bokeh ─────────────────────────────────────────────────── */
-        .hero__bokeh {
+        /* ── Contrast scrim ────────────────────────────────────────── */
+        .hero__scrim {
           position: absolute;
           inset: 0;
           pointer-events: none;
-          mix-blend-mode: screen;
-          opacity: clamp(0, calc(var(--p) * 1.6), 1);
-        }
-        .hero__orb {
-          position: absolute;
-          top: 0;
-          margin-top: calc(var(--travel) * -0.5vh);
-          transform:
-            translate3d(0, calc(var(--p) * var(--travel) * 1vh), 0)
-            scale(calc(0.6 + var(--p) * var(--grow)));
-          will-change: transform;
-        }
-        .hero__orb i {
-          display: block;
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          background: radial-gradient(
-            circle,
-            rgba(255,255,255,calc(var(--alpha) + 0.25)) 0%,
-            rgba(255,255,255,var(--alpha)) 45%,
-            rgba(255,252,240,calc(var(--alpha) * 0.35)) 70%,
-            transparent 100%
+          background: linear-gradient(
+            to bottom,
+            rgba(10, 14, 24, 0.34) 0%,
+            rgba(10, 14, 24, 0.14) 28%,
+            transparent 52%
           );
-          filter: blur(var(--blur));
-          animation: hero-float var(--float) ease-in-out var(--delay) infinite alternate;
-        }
-        @keyframes hero-float {
-          from { transform: translate3d(-14px, -10px, 0); }
-          to   { transform: translate3d( 14px,  12px, 0); }
         }
 
-        /* ── Parchment fill ────────────────────────────────────────── */
+        /* ── White fill ────────────────────────────────────────────── */
         .hero__fill {
           position: absolute;
           inset: 0;
           background: var(--accent);
-          opacity: clamp(0, calc((var(--p) - 0.60) * 2.5), 1);
+          opacity: clamp(0, calc((var(--p) - 0.55) * 2.3), 1);
           will-change: opacity;
         }
 
@@ -298,10 +195,10 @@ export default function HomeHero() {
           pointer-events: none;
           display: flex;
           flex-direction: column;
-          align-items: flex-end;
-          justify-content: center;
-          text-align: right;
-          padding: 72px clamp(1rem, 2.2vw, 2.25rem) 14vh;
+          align-items: flex-start;
+          justify-content: flex-start;
+          text-align: left;
+          padding: clamp(7rem, 16vh, 10rem) clamp(1.5rem, 4vw, 4rem) 2rem;
           opacity: 1;
           transform: translateY(0);
           will-change: opacity, transform, visibility;
@@ -316,15 +213,13 @@ export default function HomeHero() {
         }
         .hero__tagline-l1 {
           font-family: var(--font-hero-display), Georgia, serif;
-          font-size: clamp(2rem, 4.4vw, 4.1rem);
+          font-size: clamp(2rem, 4.1vw, 3.85rem);
           font-weight: 800;
           line-height: 1.15;
           letter-spacing: 0.005em;
           white-space: nowrap;
           color: rgba(255, 255, 255, 0.98);
-          text-shadow:
-            0 2px 24px rgba(45, 25, 5, 0.6),
-            0 0 60px rgba(243, 207, 114, 0.28);
+          text-shadow: 0 2px 24px rgba(10, 14, 24, 0.55);
           margin: 0 0 0.35em;
         }
         .hero__mark {
@@ -336,20 +231,16 @@ export default function HomeHero() {
         }
         .hero__tagline-l2 {
           font-family: var(--font-manrope), sans-serif;
-          font-size: clamp(0.85rem, 1.35vw, 1.15rem);
+          font-size: clamp(0.85rem, 1.3vw, 1.12rem);
           font-weight: 600;
           line-height: 1.5;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.92);
-          text-shadow:
-            0 2px 20px rgba(45, 25, 5, 0.65),
-            0 0 36px rgba(243, 207, 114, 0.25);
+          color: rgba(255, 255, 255, 0.94);
+          text-shadow: 0 2px 20px rgba(10, 14, 24, 0.6);
           margin: 0;
         }
 
-        /* When light starts engulfing: instantly drop shadows and fade text out */
-        /* When light comes in: text and shadows disappear completely */
         .hero--engulfing .hero__tagline {
           opacity: 0 !important;
           visibility: hidden !important;
@@ -362,19 +253,26 @@ export default function HomeHero() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero__orb i  { animation: none; }
           .hero__tagline { animation: none; }
           .hero__image { transform: none; }
         }
         @media (max-width: 767px) {
-          .hero__orb { scale: 0.7; }
+          .hero__scrim {
+            background: linear-gradient(
+              to bottom,
+              rgba(10, 14, 24, 0.34) 0%,
+              rgba(10, 14, 24, 0.14) 28%,
+              transparent 52%
+            );
+          }
           .hero__tagline {
-            align-items: center;
-            text-align: center;
-            padding: 72px 1rem 16vh;
+            align-items: flex-start;
+            justify-content: flex-start;
+            text-align: left;
+            padding: clamp(6.75rem, 15vh, 9rem) 1.25rem 2rem;
           }
           .hero__tagline-l1 {
-            font-size: clamp(2.35rem, 10.2vw, 3.4rem);
+            font-size: clamp(2.15rem, 9.6vw, 3.2rem);
           }
           .hero__tagline-l2 {
             font-size: clamp(0.78rem, 3.2vw, 0.98rem);

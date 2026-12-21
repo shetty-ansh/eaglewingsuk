@@ -37,8 +37,8 @@ export default function About() {
       {/* ── Right Half (Laptop) / Bottom Half (Mobile): Frameless Image ── */}
       <div className="about__image-wrap">
         <img
-          src="/images/our-story-web.jpg"
-          alt="A leader teaches a seated group on the Mount of Olives with the Old City of Jerusalem behind them"
+          src="/images/landing-2.webp"
+          alt="A speaker facing and addressing a gathered crowd"
           className="about__image"
           loading="lazy"
         />
