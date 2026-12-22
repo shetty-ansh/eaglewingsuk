@@ -10,13 +10,13 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Israel for Church Leaders | Eagle\u2019s Wings UK",
+  title: "Israel for Church Leaders | Eagles’ Wings UK",
   description:
-    "A curated Holy Land pilgrimage for pastors and elders — itineraries shaped around leadership renewal, prophetic sites, and unhurried time in the Word.",
+    "A curated Holy Land pilgrimage for pastors and elders, itineraries shaped around leadership renewal, prophetic sites, and unhurried time in the Word.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from "visit_israel_church_leaders" tab of the Google Sheet
+// CONTENT - loaded from "visit_israel_church_leaders" tab of the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -76,7 +76,7 @@ const DEFAULTS = {
   testimonies_title: "Pastors who returned",
   testimonies_title_accent: "changed",
   practical_when_label: "When",
-  practical_when_value: "Annual trip — dates shared upon enquiry",
+  practical_when_value: "Annual trip: dates shared upon enquiry",
   practical_group_label: "Group size",
   practical_group_value: "Small groups (max 20) for a personal experience",
   practical_cost_label: "Cost",
@@ -211,7 +211,7 @@ export default async function ChurchLeadersPage() {
             <ul className="cl-includes__list">
               {includes.map((item) => (
                 <li key={item} className="cl-includes__item">
-                  <span className="cl-includes__check" aria-hidden="true">—</span>
+                  <span className="cl-includes__check" aria-hidden="true">✓</span>
                   {item}
                 </li>
               ))}

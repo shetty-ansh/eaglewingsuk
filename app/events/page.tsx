@@ -1,17 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
 import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
-  title: "Events | Eagle’s Wings UK",
+  title: "Events | Eagles’ Wings UK",
   description:
-    "Upcoming events, retreats, and gatherings from Eagle’s Wings UK — equipping and encouraging church leaders.",
+    "Upcoming events, retreats, and gatherings from Eagles’ Wings UK: equipping and encouraging church leaders.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from the "events" tab of the Google Sheet (key | value):
+// CONTENT - loaded from the "events" tab of the Google Sheet (key | value):
 //   page text + numbered events (event1_title, event1_date, …)
 //             + numbered past-gathering photos (gallery1_image_url, gallery1_caption, …)
 // The defaults below are used if a tab can't be read or a cell is left blank.
@@ -29,7 +28,7 @@ const DEFAULTS = {
   gallery_empty_message: "Photos from previous gatherings will appear here soon.",
   cta_heading: "Can’t find what you’re looking for?",
   cta_body:
-    "Reach out to us directly — we’d love to hear from you and help you find the right gathering, retreat, or connection.",
+    "Reach out to us directly, we’d love to hear from you and help you find the right gathering, retreat, or connection.",
   cta_primary_label: "Reach Out",
   cta_primary_href: "/#reach-out",
   cta_ghost_label: "What We Do",
@@ -88,7 +87,6 @@ export default async function EventsPage() {
 
   return (
     <>
-      <SubtleDitherBg />
       <main className="ev-page">
 
         {/* ── Page Header ───────────────────────────────────────── */}
@@ -97,17 +95,7 @@ export default async function EventsPage() {
             {content.title}{" "}
             <span className="ev-header__title-em">{content.title_accent}</span>
           </h1>
-          <p className="ev-header__subtitle">
-            {content.subtitle_highlight && content.subtitle.includes(content.subtitle_highlight) ? (
-              <>
-                {content.subtitle.split(content.subtitle_highlight)[0]}
-                <mark className="ev-mark">{content.subtitle_highlight}</mark>
-                {content.subtitle.split(content.subtitle_highlight).slice(1).join(content.subtitle_highlight)}
-              </>
-            ) : (
-              <mark className="ev-mark">{content.subtitle}</mark>
-            )}
-          </p>
+          <p className="ev-header__subtitle">{content.subtitle}</p>
         </div>
 
         {/* ── Upcoming events: compact timeline ─────────────────── */}
@@ -173,15 +161,13 @@ export default async function EventsPage() {
                 <figure key={`${g.image_url}-${i}`} className="ev-gallery__item">
                   <img
                     src={normaliseImageUrl(g.image_url)}
-                    alt={g.caption || "Photo from a previous Eagle’s Wings gathering"}
+                    alt={g.caption || "Photo from a previous Eagles’ Wings gathering"}
                     className="ev-gallery__img"
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
                   {g.caption && (
-                    <figcaption className="ev-gallery__caption">
-                      <mark className="ev-mark">{g.caption}</mark>
-                    </figcaption>
+                    <figcaption className="ev-gallery__caption">{g.caption}</figcaption>
                   )}
                 </figure>
               ))}
@@ -221,7 +207,7 @@ export default async function EventsPage() {
         .ev-page {
           position: relative;
           z-index: 1;
-          background: transparent;
+          background: #ffffff;
           min-height: 100vh;
           padding-top: 72px;
         }
@@ -289,7 +275,7 @@ export default async function EventsPage() {
         }
 
         /* ═══════════════════════════════════════════════════════════
-           UPCOMING — vertical stack of rectangular cards
+           UPCOMING - vertical stack of rectangular cards
         ═══════════════════════════════════════════════════════════ */
         .ev-upcoming {
           max-width: 1060px;
@@ -307,7 +293,7 @@ export default async function EventsPage() {
 
 
         /* ═══════════════════════════════════════════════════════════
-           TIMELINE — compact cards along a vertical line
+           TIMELINE - compact cards along a vertical line
         ═══════════════════════════════════════════════════════════ */
         .ev-tl {
           position: relative;
@@ -459,7 +445,7 @@ export default async function EventsPage() {
         }
 
         /* ═══════════════════════════════════════════════════════════
-           GALLERY — previous events, shows scale
+           GALLERY - previous events, shows scale
         ═══════════════════════════════════════════════════════════ */
         .ev-gallery {
           max-width: 1200px;
@@ -489,17 +475,9 @@ export default async function EventsPage() {
           color: #555555;
           margin-top: 0.65rem;
         }
-        .ev-mark {
-          color: inherit;
-          font-weight: 600;
-          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
-          padding: 0 0.1em;
-          -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
-        }
 
         /* ═══════════════════════════════════════════════════════════
-           CTA BAND — echoes the About page Block 4
+           CTA BAND - echoes the About page Block 4
         ═══════════════════════════════════════════════════════════ */
         .ev-cta {
           background: #0038A8;
@@ -582,7 +560,7 @@ export default async function EventsPage() {
         }
 
         /* ═══════════════════════════════════════════════════════════
-           MOBILE — cards stack image above text
+           MOBILE - cards stack image above text
         ═══════════════════════════════════════════════════════════ */
         @media (max-width: 580px) {
           .ev-header {

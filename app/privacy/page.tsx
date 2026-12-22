@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Eagles' Wings UK",
+  title: "Privacy Policy | Eagles’ Wings UK",
   description:
-    "How Eagles' Wings UK collects, uses, shares, and protects your personal information.",
+    "How Eagles’ Wings UK collects, uses, shares, and protects your personal information.",
 };
 
 export default function PrivacyPage() {
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
           <section className="legal-section">
             <h2 className="legal-heading">Who we are</h2>
             <p className="legal-para">
-              Eagles&apos; Wings UK is the British expression of Eagles&apos; Wings, a Christian ministry based in the United States. Until a separate UK organisation is registered, the website is operated by Eagles&apos; Wings (Eagles Wings International Inc., a registered 501(c)(3) non-profit, EIN 16-1462696), P.O. Box 450, Clarence, NY 14031, USA. Eagles&apos; Wings is the controller of the personal information described here. You can contact us about anything in this policy at{" "}
+              Eagles’ Wings UK is the British expression of Eagles’ Wings, a Christian ministry based in the United States. Until a separate UK organisation is registered, the website is operated by Eagles’ Wings (Eagles Wings International Inc., a registered 501(c)(3) non-profit, EIN 16-1462696), P.O. Box 450, Clarence, NY 14031, USA. Eagles’ Wings is the controller of the personal information described here. You can contact us about anything in this policy at{" "}
               <a href="mailto:momoniyi@eagleswings.org" className="legal-link">
                 momoniyi@eagleswings.org
               </a>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           <section className="legal-section">
             <h2 className="legal-heading">Where your information is kept</h2>
             <p className="legal-para">
-              Eagles&apos; Wings is based in the United States, and some of our service providers are too, so your information will be stored and used outside the UK. Where that happens we rely on the safeguards UK data protection law requires.
+              Eagles’ Wings is based in the United States, and some of our service providers are too, so your information will be stored and used outside the UK. Where that happens we rely on the safeguards UK data protection law requires.
             </p>
           </section>
 

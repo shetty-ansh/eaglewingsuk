@@ -9,27 +9,27 @@ gallery_heading,Previous Gatherings
 gallery_subtitle,A glimpse of the people and places we have gathered.
 gallery_empty_message,Photos from previous gatherings will appear here soon.
 cta_heading,Can’t find what you’re looking for?
-cta_body,"Reach out to us directly — we’d love to hear from you and help you find the right gathering, retreat, or connection."
+cta_body,"Reach out to us directly, we’d love to hear from you and help you find the right gathering, retreat, or connection."
 cta_primary_label,Reach Out
 cta_primary_href,/#reach-out
 cta_ghost_label,What We Do
 cta_ghost_href,/what-we-do
-event1_title,
-event1_date,
-event1_time,
-event1_location,
-event1_description,
-event1_image_url,
-event1_button_label,
-event1_button_url,
-event2_title,
-event2_date,
-event2_time,
-event2_location,
-event2_description,
-event2_image_url,
-event2_button_label,
-event2_button_url,
+event1_title,Solidarity Sunday
+event1_date,"Sun, 04-10-2026"
+event1_time,10:30
+event1_location,"Churches across the UK"
+event1_description,"A Sunday of prayer and solidarity with Israel and the Jewish community, hosted in partnership with local churches across the UK."
+event1_image_url,/images/woman-praying-hands-raised-web.jpg
+event1_button_label,Register
+event1_button_url,https://lu.ma/solidarity-sunday
+event2_title,Israel & Palestine: Prayer & Understanding
+event2_date,"Thu, 15-10-2026"
+event2_time,19:00
+event2_location,"London & Online"
+event2_description,"An evening of listening, biblical reflection, and prayer for peace in Jerusalem and all who call the land home."
+event2_image_url,/images/our-story-web.jpg
+event2_button_label,RSVP on Luma
+event2_button_url,https://lu.ma/israel-palestine
 gallery1_image_url,/images/visit-leaders-web.jpg
 gallery1_caption,Praying together at the Western Wall
 gallery2_image_url,/images/visit-leaders2-web.jpg

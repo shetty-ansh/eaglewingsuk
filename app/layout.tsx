@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Eagles Wings UK",
-  description: "Eagles Wings UK",
+  title: "Eagles’ Wings UK",
+  description: "Eagles’ Wings UK",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

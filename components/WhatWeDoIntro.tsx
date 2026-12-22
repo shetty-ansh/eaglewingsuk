@@ -2,7 +2,7 @@ import Link from "next/link";
 import WhatWeDoCards, { type ServiceCard } from "@/components/WhatWeDoCards";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PAGE HEADER CONTENT — replace with spreadsheet fetch later
+// PAGE HEADER CONTENT - replace with spreadsheet fetch later
 // ─────────────────────────────────────────────────────────────────────────────
 const PAGE_HEADER = {
   eyebrow: "Ministry & Services",
@@ -12,7 +12,7 @@ const PAGE_HEADER = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CARDS — replace with spreadsheet fetch later
+// CARDS - replace with spreadsheet fetch later
 // Each card maps to one row in your spreadsheet:
 //   id | heading | body | imageUrl (optional) | linkHref (optional)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -20,7 +20,7 @@ const CARDS: ServiceCard[] = [
   {
     id: "01",
     heading: "Personal Consultation",
-    body: "Unhurried, one-to-one sessions in complete confidence. We listen, pray, and walk alongside you through every demanding season of pastoral ministry — with no agenda other than your renewal in Christ.",
+    body: "Unhurried, one-to-one sessions in complete confidence. We listen, pray, and walk alongside you through every demanding season of pastoral ministry, with no agenda other than your renewal in Christ.",
     imageUrl:
       "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=720&h=480&fit=crop&crop=center",
     linkHref: "/#reach-out",
@@ -34,19 +34,19 @@ const CARDS: ServiceCard[] = [
   {
     id: "03",
     heading: "Vision Renewal",
-    body: "Helping ministers lift their gaze above the daily grind and reconnect with the God-given vision for their church, their community, and their own calling — renewed from the inside out.",
+    body: "Helping ministers lift their gaze above the daily grind and reconnect with the God-given vision for their church, their community, and their own calling, renewed from the inside out.",
     linkHref: "/#reach-out",
   },
   {
     id: "04",
     heading: "Prayer & Intercession",
-    body: "We commit to pray with and for every leader we serve. This is not a formality — it is the foundation of everything. We bring your church, your family, and your burdens before the Lord in persistent intercession.",
+    body: "We commit to pray with and for every leader we serve. This is not a formality, it is the foundation of everything. We bring your church, your family, and your burdens before the Lord in persistent intercession.",
     linkHref: "/#reach-out",
   },
   {
     id: "05",
     heading: "Ministry Rest & Retreat",
-    body: "Practical help in creating intentional seasons of rest, reflection, and spiritual retreat — equipping leaders to step back, breathe, and return to ministry refreshed and anchored in God's strength.",
+    body: "Practical help in creating intentional seasons of rest, reflection, and spiritual retreat, equipping leaders to step back, breathe, and return to ministry refreshed and anchored in God's strength.",
     linkHref: "/#reach-out",
   },
 ];
@@ -87,7 +87,7 @@ export default function WhatWeDoIntro({
             </Link>
           </div>
 
-          {/* Right column — horizontally scrollable cards */}
+          {/* Right column - horizontally scrollable cards */}
           <div className="wwd-hero__right">
             <WhatWeDoCards cards={cards} />
           </div>
@@ -199,7 +199,7 @@ const wwdHeroStyles = `
         }
 
 
-        /* Mobile — hero collapses to one column */
+        /* Mobile - hero collapses to one column */
         @media (max-width: 900px) {
           .wwd-hero { grid-template-columns: 1fr; min-height: unset; }
           .wwd-hero__left {

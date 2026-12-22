@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "The God Who Keeps His Word | Eagle's Wings UK",
+  title: "The God Who Keeps His Word | Eagles’ Wings UK",
   description:
-    "Why covenant is the thread that holds the Bible together, and what it means for the land and its people. By Mike Omoniyi, Director, Eagles' Wings UK.",
+    "Why covenant is the thread that holds the Bible together, and what it means for the land and its people. By Mike Omoniyi, Director, Eagles’ Wings.",
 };
 
 // Project photos (web-sized copies in public/images/)
@@ -42,7 +42,7 @@ export default function CovenantPage() {
             <strong>the land and its people</strong>.
           </p>
           <p className="cv-body__byline">
-            By Mike Omoniyi, Director, Eagles&apos; Wings UK
+            By Mike Omoniyi, Director, Eagles’ Wings
           </p>
 
           <p className="cv-body__para cv-dropcap">
@@ -97,7 +97,7 @@ export default function CovenantPage() {
         <figure className="cv-band">
           <img
             src={SYNAGOGUE_IMG}
-            alt="A visitor wearing an Eagles' Wings cap rests a hand on the ancient stones of the Western Wall"
+            alt="A visitor wearing an Eagles’ Wings cap rests a hand on the ancient stones of the Western Wall"
             className="cv-band__img"
             style={{ objectPosition: "50% 45%" }}
           />
@@ -170,7 +170,7 @@ export default function CovenantPage() {
             It does ask us to turn up. Christian England has a long record of contempt towards Jewish people, from the massacre at York in 1190 to the expulsion of 1290, and that record cannot be answered with polite indifference. What answers it is <strong>philosemitism</strong> in the plainest sense: a settled, practical love for the Jewish people, shown in <strong>friendship, shared tables, honest conversation and standing beside them when it costs something.</strong>
           </p>
           <p className="cv-body__para">
-            That is what Eagles&apos; Wings UK exists to encourage. There is a special relationship between Christians and Jews because the same God made promises that hold us both.
+            That is what Eagles’ Wings exists to encourage. There is a special relationship between Christians and Jews because the same God made promises that hold us both.
           </p>
 
           <div className="cv-closing">

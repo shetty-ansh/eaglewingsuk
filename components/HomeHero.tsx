@@ -110,13 +110,13 @@ export default function HomeHero() {
         {/* ── Subtle contrast scrim for headline legibility ── */}
         <div className="hero__scrim" aria-hidden="true" />
 
-        {/* ── White fill — covers everything as About fades in ── */}
+        {/* ── White fill - covers everything as About fades in ── */}
         <div className="hero__fill" aria-hidden="true" />
 
         {/* ── About section component ──────────────────── */}
         <About />
 
-        {/* ── Tagline — fades out as scroll begins ──────── */}
+        {/* ── Tagline - fades out as scroll begins ──────── */}
         <div className="hero__tagline" aria-label="Tagline">
           <p className="hero__tagline-l1">
             <span className="hidden md:inline">Encounter the God of the Bible</span>

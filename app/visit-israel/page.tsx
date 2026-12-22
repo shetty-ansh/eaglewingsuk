@@ -9,13 +9,13 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Visit Israel | Eagle\u2019s Wings UK",
+  title: "Visit Israel | Eagles’ Wings UK",
   description:
-    "Walk where Jesus walked. Eagle\u2019s Wings UK leads transformative pilgrimages to the Holy Land for church leaders and young adults.",
+    "Walk where Jesus walked. Eagles’ Wings UK leads transformative pilgrimages to the Holy Land for church leaders and young adults.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — hardcoded on this page.
+// CONTENT - hardcoded on this page.
 // Recruiting status pills are loaded from "visit_israel_church_leaders" and
 // "visit_israel_young_adults", and testimonies from the shared "testaments" tab.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -69,6 +69,8 @@ export default async function VisitIsraelPage() {
       title: c.route1_title,
       body: c.route1_body,
       cta: c.route1_cta,
+      image: "/images/DSC00738.jpg",
+      imageAlt: "Church leaders walking through the ancient stone ruins in Israel",
       recruiting: parseStatus(clSheet),
     },
     {
@@ -78,6 +80,8 @@ export default async function VisitIsraelPage() {
       title: c.route2_title,
       body: c.route2_body,
       cta: c.route2_cta,
+      image: "/images/IMG_8697.jpg",
+      imageAlt: "Young adults worshipping with hands raised on a boat on the Sea of Galilee",
       recruiting: parseStatus(yaSheet),
     },
   ];
@@ -115,7 +119,7 @@ export default async function VisitIsraelPage() {
               {c.hero_events_cta} &rarr;
             </Link>
           </div>
-          {/* Hero image — full bleed right panel */}
+          {/* Hero image - full bleed right panel */}
           <div className="vi-hero__img-panel">
             <Image
               src={normaliseImageUrl(c.hero_image)}
@@ -151,21 +155,31 @@ export default async function VisitIsraelPage() {
           <div className="vi-routes__grid">
             {routes.map((r) => (
               <Link key={r.id} href={r.href} className="vi-route-card">
-                <div className="vi-route-card__top">
-                  <span className="vi-route-card__eyebrow">{r.eyebrow}</span>
-                  {r.recruiting !== null && (
-                    <span className={`vi-route-status ${r.recruiting ? "" : "vi-route-status--closed"}`}>
-                      <span className="vi-route-status__dot" aria-hidden="true" />
-                      {r.recruiting ? "Recruiting Now" : "Recruitment Closed"}
-                    </span>
-                  )}
+                <div className="vi-route-card__media">
+                  <img
+                    src={r.image}
+                    alt={r.imageAlt}
+                    className="vi-route-card__img"
+                    loading="lazy"
+                  />
                 </div>
-                <h2 className="vi-route-card__title">{r.title}</h2>
-                <span className="vi-route-card__rule" aria-hidden="true" />
-                <p className="vi-route-card__body">{r.body}</p>
-                <span className="vi-route-card__cta">
-                  {r.cta} <span aria-hidden="true">↗</span>
-                </span>
+                <div className="vi-route-card__content">
+                  <div className="vi-route-card__top">
+                    <span className="vi-route-card__eyebrow">{r.eyebrow}</span>
+                    {r.recruiting !== null && (
+                      <span className={`vi-route-status ${r.recruiting ? "" : "vi-route-status--closed"}`}>
+                        <span className="vi-route-status__dot" aria-hidden="true" />
+                        {r.recruiting ? "Recruiting Now" : "Recruitment Closed"}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="vi-route-card__title">{r.title}</h2>
+                  <span className="vi-route-card__rule" aria-hidden="true" />
+                  <p className="vi-route-card__body">{r.body}</p>
+                  <span className="vi-route-card__cta">
+                    {r.cta} <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -186,7 +200,7 @@ export default async function VisitIsraelPage() {
         }
 
         /* ═══════════════════════════════════════════════════════════
-           HERO — split: text left / photo right
+           HERO - split: text left / photo right
         ═══════════════════════════════════════════════════════════ */
         .vi-hero {
           display: grid;
@@ -382,14 +396,37 @@ export default async function VisitIsraelPage() {
         .vi-route-card {
           display: flex;
           flex-direction: column;
-          min-height: 260px;
-          padding: 2.5rem 2.5rem;
           border-right: 1px solid rgba(0, 56, 168, 0.14);
           border-bottom: 1px solid rgba(0, 56, 168, 0.14);
           border-radius: 0;
           text-decoration: none;
           background: #ffffff;
+          overflow: hidden;
           transition: background 0.2s;
+        }
+        .vi-route-card__media {
+          position: relative;
+          width: 100%;
+          height: 230px;
+          overflow: hidden;
+          background: #e8ecf5;
+        }
+        .vi-route-card__img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 25%;
+          display: block;
+          transition: transform 0.6s ease;
+        }
+        .vi-route-card:hover .vi-route-card__img {
+          transform: scale(1.03);
+        }
+        .vi-route-card__content {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          padding: 2rem 2.5rem 2.25rem;
         }
         .vi-route-card:last-child {
           border-right: none;

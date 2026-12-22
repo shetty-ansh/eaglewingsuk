@@ -2,17 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { TestimonialCarousel, type Testimonial } from "@/components/ui/profile-card-testimonial-carousel";
-import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
 import { loadSheetKeyValues, loadSheetRows, normaliseImageUrl, withDefaults } from "@/lib/sheets";
 
 export const metadata: Metadata = {
-  title: "What We Do | Eagle's Wings UK",
+  title: "What We Do | Eagles’ Wings UK",
   description:
-    "How Eagle's Wings UK walks alongside church leaders: personal consultation, team support, prayer, and vision renewal.",
+    "How Eagles’ Wings UK walks alongside church leaders: personal consultation, team support, prayer, and vision renewal.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from the "what_we_do" tab of the Google Sheet (key | value).
+// CONTENT - loaded from the "what_we_do" tab of the Google Sheet (key | value).
 // Four activities, each a large photo with one short line. Defaults are used if a
 // cell is blank or the sheet can't be read.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -81,7 +80,6 @@ export default async function WhatWeDoPage() {
 
   return (
     <>
-      <SubtleDitherBg />
       <main className="wwd-page">
 
         {/* ── Header ─────────────────────────────────────────── */}
@@ -143,7 +141,7 @@ export default async function WhatWeDoPage() {
         .wwd-page {
           position: relative;
           z-index: 1;
-          background: transparent;
+          background: #ffffff;
           color: #0a0a0a;
           min-height: 100vh;
           padding-top: 72px;

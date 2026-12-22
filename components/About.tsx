@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function About() {
   return (
-    <div className="hero__about" id="about" aria-label="About Eagles Wings UK">
+    <div className="hero__about" id="about" aria-label="About Eagles’ Wings UK">
       {/* ── Left Half (Laptop) / Top Half (Mobile): Text ── */}
       <div className="about__text-wrap">
         <div className="about__content">

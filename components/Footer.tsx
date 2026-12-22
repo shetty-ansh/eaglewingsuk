@@ -23,8 +23,8 @@ export default function Footer() {
         {/* Main Row */}
         <div className="footer__main">
           {/* Logo */}
-          <Link href="/" className="footer__logo" aria-label="Eagles Wings UK — home">
-            <span className="footer__logo-text">Eagles Wings UK</span>
+          <Link href="/" className="footer__logo" aria-label="Eagles’ Wings UK, home">
+            <span className="footer__logo-text">Eagles’ Wings UK</span>
           </Link>
 
           {/* Navigation Links */}
@@ -57,7 +57,7 @@ export default function Footer() {
         {/* Bottom Metadata Bar */}
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © 2026 Eagle&apos;s Wings UK. All rights reserved.
+            © 2026 Eagles’ Wings UK. All rights reserved.
           </p>
 
           <div className="footer__meta">
@@ -70,7 +70,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="footer__meta-link"
-              aria-label="Eagle's Wings UK on Instagram"
+              aria-label="Eagles’ Wings UK on Instagram"
             >
               Instagram
             </a>

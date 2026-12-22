@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TYPES — mirrors the shape you'll receive from your spreadsheet later
+// TYPES - mirrors the shape you'll receive from your spreadsheet later
 // ─────────────────────────────────────────────────────────────────────────────
 export interface ServiceCard {
   id: string;        // e.g. "01"

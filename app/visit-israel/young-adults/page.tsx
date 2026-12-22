@@ -10,13 +10,13 @@ import {
 } from "@/components/ui/profile-card-testimonial-carousel";
 
 export const metadata: Metadata = {
-  title: "Israel for Young Adults | Eagle\u2019s Wings UK",
+  title: "Israel for Young Adults | Eagles’ Wings UK",
   description:
-    "A Holy Land pilgrimage for young adults — immersive, affordable, and shaped to anchor the next generation in the unchanging story of Jesus.",
+    "A Holy Land pilgrimage for young adults, immersive, affordable, and shaped to anchor the next generation in the unchanging story of Jesus.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from "visit_israel_young_adults" tab of the Google Sheet
+// CONTENT - loaded from "visit_israel_young_adults" tab of the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DEFAULTS = {
@@ -55,7 +55,7 @@ const DEFAULTS = {
   gallery3_image: "/images/visit-youth4-web.jpg",
   gallery3_alt: "Two men embrace in the Jordan River after their baptism",
   gallery4_image: "/images/visit-youth-1-web.jpg",
-  gallery4_alt: "A young traveller in an Eagle's Wings shirt, eyes closed in prayer",
+  gallery4_alt: "A young traveller in an Eagles’ Wings shirt, eyes closed in prayer",
   gallery5_image: "/images/visit-israel1-web.jpg",
   gallery5_alt: "Young pilgrims gathered together inside an ancient stone tomb",
   gallery6_image: "/images/visit-youth2-web.jpg",
@@ -74,7 +74,7 @@ const DEFAULTS = {
   testimonies_title: "Young adults who",
   testimonies_title_accent: "found Him",
   practical_when_label: "When",
-  practical_when_value: "Annual trip — dates shared upon enquiry",
+  practical_when_value: "Annual trip: dates shared upon enquiry",
   practical_group_label: "Group size",
   practical_group_value: "Small groups (max 20) for a personal experience",
   practical_cost_label: "Cost",
@@ -211,7 +211,7 @@ export default async function YoungAdultsPage() {
             <ul className="ya-includes__list">
               {includes.map((item) => (
                 <li key={item} className="ya-includes__item">
-                  <span className="ya-includes__check" aria-hidden="true">—</span>
+                  <span className="ya-includes__check" aria-hidden="true">✓</span>
                   {item}
                 </li>
               ))}
@@ -270,7 +270,7 @@ export default async function YoungAdultsPage() {
           padding-top: 72px;
         }
 
-        /* ── Hero — image left, text right ── */
+        /* ── Hero - image left, text right ── */
         .ya-hero {
           display: grid;
           grid-template-columns: 1fr 1fr;

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DATA — supplied strictly from the Google Sheet
+// DATA - supplied strictly from the Google Sheet
 // ─────────────────────────────────────────────────────────────────────────────
 export interface Testimonial {
   name: string;
@@ -97,7 +97,7 @@ export function TestimonialCarousel({
           </AnimatePresence>
         </div>
 
-        {/* Card — overlaps photo on the right */}
+        {/* Card - overlaps photo on the right */}
         <div className="bg-white border border-[rgba(0,56,168,0.14)] shadow-[0_8px_40px_-12px_rgba(0,56,168,0.18)] p-8 ml-[-64px] z-10 max-w-xl flex-1">
           <AnimatePresence mode="wait">
             <motion.div

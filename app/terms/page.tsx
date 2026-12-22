@@ -3,9 +3,9 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Eagle's Wings  UK",
+  title: "Terms & Conditions | Eagles’ Wings UK",
   description:
-    "Terms and conditions for donations and use of the Eagle's Wings  UK website and services.",
+    "Terms and conditions for donations and use of the Eagles’ Wings UK website and services.",
 };
 
 export default function TermsPage() {
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <>
       <main className="legal-page">
         <header className="legal-header">
-          <p className="legal-header__eyebrow">Eagle&apos;s Wings  UK</p>
+          <p className="legal-header__eyebrow">Eagles’ Wings UK</p>
           <h1 className="legal-header__title">
             Terms &amp; <span className="legal-header__accent">Conditions</span>
           </h1>
@@ -23,15 +23,15 @@ export default function TermsPage() {
           <section className="legal-section">
             <h2 className="legal-heading">Terms and Conditions of Donations</h2>
             <p className="legal-para">
-              All contributions to Eagle&apos;s Wings  UK are applied toward our charitable and ministry purposes, in accordance with applicable law.
+              All contributions to Eagles’ Wings are applied toward our charitable and ministry purposes, in accordance with applicable law.
             </p>
             <p className="legal-para">
-              The Board of Directors of Eagle&apos;s Wings reserves the right to distribute funds as needed to further our charitable objectives.
+              The Board of Directors of Eagles’ Wings reserves the right to distribute funds as needed to further our charitable objectives.
             </p>
             <p className="legal-para">
               If you have any questions about a donation, please email{" "}
-              <a href="mailto:contact@eagleswingsministries.org.uk" className="legal-link">
-                contact@eagleswingsministries.org.uk
+              <a href="mailto:contact@eagleswings.org.uk" className="legal-link">
+                contact@eagleswings.org.uk
               </a>
               . Thank you for your generosity.
             </p>
@@ -40,14 +40,14 @@ export default function TermsPage() {
           <section className="legal-section">
             <h2 className="legal-heading">Use of Website &amp; Services</h2>
             <p className="legal-para">
-              By accessing or using this website and any related resources, events, or communications provided by Eagle&apos;s Wings  UK (&ldquo;Services&rdquo;), you agree to use them lawfully and respectfully, and not to disrupt, misuse, or attempt unauthorised access to our systems.
+              By accessing or using this website and any related resources, events, or communications provided by Eagles’ Wings (&ldquo;Services&rdquo;), you agree to use them lawfully and respectfully, and not to disrupt, misuse, or attempt unauthorised access to our systems.
             </p>
           </section>
 
           <section className="legal-section">
             <h2 className="legal-heading">Intellectual Property</h2>
             <p className="legal-para">
-              Unless otherwise stated, all written content, photography, videos, and materials published on this site belong to Eagle&apos;s Wings UK or its licensors. You may view and share links for personal, non-commercial, or ministry-encouragement purposes, provided proper attribution is given.
+              Unless otherwise stated, all written content, photography, videos, and materials published on this site belong to Eagles’ Wings or its licensors. You may view and share links for personal, non-commercial, or ministry-encouragement purposes, provided proper attribution is given.
             </p>
           </section>
 
@@ -72,7 +72,7 @@ export default function TermsPage() {
           <section className="legal-section">
             <h2 className="legal-heading">Limitation of Liability</h2>
             <p className="legal-para">
-              Our website and materials are provided on an &ldquo;as is&rdquo; basis for general information and ministry engagement. To the fullest extent permitted by law, Eagle&apos;s Wings  UK is not liable for any indirect or consequential loss arising from use of this website.
+              Our website and materials are provided on an &ldquo;as is&rdquo; basis for general information and ministry engagement. To the fullest extent permitted by law, Eagles’ Wings is not liable for any indirect or consequential loss arising from use of this website.
             </p>
           </section>
 
@@ -80,8 +80,8 @@ export default function TermsPage() {
             <h2 className="legal-heading">Changes to These Terms</h2>
             <p className="legal-para">
               We may update these terms and conditions from time to time. Continued use of the website following any changes constitutes acceptance of the updated terms. For any enquiries, contact{" "}
-              <a href="mailto:contact@eagleswingsministries.org.uk" className="legal-link">
-                contact@eagleswingsministries.org.uk
+              <a href="mailto:contact@eagleswings.org.uk" className="legal-link">
+                contact@eagleswings.org.uk
               </a>
               .
             </p>

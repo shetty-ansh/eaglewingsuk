@@ -22,7 +22,7 @@ export default function CovenantPreview() {
             The God Who Keeps His Word
           </h2>
           <p className="cp__byline">
-            By Mike Omoniyi, Director, Eagles&apos; Wings UK
+            By Mike Omoniyi, Director, Eagles’ Wings
           </p>
           <p className="cp__teaser">
             What does it mean to trust a God who keeps His promises? Read Mike

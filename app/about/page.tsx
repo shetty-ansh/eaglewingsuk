@@ -4,13 +4,13 @@ import Footer from "@/components/Footer";
 import { loadSheetKeyValues, normaliseImageUrl } from "@/lib/sheets";
 
 export const metadata: Metadata = {
-  title: "About | Eagle's Wings UK",
+  title: "About | Eagles’ Wings UK",
   description:
-    "Eagle's Wings UK — encouraging and equipping church leaders with renewed strength, rooted in Isaiah 40:31.",
+    "Eagles’ Wings UK: encouraging and equipping church leaders with renewed strength, rooted in Isaiah 40:31.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded strictly from the "about" tab of the Google Sheet (key | value).
+// CONTENT - loaded strictly from the "about" tab of the Google Sheet (key | value).
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Each story block alternates image and text sides. Labels are fixed layout text.
@@ -39,7 +39,7 @@ export default async function AboutPage() {
           )}
           <div className="ab-hero__shade" aria-hidden="true" />
           <div className="ab-hero__text">
-            <p className="ab-hero__eyebrow">EAGLES WINGS UK</p>
+            <p className="ab-hero__eyebrow">EAGLES’ WINGS UK</p>
             <h1 className="ab-hero__title">
               ABOUT <span className="ab-hero__title-em">US</span>
             </h1>
@@ -103,33 +103,28 @@ export default async function AboutPage() {
         })}
 
         {/* ── Scripture band ─────────────────────────────────────── */}
-        {(content.scripture || content.scripture_reference || content.block4_heading || content.block4_body) && (
-          <section className="ab-band">
-            <div className="ab-band__inner">
-              {content.scripture && <p className="ab-band__scripture">{content.scripture}</p>}
-              {content.scripture_reference && (
-                <p className="ab-band__ref">{content.scripture_reference}</p>
-              )}
-              {content.block4_heading && (
-                <h2 className="ab-band__heading">{content.block4_heading}</h2>
-              )}
-              {content.block4_body && <p className="ab-band__body">{content.block4_body}</p>}
-              {!content.block4_body && (
-                <p className="ab-band__body">
-                  Eagles&apos; Wings UK is a Christian ministry committed to biblical teaching, prayer for the peace of Jerusalem, building genuine friendships between Christians and the Jewish people, and leading journeys to the Holy Land.
-                </p>
-              )}
-              <div className="ab-band__cta">
-                <Link href="/#reach-out" className="ab-btn ab-btn--light">
-                  Get Involved
-                </Link>
-                <Link href="/what-we-do" className="ab-btn ab-btn--outline">
-                  Explore What We Do
-                </Link>
-              </div>
+        <section className="ab-band">
+          <div className="ab-band__inner">
+            {content.scripture && <p className="ab-band__scripture">{content.scripture}</p>}
+            {content.scripture_reference && (
+              <p className="ab-band__ref">{content.scripture_reference}</p>
+            )}
+            <h2 className="ab-band__heading">Be Part of the Movement</h2>
+            <p className="ab-band__body">
+              Join a growing community of Christians across the UK discovering the biblical roots of their faith, building meaningful friendships with the Jewish people and praying for the peace of Jerusalem.
+              {"\n\n"}
+              Through prayer, education, gatherings and journeys to Israel, there are many ways to get involved.
+            </p>
+            <div className="ab-band__cta">
+              <Link href="/#reach-out" className="ab-btn ab-btn--light">
+                Get Involved
+              </Link>
+              <Link href="/what-we-do" className="ab-btn ab-btn--outline">
+                Explore What We Do
+              </Link>
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
       </main>
 
@@ -137,7 +132,7 @@ export default async function AboutPage() {
 
       <style>{`
         /* ═══════════════════════════════════════════════════════════
-           PALETTE — white, Israel blue #0038A8 (used for emphasis)
+           PALETTE - white, Israel blue #0038A8 (used for emphasis)
         ═══════════════════════════════════════════════════════════ */
 
         .ab-page {

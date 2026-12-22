@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { SubtleDitherBg } from "@/components/ui/subtle-dither-bg";
 import DonateButton from "@/components/DonateButton";
 
 const NAV_LINKS = [
@@ -21,10 +20,9 @@ export default function Navbar() {
   const [homeScrolled, setHomeScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // On subpages (like /about), navbar text is always dark/black.
-  // On the home page, it changes dynamically when the About section comes into focus.
+  // Solid white with dark text everywhere except the landing page hero (until scrolled or menu open).
   const isScrolled = !isHome || homeScrolled;
-  const isDarkText = isScrolled || menuOpen;
+  const isSolidWhite = isScrolled || menuOpen;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -57,14 +55,19 @@ export default function Navbar() {
       {/* ── Header ───────────────────────────────────────────────────── */}
       <header
         role="banner"
-        className="fixed inset-x-0 top-0 z-[100] h-[72px] bg-transparent border-b border-transparent"
+        className={[
+          "fixed inset-x-0 top-0 z-[100] h-[72px] transition-[background-color,border-color] duration-300",
+          isSolidWhite
+            ? "bg-white border-b border-black/10"
+            : "bg-transparent border-b border-transparent",
+        ].join(" ")}
       >
         <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 min-[901px]:px-8 flex items-center gap-3 min-[901px]:gap-8">
 
           {/* Logo */}
           <Link
             href="/"
-            aria-label="Eagles Wings UK — home"
+            aria-label="Eagles’ Wings UK, home"
             className="shrink-0 mr-auto no-underline"
           >
             <span
@@ -74,12 +77,12 @@ export default function Navbar() {
                   ? "text-[1.08rem] sm:text-[1.35rem] min-[901px]:text-[2.15rem]"
                   : "text-[0.88rem] sm:text-[1.15rem] min-[901px]:text-[1.7rem]",
                 "transition-[color,text-shadow] duration-[400ms]",
-                isDarkText
+                isSolidWhite
                   ? "text-black [text-shadow:none]"
                   : "text-black min-[901px]:text-white [text-shadow:0_1px_10px_rgba(255,255,255,0.65)] min-[901px]:[text-shadow:0_1px_10px_rgba(0,0,0,0.45),0_2px_22px_rgba(0,0,0,0.22)]",
               ].join(" ")}
             >
-              Eagles Wings UK
+              Eagles’ Wings UK
             </span>
           </Link>
 
@@ -127,7 +130,7 @@ export default function Navbar() {
                 "cursor-pointer no-underline font-[family-name:var(--font-manrope)] text-[0.65rem] sm:text-[0.72rem] font-semibold tracking-[0.12em] sm:tracking-[0.16em] uppercase",
                 "px-3 py-[0.38rem] sm:px-5 sm:py-[0.45rem] rounded-sm border-[1.5px]",
                 "transition-[background,border-color,color,box-shadow] duration-300",
-                isDarkText
+                isSolidWhite
                   ? "text-black border-black bg-transparent hover:bg-black hover:text-white"
                   : [
                     "text-black border-black bg-transparent hover:bg-black hover:text-white",
@@ -144,7 +147,10 @@ export default function Navbar() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="min-[901px]:hidden shrink-0 flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer drop-shadow-[0_1px_4px_rgba(255,255,255,0.65)]"
+              className={[
+                "min-[901px]:hidden shrink-0 flex flex-col justify-center gap-[5px] w-8 h-8 p-1 bg-transparent border-none cursor-pointer",
+                isSolidWhite ? "" : "drop-shadow-[0_1px_4px_rgba(255,255,255,0.65)]",
+              ].join(" ")}
             >
               {[0, 1, 2].map((i) => (
                 <span
@@ -165,19 +171,8 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          className="min-[901px]:hidden fixed inset-0 z-[99] overflow-hidden overscroll-contain flex flex-col px-6 pt-[96px] pb-8 animate-[drawer-in_0.28s_cubic-bezier(.25,.46,.45,.94)_both]"
+          className="min-[901px]:hidden fixed inset-0 z-[99] bg-white overflow-hidden overscroll-contain flex flex-col px-6 pt-[96px] pb-8 animate-[drawer-in_0.28s_cubic-bezier(.25,.46,.45,.94)_both]"
         >
-          {/* Full dither background */}
-          <SubtleDitherBg className="absolute inset-0 z-0 pointer-events-none bg-white" />
-
-          {/* Blurred bokeh layer on top of dither */}
-          <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden backdrop-blur-[6px]" aria-hidden="true">
-            <span className="absolute -top-12 -right-10 w-64 h-64 rounded-full bg-[#d49b27]/25 blur-[56px]" />
-            <span className="absolute top-1/3 -left-16 w-72 h-72 rounded-full bg-[#0038A8]/18 blur-[64px]" />
-            <span className="absolute bottom-8 right-6 w-56 h-56 rounded-full bg-[#d49b27]/20 blur-[52px]" />
-            <span className="absolute bottom-1/4 left-1/3 w-40 h-40 rounded-full bg-[#0038A8]/12 blur-[44px]" />
-          </div>
-
           <nav className="relative z-10 overflow-y-auto">
             {NAV_LINKS.map(({ label, href }) => (
               <Link
@@ -197,7 +192,7 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Keyframe only — cannot be expressed in Tailwind without globals.css */}
+      {/* Keyframe only - cannot be expressed in Tailwind without globals.css */}
       <style>{`
         @keyframes drawer-in {
           from { opacity: 0; transform: translateY(-8px); }

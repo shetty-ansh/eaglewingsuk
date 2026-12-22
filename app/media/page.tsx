@@ -6,13 +6,13 @@ import { loadSheetKeyValues, normaliseImageUrl, withDefaults } from "@/lib/sheet
 import { toMediaItems } from "@/lib/media";
 
 export const metadata: Metadata = {
-  title: "Media | Eagle's Wings UK",
+  title: "Media | Eagles’ Wings UK",
   description:
-    "Documentaries, podcasts, videos and photos from Eagle's Wings UK.",
+    "Documentaries, podcasts, videos and photos from Eagles’ Wings UK.",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CONTENT — loaded from the "media" tab of the Google Sheet (key | value).
+// CONTENT - loaded from the "media" tab of the Google Sheet (key | value).
 //   Page intro & types:    title, subtitle, subtitle_highlight, type1_*, type2_*, type3_*
 //   Gallery headings/text: videos_heading, videos_empty, photos_heading, photos_empty, empty_message
 //   Gallery items:         media1_type (video|image), media1_title, media1_url,
@@ -39,10 +39,10 @@ const DEFAULTS = {
   type3_image: "/images/israel3-web.jpg",
   type3_link: "#gallery",
   videos_heading: "Videos",
-  videos_empty: "Films and stories from Eagles\u2019 Wings UK are coming soon.",
+  videos_empty: "Films and stories from Eagles’ Wings are coming soon.",
   photos_heading: "Photos",
   photos_empty: "",
-  empty_message: "Films and stories from Eagles\u2019 Wings UK are coming soon.",
+  empty_message: "Films and stories from Eagles’ Wings are coming soon.",
 };
 
 type Content = typeof DEFAULTS;
@@ -107,18 +107,18 @@ export default async function MediaPage() {
 
         {/* ── Header ─────────────────────────────────────────── */}
         <section className="md-hero">
-          <h1 className="md-hero__title">{content.title}</h1>
-          <p className="md-hero__subtitle">
-            {highlight && content.subtitle.includes(highlight) ? (
-              <>
-                {content.subtitle.split(highlight)[0]}
-                <mark className="md-mark">{highlight}</mark>
-                {content.subtitle.split(highlight).slice(1).join(highlight)}
-              </>
-            ) : (
-              content.subtitle
+          <h1 className="md-hero__title">
+            {content.title.split(/(i)/i).map((part, i) =>
+              part.toLowerCase() === "i" ? (
+                <span key={i} className="md-hero__title-em">
+                  {part}
+                </span>
+              ) : (
+                part
+              )
             )}
-          </p>
+          </h1>
+          <p className="md-hero__subtitle">{content.subtitle}</p>
         </section>
 
         {/* ── What we produce ─────────────────────────────────── */}
@@ -189,20 +189,15 @@ export default async function MediaPage() {
           color: #0a0a0a;
           margin: 0 0 1rem;
         }
+        .md-hero__title-em {
+          color: #0038A8;
+        }
         .md-hero__subtitle {
           font-size: clamp(0.95rem, 1.4vw, 1.1rem);
           font-weight: 400;
           color: #555555;
           max-width: 46ch;
           margin: 0 auto;
-        }
-        .md-mark {
-          color: inherit;
-          font-weight: 600;
-          background: linear-gradient(transparent 58%, rgba(233, 196, 106, 0.6) 58%);
-          padding: 0 0.1em;
-          -webkit-box-decoration-break: clone;
-          box-decoration-break: clone;
         }
 
         /* ── What we produce ─ */

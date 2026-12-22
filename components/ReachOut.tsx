@@ -80,7 +80,7 @@ export default function ReachOut() {
             <br />
             Reach out
           </h2>
-          <p className="join-section__sub">with eagles wings</p>
+          <p className="join-section__sub">with Eagles’ Wings</p>
         </div>
 
         {/* Right: Subtext + Query Form */}

@@ -43,7 +43,7 @@ export default function VisitIsraelForm({
         <span className="vi-form__sent-mark" aria-hidden="true">✓</span>
         <h3 className="vi-form__sent-title">Enquiry received</h3>
         <p className="vi-form__sent-body">
-          Thank you — we&apos;ll be in touch within two working days to tell you
+          Thank you, we&apos;ll be in touch within two working days to tell you
           more about the trip.
         </p>
         <style>{formStyles}</style>
